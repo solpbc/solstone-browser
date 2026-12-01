@@ -41,20 +41,20 @@ browser.chrome.inyourbrowser = nel tuo browser
 browser.chrome.itgoesto = va in
 
 browser.copy.accessdeniedhelp = { $surface ->
-   *[safari-desktop] per includerne uno, impostalo su Consenti nelle impostazioni dei siti web di Safari per solstone.
-    [safari-mobile] per includerne uno, impostalo su Consenti in Impostazioni, sotto App, Safari, Estensioni, solstone.
+   *[safari-desktop] per includere un sito, scegli Consenti nelle impostazioni dei siti web di Safari per solstone.
+    [safari-mobile] per includere un sito, scegli Consenti in Impostazioni > App > Safari > Estensioni > solstone.
 }
 
 browser.copy.accessgrantedjoin = { $granted }
 
 browser.copy.accessgrantednote = { $surface ->
-   *[safari-desktop] un sito impostato su Nega nelle impostazioni dei siti web di Safari resta disattivo.
-    [safari-mobile] in Impostazioni, sotto App, Safari, Estensioni, solstone, un sito impostato su Nega resta disattivo.
+   *[safari-desktop] se neghi l'accesso a un sito nelle impostazioni dei siti web di Safari, il sito resta disattivato.
+    [safari-mobile] se neghi l'accesso a un sito in Impostazioni > App > Safari > Estensioni > solstone, il sito resta disattivato.
 }
 
-browser.copy.addblockedbelow = Safari non chiede di { $arg1 } mentre consente { $under }. per aggiungere { $arg3 }, impostalo su Consenti nelle impostazioni dei siti web di Safari.
+browser.copy.addblockedbelow = Safari non chiede il permesso per { $arg1 } se consente { $under }. per aggiungere { $arg3 }, scegli Consenti nelle impostazioni dei siti web di Safari.
 
-browser.copy.adddenied = permesso rifiutato. non è stato aggiunto niente.
+browser.copy.adddenied = permesso negato. nulla aggiunto.
 
 browser.copy.added = { $scope ->
    *[exact] { $host } aggiunto.
@@ -84,7 +84,7 @@ browser.copy.addhelpsuffix = { $browser ->
    *[other] anche un sito che consenti nelle impostazioni del tuo browser viene aggiunto qui.
 }
 
-browser.copy.addnotnow = non è possibile aggiungere un sito ora. lo stato sopra dice perché.
+browser.copy.addnotnow = sito non aggiungibile ora. motivo qui sopra.
 
 browser.copy.allowin = { $browser ->
     [firefox] consenti in Firefox
@@ -94,17 +94,17 @@ browser.copy.allowin = { $browser ->
    *[other] consenti nel tuo browser
 }
 
-browser.copy.allowsallofbutthe = { $value1 } consente tutto { $value2 }, ma l'estensione di solstone prende solo la parte che hai aggiunto. condividere tutto può includere i messaggi sui siti di posta e di chat, e parole che hai scritto ma non hai inviato, e tutto va nel tuo diario.
+browser.copy.allowsallofbutthe = { $value1 } consente l'accesso a tutto { $value2 }, ma l'estensione di solstone prende solo la parte che hai aggiunto. se condividi tutto il sito, puoi includere i messaggi sui siti di posta e di chat, e parole che hai scritto ma non hai inviato, e tutto va nel tuo diario.
 
 browser.copy.allowseverywebsitesoevery = { $value1 } consente ogni sito, quindi ogni sito è attivo, tranne ciò che lasci fuori.
 
-browser.copy.allowsmoreofsomesites = { $value1 } consente di più di alcuni siti che hai aggiunto, come { $value2 }, ma l'estensione di solstone prende solo le parti che hai aggiunto. condividerli tutti può includere i messaggi sui siti di posta e di chat, e parole che hai scritto ma non hai inviato, e tutto va nel tuo diario.
+browser.copy.allowsmoreofsomesites = { $value1 } consente l'accesso ad altre parti di alcuni siti che hai aggiunto, come { $value2 }, ma l'estensione di solstone prende solo le parti che hai aggiunto. se condividi per intero quei siti, puoi includere i messaggi sui siti di posta e di chat, e parole che hai scritto ma non hai inviato, e tutto va nel tuo diario.
 
 browser.copy.allowsmorethanyoursites = { $value1 } consente più dei tuoi siti. { $value2 }
 
-browser.copy.allowsthesolstoneextensionon = { $value1 } consente l'estensione di solstone su ogni sito, ma vengono presi solo i siti che hai aggiunto. condividere ogni sito include i messaggi sui siti di posta e di chat, e parole che hai scritto ma non hai inviato, e tutto va nel tuo diario.
+browser.copy.allowsthesolstoneextensionon = { $value1 } consente l'estensione di solstone su ogni sito, ma l'estensione prende solo i siti che hai aggiunto. condividere tutti i siti include i messaggi sui siti di posta e di chat, e parole che hai scritto ma non hai inviato, e tutto va nel tuo diario.
 
-browser.copy.allowsthesolstoneextensionon2 = { $value1 } consente l'estensione di solstone su siti che non hai aggiunto, come { $value2 }, ma vengono presi solo i siti che hai aggiunto. condividerli può includere i messaggi sui siti di posta e di chat, e parole che hai scritto ma non hai inviato, e tutto va nel tuo diario.
+browser.copy.allowsthesolstoneextensionon2 = { $value1 } consente l'estensione di solstone su siti che non hai aggiunto, come { $value2 }, ma l'estensione prende solo i siti che hai aggiunto. condividere anche i siti che non hai aggiunto può includere i messaggi sui siti di posta e di chat, e parole che hai scritto ma non hai inviato, e tutto va nel tuo diario.
 
 browser.copy.allsitesandpagesare = tutti i siti e le pagine di { $value1 } non sono più lasciati fuori.
 
@@ -146,11 +146,11 @@ browser.copy.couldntcheck = { $browser ->
    *[other] non è stato possibile controllare ciò che il tuo browser consente. riprova.
 }
 
-browser.copy.couldntstart = non è stato possibile avviare sui tuoi siti
+browser.copy.couldntstart = avvio fallito sui tuoi siti
 
 browser.copy.deniednote = { $surface ->
-   *[safari-desktop] per includerlo, impostalo su Consenti nelle impostazioni dei siti web di Safari.
-    [safari-mobile] per includerlo, impostalo su Consenti in Impostazioni, sotto App, Safari, Estensioni, solstone.
+   *[safari-desktop] per includerlo, scegli Consenti nelle impostazioni dei siti web di Safari.
+    [safari-mobile] per includerlo, scegli Consenti in Impostazioni > App > Safari > Estensioni > solstone.
 }
 
 browser.copy.deniedtitle = { $browser ->
@@ -185,22 +185,22 @@ browser.copy.disclosurepause = { $surface ->
 }
 
 browser.copy.disclosureprivate = { $surface ->
-   *[desktop] l'estensione di solstone non prende niente dalle finestre private, anche dove il tuo browser le consente di funzionare lì. riguarda solo questa estensione.
-    [mobile] l'estensione di solstone non prende niente dalla navigazione privata, anche dove Safari le consente di funzionare lì. riguarda solo questa estensione.
+   *[desktop] l'estensione di solstone non prende niente dalle finestre private, anche se il tuo browser le consente di funzionare. riguarda solo questa estensione.
+    [mobile] l'estensione di solstone non prende niente dalla navigazione privata, anche se Safari le consente di funzionare. riguarda solo questa estensione.
 }
 
-browser.copy.disclosurerest = i siti che consenti nel browser sono i siti che l'estensione di solstone prende, e possono essere tutti. su quei siti prende il testo della pagina e la disposizione approssimativa ogni volta che una scheda è aperta, e tutto va nel tuo diario:
-    - il testo che vedi, il testo che vedresti scorrendo, il testo nelle schede in secondo piano, alcune etichette che le pagine danno ai lettori di schermo e ai tooltip, e il testo che la pagina ha ma non ti mostra
-    - l'indirizzo di ogni pagina, senza niente dopo ? o #, il suo titolo, quando eri lì e i siti a cui puntano i suoi link
-    - se la scheda era davanti, se la sua finestra aveva il focus, se audio o video era in riproduzione, la lingua della pagina, quale browser è e da quanto la scheda è aperta
-    - su un sito di posta o di chat, i tuoi messaggi
-    - alcune parole che hai scritto ma non hai inviato, e tutto ciò che un sito mostra, anche qualcosa che considereresti segreto, come un codice in un'email{ $blank }mai pixel. mai HTML grezzo. i siti che lasci fuori non vengono presi, ma gli altri siti mostrati dentro quelle pagine vengono comunque presi.{ $blank }niente analytics. niente telemetria. nessuna chiamata a casa. nessuno ha contato.
+browser.copy.disclosurerest = l'estensione di solstone prende i siti che consenti nel browser. possono essere tutti. finché una scheda è aperta, prende il testo della pagina e la sua disposizione di massima. tutto va nel tuo diario:
+    - testo visibile, testo che vedresti scorrendo o che è nelle schede in secondo piano, alcune etichette per lettori di schermo e tooltip, e testo presente nella pagina ma nascosto
+    - indirizzo senza la parte dopo ? o #, titolo, quando hai visitato la pagina e siti a cui puntano i link
+    - se la scheda era in primo piano, se la finestra aveva il focus, se c'erano audio o video in riproduzione, lingua, browser e da quanto la scheda è aperta
+    - i tuoi messaggi sui siti di posta o chat
+    - alcune parole digitate e non inviate e tutto quel che il sito mostra, anche qualcosa di segreto come un codice in un'email{ $blank }mai pixel né HTML grezzo. i siti che lasci fuori non vengono presi, ma gli altri siti mostrati nelle loro pagine sì.{ $blank }niente analytics, telemetria o contatti automatici con il fornitore. nessuno viene contato.
 
 browser.copy.everysiteleftout = ogni sito · { $value1 } lasciati fuori
 
 browser.copy.extensionleftout = l'estensione di solstone lo lascia fuori.
 
-browser.copy.failadd = non è stato possibile aggiungere il sito. riprova.
+browser.copy.failadd = sito non aggiunto. riprova.
 
 browser.copy.failedbody = { $browser ->
     [firefox] qualcosa è andato storto attivando ogni sito in Firefox.
@@ -214,13 +214,13 @@ browser.copy.failgeneric = qualcosa è andato storto. riprova.
 
 browser.copy.failleftout = questo sito è lasciato fuori. smetti prima di lasciarlo fuori.
 
-browser.copy.failpage = non è stato possibile tenere una pagina di questo sito
+browser.copy.failpage = una pagina di questo sito non è stata conservata
 
-browser.copy.failpageretry = non è stato possibile tenere una pagina di questo sito. l'estensione riprova quando la pagina cambia.
+browser.copy.failpageretry = una pagina di questo sito non è stata conservata. l'estensione riprova quando la pagina cambia.
 
 browser.copy.failrestartsite = non è stato possibile avviare su questo sito. rimuovilo e aggiungilo di nuovo.
 
-browser.copy.failsave = non è stato possibile salvare. riprova.
+browser.copy.failsave = non salvato. riprova.
 
 browser.copy.failsetupfirst = finisci prima la configurazione.
 
@@ -232,7 +232,7 @@ browser.copy.fielderror = inserisci un indirizzo di sito, come mail.google.com.
 
 browser.copy.hostalready = { $host } è già nella tua lista.
 
-browser.copy.hostremoved = { $host } rimosso. da lì non arriva niente di nuovo; ciò che è già nel tuo diario resta lì.
+browser.copy.hostremoved = { $host } rimosso. da quel sito non arriva più nulla. ciò che è già nel tuo diario resta lì.
 
 browser.copy.isleftoutstopleaving = { $value1 } è lasciato fuori. smetti prima di lasciarlo fuori.
 
@@ -242,7 +242,7 @@ browser.copy.isntallowingeverywebsite = { $value1 } non consente ogni sito
 
 browser.copy.leaveouthelp = lasciare fuori bank.com lascia fuori tutti i siti e le pagine di bank.com, come www.bank.com e login.bank.com, anche dentro un'altra pagina. gli altri siti mostrati dentro le sue pagine vengono comunque condivisi, a meno che non lasci fuori anche quelli.
 
-browser.copy.leaveoutneedsaccess = per lasciare fuori dei siti, consenti Accessibilità nelle impostazioni dell'app di solstone.
+browser.copy.leaveoutneedsaccess = per lasciare fuori siti, consenti Accessibilità nelle impostazioni dell'app di solstone.
 
 browser.copy.leaveoutnote = { $scope ->
    *[exact] lasciarlo fuori copre { $host }. gli altri siti mostrati dentro le sue pagine vengono comunque condivisi.
@@ -291,8 +291,8 @@ browser.copy.permissionschanged = { $browser ->
 }
 
 browser.copy.privatenote = { $surface ->
-   *[desktop] questa estensione non prende niente dalla navigazione privata.
-    [mobile] questa estensione non prende niente dalla navigazione privata.
+   *[desktop] questa estensione non prende nulla dalla navigazione privata.
+    [mobile] questa estensione non prende nulla dalla navigazione privata.
 }
 
 browser.copy.privatestate = { $surface ->
@@ -363,13 +363,13 @@ browser.copy.step3body = { $browser ->
 
 browser.copy.stepextensionsleft = in Estensioni, a sinistra, scegli solstone.
 
-browser.copy.stepforother = imposta Per altri siti web su Consenti.
+browser.copy.stepforother = in "Quando visito altri siti web", scegli Consenti.
 
-browser.copy.stepotherwebsites = imposta Per altri siti web su Consenti.
+browser.copy.stepotherwebsites = in "Quando visito altri siti web", scegli Consenti.
 
 browser.copy.stepsafariwebsites = in Safari scegli Safari › Impostazioni, poi Siti web.
 
-browser.copy.stepsettingsapps = in Impostazioni apri App, poi Safari, poi Estensioni, poi solstone.
+browser.copy.stepsettingsapps = apri Impostazioni › App › Safari › Estensioni › solstone.
 
 browser.copy.stillallowseverywebsite = { $value1 } consente ancora ogni sito.
 
@@ -377,13 +377,13 @@ browser.copy.stillisntallowingevery = { $value1 } non consente ancora ogni sito.
 
 browser.copy.thesolstoneextensionleavesit = l'estensione di solstone lo lascia fuori. l'app di solstone non controlla le finestre di { $value1 } sul tuo schermo.
 
-browser.copy.truncation = una parte di ciò che hai condiviso su questo sito era troppo lunga da tenere
+browser.copy.truncation = parte di ciò che hai condiviso su questo sito era troppo lunga da conservare
 
 browser.copy.tryagain = riprova
 
 browser.copy.unknownnote = { $surface ->
-   *[safari-desktop] se è impostato su Nega nelle impostazioni dei siti web di Safari, non viene preso.
-    [safari-mobile] se è impostato su Nega in Impostazioni, sotto App, Safari, Estensioni, solstone, non viene preso.
+   *[safari-desktop] se neghi l'accesso a questo sito nelle impostazioni dei siti web di Safari, l'estensione non lo prende.
+    [safari-mobile] se neghi l'accesso a questo sito in Impostazioni › App › Safari › Estensioni › solstone, l'estensione non lo prende.
 }
 
 browser.copy.unknownstate = questa estensione non raggiunge questa pagina
@@ -400,7 +400,7 @@ browser.extension.clearedextensionsstorage = hai cancellato i dati di questa est
 
 browser.extension.clearedextensionsstorage2 = hai cancellato i dati di questa estensione, quindi è in pausa. quando riprendi, ogni sito che Safari consente va nel tuo diario, tranne ciò che hai lasciato fuori nell'app di solstone.
 
-browser.extension.enterwebsiteaddresslike = inserisci un indirizzo di sito, come bank.com.
+browser.extension.enterwebsiteaddresslike = inserisci un indirizzo, come bank.com.
 
 browser.extension.everysiteoffexcept = ogni sito è disattivo, tranne i siti che hai aggiunto uno alla volta.
 
@@ -418,13 +418,13 @@ browser.extension.onlysitesallowopen = solo i siti che consenti. apri un sito, a
 
 browser.extension.onlysitessafarialready = sono attivi solo i siti che Safari già consente. per condividere ogni sito:
 
-browser.extension.safarispagemenu = il menu della pagina di Safari
+browser.extension.safarispagemenu = menu della pagina di Safari
 
-browser.extension.safaristillisnt = Safari non consente ancora ogni sito. imposta Tutti i siti web (o Altri siti web) su Consenti.
+browser.extension.safaristillisnt = Safari non consente ancora tutti i siti. scegli Consenti in "Tutti i siti web" o "Altri siti web".
 
-browser.extension.safaristillisnt2 = Safari non consente ancora ogni sito. imposta Per altri siti web su Consenti.
+browser.extension.safaristillisnt2 = Safari non consente ancora tutti i siti. scegli Consenti in "Quando visito altri siti web".
 
-browser.extension.setallwebsitesother = imposta Tutti i siti web (o Altri siti web) su Consenti.
+browser.extension.setallwebsitesother = scegli Consenti in "Tutti i siti web" o "Altri siti web".
 
 browser.extension.shareall = condividi tutto
 
@@ -432,15 +432,15 @@ browser.extension.sharethemtoo = condividi anche questi
 
 browser.extension.sharingeverysiteincludes = condividere ogni sito include i messaggi sui siti di posta e di chat, e parole che hai scritto ma non hai inviato, e tutto va nel tuo diario.
 
-browser.extension.sitesetdenythere = un sito impostato su Nega lì resta disattivo.
+browser.extension.sitesetdenythere = un sito negato resta disattivo.
 
-browser.extension.solstoneextensionleavesout = l'estensione di solstone lo lascia fuori. l'app di solstone non può lasciare fuori i siti finché non ha Accessibilità.
+browser.extension.solstoneextensionleavesout = l'estensione di solstone lo lascia fuori. senza Accessibilità l'app di solstone non può lasciare fuori siti.
 
 browser.extension.stopsharingeverysite = smetti di condividere ogni sito
 
-browser.extension.stopsharingeverysite2 = per smettere di condividere ogni sito, imposta Tutti i siti web (o Altri siti web) su Chiedi in Impostazioni, sotto App, Safari, Estensioni, solstone.
+browser.extension.stopsharingeverysite2 = per smettere di condividere tutti i siti, scegli Chiedi per "Tutti i siti web" o "Altri siti web" in Impostazioni › App › Safari › Estensioni › solstone.
 
-browser.extension.stopsharingeverysite3 = per smettere di condividere ogni sito, imposta Per altri siti web su Chiedi nelle impostazioni dei siti web di Safari.
+browser.extension.stopsharingeverysite3 = per smettere di condividere tutti i siti, scegli Chiedi in "Quando visito altri siti web" nelle impostazioni dei siti web di Safari.
 
 browser.failure.raw = qualcosa è andato storto: { $raw }
 
@@ -477,9 +477,9 @@ browser.options.leaveoutasite = lascia fuori un sito
 browser.options.leaveoutplaceholder = bank.com
 
 browser.options.lookingforapp = { $place ->
-   *[computer] cerca l'app di solstone su questo computer…
-    [iphone] cerca l'app di solstone su questo iphone…
-    [ipad] cerca l'app di solstone su questo ipad…
+   *[computer] ricerca dell'app di solstone in corso su questo computer…
+    [iphone] ricerca dell'app di solstone in corso su questo iphone…
+    [ipad] ricerca dell'app di solstone in corso su questo ipad…
 }
 
 browser.options.mobileplaceholder = eff.org
@@ -567,21 +567,21 @@ browser.popup.settings = impostazioni ›
 browser.popup.sharing = condivisione
 
 browser.popup.sitecountallon = { $count ->
-    [one] { $count } sito, tutti attivi
+    [one] { $count } sito, attivo
     [many] { $count } di siti, tutti attivi
    *[other] { $count } siti, tutti attivi
 }
 
 browser.popup.sitecountallpaused = { $count ->
-    [one] { $count } sito, tutti in pausa
+    [one] { $count } sito, in pausa
     [many] { $count } di siti, tutti in pausa
    *[other] { $count } siti, tutti in pausa
 }
 
 browser.popup.sitecountmixed = { $count ->
-    [one] { $count } sito, { $on } attivi
-    [many] { $count } di siti, { $on } attivi
-   *[other] { $count } siti, { $on } attivi
+    [one] { $count } sito · attivi: { $on }
+    [many] { $count } di siti · attivi: { $on }
+   *[other] { $count } siti · attivi: { $on }
 }
 
 browser.popup.sitecountonly = { $count ->
@@ -634,9 +634,9 @@ browser.status.cantreachreopen = { $place ->
     [ipad] l'app di solstone su questo ipad non risponde ora. questa estensione riprova da sola.
 }
 
-browser.status.changingsites = cambio dei tuoi siti
+browser.status.changingsites = modifica siti in corso
 
-browser.status.connecting = connessione all'app di solstone
+browser.status.connecting = connessione all'app di solstone in corso
 
 browser.status.finishsetup = finisci la configurazione
 
@@ -672,9 +672,9 @@ browser.status.keptfornowreason = { $place ->
 }
 
 browser.status.keptwaiting = { $place ->
-   *[computer] su questo computer, in attesa di andare nel tuo diario
-    [iphone] su questo iphone, in attesa di andare nel tuo diario
-    [ipad] su questo ipad, in attesa di andare nel tuo diario
+   *[computer] resta su questo computer, in attesa di arrivare nel tuo diario
+    [iphone] resta su questo iphone, in attesa di arrivare nel tuo diario
+    [ipad] resta su questo ipad, in attesa di arrivare nel tuo diario
 }
 
 browser.status.lastpages = le ultime pagine sono arrivate nel tuo diario
@@ -703,9 +703,9 @@ browser.status.notpaired = { $place ->
 
 browser.status.notpairedheadline = l'app di solstone non è ancora accoppiata
 
-browser.status.notreaching = non si connette al tuo diario
+browser.status.notreaching = non arriva nel tuo diario
 
-browser.status.nowordyet = ancora niente su se si connette al tuo diario
+browser.status.nowordyet = non si sa ancora se arriva nel tuo diario
 
 browser.status.openandadd = apri un sito che vuoi condividere e scegli aggiungi questo sito.
 
@@ -717,7 +717,7 @@ browser.status.pausedoesnthold = la pausa non trattiene ciò che è già stato p
 
 browser.status.pressure = ciò che hai condiviso da questo browser aspetta che l'app di solstone lo accetti. le pagine nuove vengono prese di nuovo quando c'è spazio.
 
-browser.status.reaching = si connette al tuo diario
+browser.status.reaching = arriva nel tuo diario
 
 browser.status.readthenchoose = leggi ciò che l'estensione di solstone prende, poi scegli il primo sito.
 
@@ -727,7 +727,7 @@ browser.status.sitesneedattention = { $count ->
    *[other] { $count } siti richiedono attenzione
 }
 
-browser.status.somecouldnt = non è stato possibile tenere alcune pagine
+browser.status.somecouldnt = alcune pagine non conservate
 
 browser.status.stopleavinghostout = smetti di lasciare fuori { $value1 }
 
@@ -774,9 +774,9 @@ browser.status.updatechecking = { $place ->
 browser.status.updateextension = aggiorna l'estensione di solstone
 
 browser.status.updatefirefoxmanual = { $place ->
-   *[computer] l'app di solstone su questo computer ha bisogno di una versione più recente di questa estensione. in Firefox apri Estensioni e temi, poi scegli Controlla aggiornamenti dal menu dell'ingranaggio.
-    [iphone] l'app di solstone su questo iphone ha bisogno di una versione più recente di questa estensione. in Firefox apri Estensioni e temi, poi scegli Controlla aggiornamenti dal menu dell'ingranaggio.
-    [ipad] l'app di solstone su questo ipad ha bisogno di una versione più recente di questa estensione. in Firefox apri Estensioni e temi, poi scegli Controlla aggiornamenti dal menu dell'ingranaggio.
+   *[computer] l'app di solstone su questo computer ha bisogno di una versione più recente di questa estensione. in Firefox, apri "Estensioni e temi", poi scegli "Controlla aggiornamenti" dal menu dell'ingranaggio.
+    [iphone] l'app di solstone su questo iphone ha bisogno di una versione più recente di questa estensione. in Firefox, apri "Estensioni e temi", poi scegli "Controlla aggiornamenti" dal menu dell'ingranaggio.
+    [ipad] l'app di solstone su questo ipad ha bisogno di una versione più recente di questa estensione. in Firefox, apri "Estensioni e temi", poi scegli "Controlla aggiornamenti" dal menu dell'ingranaggio.
 }
 
 browser.status.updatepending = { $place ->

@@ -2,13 +2,13 @@ browser.about.block = solstone အက်ပ်တိုးချဲ့ချက�
     { $journal }
 
 browser.about.daysago = { $count ->
-    *[other] လွန်ခဲ့သော { $count } ရက်က
+   *[other] လွန်ခဲ့သည့် { $count } ရက်က
 }
 
 browser.about.extensionversion = solstone အက်ပ်တိုးချဲ့ချက် { $value1 }
 
 browser.about.hoursago = { $count ->
-    *[other] လွန်ခဲ့သော { $count } နာရီက
+   *[other] လွန်ခဲ့သည့် { $count } နာရီက
 }
 
 browser.about.journalunknown = ဂျာနယ်ကို မသိရသေးပါ
@@ -21,7 +21,7 @@ browser.about.lines = { $own }
     { $journal }
 
 browser.about.minutesago = { $count ->
-    *[other] လွန်ခဲ့သော { $count } မိနစ်က
+   *[other] လွန်ခဲ့သည့် { $count } မိနစ်က
 }
 
 browser.brand.name = solstone
@@ -122,7 +122,7 @@ browser.copy.browsername = { $brand ->
     *[other] သင့်ဘရောက်ဇာ
 }
 
-browser.copy.checkagain = ထပ်စစ်
+browser.copy.checkagain = ပြန်စစ်
 
 browser.copy.checking = { $browser ->
     [firefox] Firefox ကို စစ်ဆေးနေသည်…
@@ -380,7 +380,7 @@ browser.copy.unknownstate = ဒီအက်ပ်တိုးချဲ့ချ�
 
 browser.copy.warm1 = solstone မှ ကြိုဆိုပါတယ်။
 
-browser.copy.warm2 = solstone အက်ပ်က မျှဝေသမျှကို လက်ခံပြီး အားလုံး ဂျာနယ်ထဲ ဝင်သည်။
+browser.copy.warm2 = solstone အက်ပ်က ၎င်းနှင့် မျှဝေသည့်အရာကို လက်ခံပြီး အားလုံး သင့်ဂျာနယ်ထဲ ရောက်မည်။
 
 browser.copy.warm3 = သင့်ဂျာနယ်က အမြဲ သီးသန့်ဖြစ်ပြီး သင်တစ်ဦးတည်းပိုင်ပါတယ်။
 
@@ -529,7 +529,7 @@ browser.popup.copybutton = { $phase ->
 
 browser.popup.copyfailed = ကူးယူမရပါ။ စာသားကို ရွေးပြီး ကူးယူပါ။
 
-browser.popup.included = ထည့်ထားသည်
+browser.popup.included = ပါဝင်သည်
 
 browser.popup.leaveoutthis = ဒီဝဘ်ဆိုက်ကို ချန်ထား
 

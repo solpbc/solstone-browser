@@ -35,7 +35,7 @@ browser.chrome.dismiss = verwerfen
 
 browser.chrome.inyourbrowser = in deinem Browser
 
-browser.chrome.itgoesto = es geht zu
+browser.chrome.itgoesto = wohin es geht
 
 browser.copy.accessdeniedhelp = { $surface ->
    *[safari-desktop] um eine einzubeziehen, stelle sie in den Website-Einstellungen von Safari für solstone auf Erlauben.
@@ -63,7 +63,7 @@ browser.copy.addedjoined = { $scope ->
     [whole] alle Websites und Seiten von { $host } hinzugefügt.
 }
 
-browser.copy.addhelp = bank.com hinzuzufügen teilt jede Website und Seite von bank.com, wie www.bank.com und login.bank.com. um nur einen Teil zu teilen, füge diese Adresse hinzu, wie mail.google.com.
+browser.copy.addhelp = mit bank.com teilst du alle zugehörigen Websites und Seiten, wie www.bank.com und login.bank.com. für einen Teil gib die Adresse ein: mail.google.com.
 
 browser.copy.addhelpjoined = { $browser ->
     [firefox] eine Website, die du in den eigenen Einstellungen von Firefox erlaubst, ist auch an.
@@ -81,7 +81,7 @@ browser.copy.addhelpsuffix = { $browser ->
    *[other] eine Website, die du in den eigenen Einstellungen deines Browsers erlaubst, wird auch hier hinzugefügt.
 }
 
-browser.copy.addnotnow = eine Website lässt sich gerade nicht hinzufügen. der Status oben sagt, warum.
+browser.copy.addnotnow = gerade kein Hinzufügen möglich. Grund oben.
 
 browser.copy.allowin = { $browser ->
     [firefox] in Firefox erlauben
@@ -91,17 +91,17 @@ browser.copy.allowin = { $browser ->
    *[other] in deinem Browser erlauben
 }
 
-browser.copy.allowsallofbutthe = { $value1 } erlaubt alles von { $value2 }, aber die solstone-Erweiterung nimmt nur den Teil davon entgegen, den du hinzugefügt hast. alles davon zu teilen kann Nachrichten auf Mail- und Chat-Websites und Wörter, die du getippt, aber nicht gesendet hast, einschließen, und alles davon geht in dein Journal.
+browser.copy.allowsallofbutthe = { $value1 } erlaubt alles von { $value2 }, aber die solstone-Erweiterung nimmt nur den Teil davon entgegen, den du hinzugefügt hast. alles davon zu teilen kann Nachrichten auf Mail- und Chat-Websites und Wörter, die du getippt, aber nicht gesendet hast, einschließen, und all das geht in dein Journal.
 
 browser.copy.allowseverywebsitesoevery = { $value1 } erlaubt jede Website, also ist jede Website an, außer dem, was du auslässt.
 
-browser.copy.allowsmoreofsomesites = { $value1 } erlaubt mehr von manchen Websites, die du hinzugefügt hast, wie { $value2 }, aber die solstone-Erweiterung nimmt nur die Teile davon entgegen, die du hinzugefügt hast. sie alle zu teilen kann Nachrichten auf Mail- und Chat-Websites und Wörter, die du getippt, aber nicht gesendet hast, einschließen, und alles davon geht in dein Journal.
+browser.copy.allowsmoreofsomesites = { $value1 } erlaubt mehr von manchen Websites, die du hinzugefügt hast, wie { $value2 }, aber die solstone-Erweiterung nimmt nur die Teile davon entgegen, die du hinzugefügt hast. diese Websites vollständig zu teilen kann Nachrichten auf Mail- und Chat-Websites und Wörter, die du getippt, aber nicht gesendet hast, einschließen, und all das geht in dein Journal.
 
 browser.copy.allowsmorethanyoursites = { $value1 } erlaubt mehr als deine Websites. { $value2 }
 
-browser.copy.allowsthesolstoneextensionon = { $value1 } erlaubt die solstone-Erweiterung auf jeder Website, aber nur die Websites, die du hinzugefügt hast, werden entgegengenommen. jede Website zu teilen schließt Nachrichten auf Mail- und Chat-Websites und Wörter, die du getippt, aber nicht gesendet hast, ein, und alles davon geht in dein Journal.
+browser.copy.allowsthesolstoneextensionon = { $value1 } erlaubt die solstone-Erweiterung auf jeder Website, aber nur die Websites, die du hinzugefügt hast, werden entgegengenommen. jede Website zu teilen schließt Nachrichten auf Mail- und Chat-Websites und Wörter, die du getippt, aber nicht gesendet hast, ein, und all das geht in dein Journal.
 
-browser.copy.allowsthesolstoneextensionon2 = { $value1 } erlaubt die solstone-Erweiterung auf Websites, die du nicht hinzugefügt hast, wie { $value2 }, aber nur die Websites, die du hinzugefügt hast, werden entgegengenommen. sie zu teilen kann Nachrichten auf Mail- und Chat-Websites und Wörter, die du getippt, aber nicht gesendet hast, einschließen, und alles davon geht in dein Journal.
+browser.copy.allowsthesolstoneextensionon2 = { $value1 } erlaubt die solstone-Erweiterung auf Websites, die du nicht hinzugefügt hast, wie { $value2 }, aber nur die Websites, die du hinzugefügt hast, werden entgegengenommen. auch die nicht hinzugefügten Websites zu teilen kann Nachrichten auf Mail- und Chat-Websites und Wörter, die du getippt, aber nicht gesendet hast, einschließen, und all das geht in dein Journal.
 
 browser.copy.allsitesandpagesare = alle Websites und Seiten von { $value1 } sind nicht mehr ausgelassen.
 
@@ -128,22 +128,22 @@ browser.copy.browsername = { $brand ->
 browser.copy.checkagain = erneut prüfen
 
 browser.copy.checking = { $browser ->
-    [firefox] wird Firefox geprüft…
-    [edge] wird Edge geprüft…
-    [chrome] wird Chrome geprüft…
-    [safari] wird Safari geprüft…
-   *[other] wird dein Browser geprüft…
+    [firefox] Firefox wird geprüft…
+    [edge] Edge wird geprüft…
+    [chrome] Chrome wird geprüft…
+    [safari] Safari wird geprüft…
+   *[other] dein Browser wird geprüft…
 }
 
 browser.copy.couldntcheck = { $browser ->
-    [firefox] prüfen, was Firefox erlaubt, ist nicht gelungen. versuch es noch einmal.
-    [edge] prüfen, was Edge erlaubt, ist nicht gelungen. versuch es noch einmal.
-    [chrome] prüfen, was Chrome erlaubt, ist nicht gelungen. versuch es noch einmal.
-    [safari] prüfen, was Safari erlaubt, ist nicht gelungen. versuch es noch einmal.
-   *[other] prüfen, was dein Browser erlaubt, ist nicht gelungen. versuch es noch einmal.
+    [firefox] es ließ sich nicht prüfen, was Firefox erlaubt. versuch es noch einmal.
+    [edge] es ließ sich nicht prüfen, was Edge erlaubt. versuch es noch einmal.
+    [chrome] es ließ sich nicht prüfen, was Chrome erlaubt. versuch es noch einmal.
+    [safari] es ließ sich nicht prüfen, was Safari erlaubt. versuch es noch einmal.
+   *[other] es ließ sich nicht prüfen, was dein Browser erlaubt. versuch es noch einmal.
 }
 
-browser.copy.couldntstart = auf deinen Websites konnte nicht gestartet werden
+browser.copy.couldntstart = Start auf Websites misslang
 
 browser.copy.deniednote = { $surface ->
    *[safari-desktop] um sie einzubeziehen, stelle sie in den Website-Einstellungen von Safari auf Erlauben.
@@ -186,18 +186,18 @@ browser.copy.disclosureprivate = { $surface ->
     [mobile] die solstone-Erweiterung nimmt nichts aus dem privaten Surfen entgegen, auch nicht dort, wo Safari sie laufen lässt. das betrifft nur diese Erweiterung.
 }
 
-browser.copy.disclosurerest = die Websites, die du in deinem Browser erlaubst, sind die Websites, die die solstone-Erweiterung entgegennimmt, und das kann jede Website sein. auf diesen Websites nimmt sie den Text der Seite und das grobe Layout entgegen, wann immer ein Tab offen ist, und alles davon geht in dein Journal:
-    - den Text, den du sehen kannst, den Text, den du durch Scrollen sehen würdest, Text in Tabs im Hintergrund, manche Beschriftungen, die Seiten für Bildschirmleser und Tooltips bereitstellen, und Text, den die Seite hat, dir aber nicht zeigt
-    - die Adresse jeder Seite, ohne irgendetwas nach einem ? oder #, ihren Titel, wann du auf ihr warst, und die Websites, auf die ihre Links zeigen
-    - ob der Tab im Vordergrund war, ob sein Fenster den Fokus hatte, ob Audio oder Video lief, die Sprache der Seite, welcher Browser es ist, und wie lange der Tab schon offen ist
-    - auf einer Mail- oder Chat-Website deine Nachrichten
-    - manche Wörter, die du getippt, aber nicht gesendet hast, und alles, was eine Website zeigt, auch etwas, das du für geheim halten würdest, wie ein Code in einer E-Mail{ $blank }nie Pixel. nie rohes HTML. Websites, die du auslässt, werden nicht entgegengenommen, aber andere Websites, die innerhalb dieser Seiten angezeigt werden, schon.{ $blank }keine Analytik. keine Telemetrie. kein Phone-Home. niemand gezählt.
+browser.copy.disclosurerest = die solstone-Erweiterung nimmt die Websites entgegen, die du im Browser erlaubst. das können alle Websites sein. solange ein Tab offen ist, nimmt sie Seitentext und grobes Layout entgegen. alles geht in dein Journal:
+    - sichtbaren Text, Text beim Scrollen und in Hintergrund-Tabs, manche Beschriftungen für Screenreader und Tooltips sowie Text, der auf der Seite steht, aber nicht angezeigt wird
+    - Seitenadresse ohne den Teil nach ? oder #, Titel, Zeitpunkt des Besuchs und die Websites, auf die Links führen
+    - ob der Tab vorne war, sein Fenster den Fokus hatte und Audio oder Video lief, Seitensprache, Browser und wie lange der Tab offen war
+    - deine Nachrichten auf Mail- oder Chat-Websites
+    - manche getippten, noch nicht gesendeten Wörter und alles, was eine Website anzeigt, auch Vertrauliches wie einen Code in einer E-Mail{ $blank }nie Pixel. nie rohes HTML. ausgelassene Websites werden nicht entgegengenommen, andere darin angezeigte Websites schon.{ $blank }keine Analysen. keine Telemetrie. keine automatische Rückmeldung an den Anbieter. niemand wird gezählt.
 
 browser.copy.everysiteleftout = jede Website · { $value1 } ausgelassen
 
 browser.copy.extensionleftout = die solstone-Erweiterung lässt es aus.
 
-browser.copy.failadd = die Website konnte nicht hinzugefügt werden. versuch es noch einmal.
+browser.copy.failadd = Website nicht hinzugefügt. versuch es erneut.
 
 browser.copy.failedbody = { $browser ->
     [firefox] da ist beim Einschalten jeder Website in Firefox etwas schiefgelaufen.
@@ -211,15 +211,15 @@ browser.copy.failgeneric = da ist etwas schiefgelaufen. versuch es noch einmal.
 
 browser.copy.failleftout = diese Website ist ausgelassen. lass sie zuerst nicht mehr aus.
 
-browser.copy.failpage = eine Seite von dieser Website zu behalten ist nicht gelungen
+browser.copy.failpage = eine Seite dieser Website konnte nicht gespeichert werden
 
-browser.copy.failpageretry = eine Seite von dieser Website zu behalten ist nicht gelungen. die Erweiterung versucht es erneut, wenn sich die Seite ändert.
+browser.copy.failpageretry = eine Seite dieser Website konnte nicht gespeichert werden. die Erweiterung versucht es erneut, wenn sich die Seite ändert.
 
 browser.copy.failrestartsite = auf dieser Website konnte nicht gestartet werden. entferne sie und füge sie wieder hinzu.
 
 browser.copy.failsave = das konnte nicht gespeichert werden. versuch es noch einmal.
 
-browser.copy.failsetupfirst = schließ die Ersteinrichtung zuerst ab.
+browser.copy.failsetupfirst = schließ die Ersteinrichtung ab.
 
 browser.copy.failsite = da ist auf dieser Website etwas schiefgelaufen
 
@@ -239,7 +239,7 @@ browser.copy.isntallowingeverywebsite = { $value1 } erlaubt nicht jede Website
 
 browser.copy.leaveouthelp = bank.com auszulassen lässt alle Websites und Seiten von bank.com aus, wie www.bank.com und login.bank.com, auch innerhalb einer anderen Seite. andere Websites, die in den Seiten davon angezeigt werden, werden weiterhin geteilt, es sei denn, du lässt sie auch aus.
 
-browser.copy.leaveoutneedsaccess = um Websites auszulassen, erlaube Bedienungshilfen in den Einstellungen der solstone-App.
+browser.copy.leaveoutneedsaccess = wenn du Websites auslassen willst, erlaube Bedienungshilfen in den Einstellungen der solstone-App.
 
 browser.copy.leaveoutnote = { $scope ->
    *[exact] es auszulassen umfasst { $host }. andere Websites, die in den Seiten davon angezeigt werden, werden weiterhin geteilt.
@@ -472,9 +472,9 @@ browser.options.leaveoutasite = eine Website auslassen
 browser.options.leaveoutplaceholder = bank.com
 
 browser.options.lookingforapp = { $place ->
-   *[computer] sucht die solstone-App auf diesem Computer…
-    [iphone] sucht die solstone-App auf diesem iPhone…
-    [ipad] sucht die solstone-App auf diesem iPad…
+   *[computer] die solstone-App wird auf diesem Computer gesucht…
+    [iphone] die solstone-App wird auf diesem iPhone gesucht…
+    [ipad] die solstone-App wird auf diesem iPad gesucht…
 }
 
 browser.options.mobileplaceholder = eff.org
@@ -521,7 +521,7 @@ browser.popup.about = über
 
 browser.popup.added = hinzugefügt
 
-browser.popup.addedidle = hinzugefügt. öffne einen Tab oder lade einen Tab neu
+browser.popup.addedidle = hinzugefügt. öffne einen Tab oder lade ihn neu
 
 browser.popup.attentionheading = Websites, die Aufmerksamkeit brauchen
 
@@ -562,12 +562,12 @@ browser.popup.settings = Einstellungen ›
 browser.popup.sharing = Teilen
 
 browser.popup.sitecountallon = { $count ->
-    [one] { $count } Website, alle an
+    [one] { $count } Website, an
    *[other] { $count } Websites, alle an
 }
 
 browser.popup.sitecountallpaused = { $count ->
-    [one] { $count } Website, alle pausiert
+    [one] { $count } Website, pausiert
    *[other] { $count } Websites, alle pausiert
 }
 
@@ -625,17 +625,17 @@ browser.status.cantreachreopen = { $place ->
     [ipad] die solstone-App auf diesem iPad antwortet gerade nicht. diese Erweiterung versucht es von selbst erneut.
 }
 
-browser.status.changingsites = ändert deine Websites
+browser.status.changingsites = Websites werden geändert
 
-browser.status.connecting = verbindet mit der solstone-App
+browser.status.connecting = Verbindung zur solstone-App wird aufgebaut
 
-browser.status.finishsetup = einrichten abschließen
+browser.status.finishsetup = Einrichten abschließen
 
 browser.status.foundsolstoneapp = die solstone-App gefunden
 
 browser.status.foundsolstoneapps = die solstone-App gefunden. gerade ist sie pausiert.
 
-browser.status.getapp = die solstone-App holen
+browser.status.getapp = solstone-App laden
 
 browser.status.icontitle = { $headline }
 
@@ -651,21 +651,21 @@ browser.status.intakeheld = { $place ->
 }
 
 browser.status.keptfornow = { $place ->
-   *[computer] vorerst auf diesem Computer behalten
-    [iphone] vorerst auf diesem iPhone behalten
-    [ipad] vorerst auf diesem iPad behalten
+   *[computer] vorerst auf diesem Computer gespeichert
+    [iphone] vorerst auf diesem iPhone gespeichert
+    [ipad] vorerst auf diesem iPad gespeichert
 }
 
 browser.status.keptfornowreason = { $place ->
-   *[computer] was du aus diesem Browser teilst, wird vorerst auf diesem Computer behalten. die solstone-App hat die Einzelheiten.
-    [iphone] was du aus diesem Browser teilst, wird vorerst auf diesem iPhone behalten. die solstone-App hat die Einzelheiten.
-    [ipad] was du aus diesem Browser teilst, wird vorerst auf diesem iPad behalten. die solstone-App hat die Einzelheiten.
+   *[computer] was du aus diesem Browser teilst, wird vorerst auf diesem Computer gespeichert. die solstone-App hat die Einzelheiten.
+    [iphone] was du aus diesem Browser teilst, wird vorerst auf diesem iPhone gespeichert. die solstone-App hat die Einzelheiten.
+    [ipad] was du aus diesem Browser teilst, wird vorerst auf diesem iPad gespeichert. die solstone-App hat die Einzelheiten.
 }
 
 browser.status.keptwaiting = { $place ->
-   *[computer] auf diesem Computer behalten, wartet darauf, in dein Journal zu gehen
-    [iphone] auf diesem iPhone behalten, wartet darauf, in dein Journal zu gehen
-    [ipad] auf diesem iPad behalten, wartet darauf, in dein Journal zu gehen
+   *[computer] auf diesem Computer gespeichert und wartet darauf, in dein Journal zu gelangen
+    [iphone] auf diesem iPhone gespeichert und wartet darauf, in dein Journal zu gelangen
+    [ipad] auf diesem iPad gespeichert und wartet darauf, in dein Journal zu gelangen
 }
 
 browser.status.lastpages = die letzten Seiten sind in deinem Journal angekommen
@@ -684,7 +684,7 @@ browser.status.nothingnew = nichts Neues wird entgegengenommen
 
 browser.status.nothingrightnow = gerade wird nichts Neues entgegengenommen
 
-browser.status.nothingwaiting = nichts wartet darauf, in dein Journal zu gehen
+browser.status.nothingwaiting = nichts wartet darauf, in dein Journal zu gelangen
 
 browser.status.notpaired = { $place ->
    *[computer] kopple die solstone-App auf diesem Computer mit deinem Journal, dann komm zurück.
@@ -696,7 +696,7 @@ browser.status.notpairedheadline = die solstone-App ist noch nicht gekoppelt
 
 browser.status.notreaching = erreicht dein Journal nicht
 
-browser.status.nowordyet = noch keine Auskunft, ob es dein Journal erreicht
+browser.status.nowordyet = noch unklar, ob es in deinem Journal ankommt
 
 browser.status.openandadd = öffne eine Website, die du teilen willst, und wähle diese Website hinzufügen.
 
@@ -735,7 +735,7 @@ browser.status.unavailablereason = die solstone-Erweiterung kann ihren Status ge
 
 browser.status.untilanswers = nichts wird entgegengenommen, bis sie antwortet
 
-browser.status.untilpaired = nichts wird entgegengenommen, bis es so ist
+browser.status.untilpaired = es wird nichts entgegengenommen, bis die App gekoppelt ist
 
 browser.status.untilroom = nichts Neues wird entgegengenommen, bis Platz ist
 
@@ -764,9 +764,9 @@ browser.status.updatechecking = { $place ->
 browser.status.updateextension = die solstone-Erweiterung aktualisieren
 
 browser.status.updatefirefoxmanual = { $place ->
-   *[computer] die solstone-App auf diesem Computer braucht eine neuere Version dieser Erweiterung. in Firefox, Add-ons und Themes öffnen, dann aus dem Zahnradmenü Nach Updates suchen wählen.
-    [iphone] die solstone-App auf diesem iPhone braucht eine neuere Version dieser Erweiterung. in Firefox, Add-ons und Themes öffnen, dann aus dem Zahnradmenü Nach Updates suchen wählen.
-    [ipad] die solstone-App auf diesem iPad braucht eine neuere Version dieser Erweiterung. in Firefox, Add-ons und Themes öffnen, dann aus dem Zahnradmenü Nach Updates suchen wählen.
+   *[computer] die solstone-App auf diesem Computer braucht eine neuere Version dieser Erweiterung. öffne in Firefox "Erweiterungen und Themes" und wähle im Zahnradmenü "Auf Updates überprüfen".
+    [iphone] die solstone-App auf diesem iPhone braucht eine neuere Version dieser Erweiterung. öffne in Firefox "Erweiterungen und Themes" und wähle im Zahnradmenü "Auf Updates überprüfen".
+    [ipad] die solstone-App auf diesem iPad braucht eine neuere Version dieser Erweiterung. öffne in Firefox "Erweiterungen und Themes" und wähle im Zahnradmenü "Auf Updates überprüfen".
 }
 
 browser.status.updatepending = { $place ->
@@ -775,7 +775,7 @@ browser.status.updatepending = { $place ->
     [ipad] die solstone-App auf diesem iPad braucht eine neuere Version dieser Erweiterung. { $browser } hat sie noch nicht gefunden und prüft von selbst erneut.
 }
 
-browser.status.updateready = die Aktualisierung ist bereit.
+browser.status.updateready = Aktualisierung bereit.
 
 browser.status.updatesafarimanual = { $place ->
    *[computer] die solstone-App auf diesem Computer braucht eine neuere Version dieser Erweiterung. in Safari kommt sie mit der solstone-App, also aktualisiere die solstone-App.
@@ -784,9 +784,9 @@ browser.status.updatesafarimanual = { $place ->
 }
 
 browser.status.waitedweek = { $place ->
-   *[computer] einige Seiten aus deinen Browsern warten seit mehr als einer Woche darauf, in dein Journal zu gehen. sie sind auf diesem Computer noch behalten. die solstone-App hat die Einzelheiten.
-    [iphone] einige Seiten aus Safari warten seit mehr als einer Woche darauf, in dein Journal zu gehen. sie sind auf diesem iPhone noch behalten. öffne die solstone-App, und sie gehen in dein Journal.
-    [ipad] einige Seiten aus Safari warten seit mehr als einer Woche darauf, in dein Journal zu gehen. sie sind auf diesem iPad noch behalten. öffne die solstone-App, und sie gehen in dein Journal.
+   *[computer] einige Seiten aus deinen Browsern warten seit mehr als einer Woche darauf, in dein Journal zu gelangen. sie sind noch auf diesem Computer gespeichert. die solstone-App hat die Einzelheiten.
+    [iphone] einige Seiten aus Safari warten seit mehr als einer Woche darauf, in dein Journal zu gelangen. sie sind noch auf diesem iPhone gespeichert. öffne die solstone-App, und sie gehen in dein Journal.
+    [ipad] einige Seiten aus Safari warten seit mehr als einer Woche darauf, in dein Journal zu gelangen. sie sind noch auf diesem iPad gespeichert. öffne die solstone-App, und sie gehen in dein Journal.
 }
 
 browser.status.waitedweekheadline = einige Seiten warten seit mehr als einer Woche

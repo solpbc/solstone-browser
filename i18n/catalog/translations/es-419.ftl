@@ -400,7 +400,7 @@ browser.extension.clearedextensionsstorage = borraste los datos de la extensión
 
 browser.extension.clearedextensionsstorage2 = borraste los datos de la extensión y quedó en pausa. al reanudar, los sitios que Safari permite irán a tu diario, salvo los que dejaste fuera en la app de solstone.
 
-browser.extension.enterwebsiteaddresslike = escribe una dirección, como bank.com.
+browser.extension.enterwebsiteaddresslike = escribe una dirección de sitio web, como bank.com.
 
 browser.extension.everysiteoffexcept = cada sitio está desactivado, salvo los sitios que agregaste uno por uno.
 
@@ -456,7 +456,7 @@ browser.manifest.safaridescription = en los sitios que permites, recibe el texto
 
 browser.options.addasite = agregar un sitio
 
-browser.options.addsitesoneat = agregar sitios de a uno
+browser.options.addsitesoneat = agregar sitios uno por uno
 
 browser.options.agreeaddsitesone = aceptar y agregar sitios uno por uno
 

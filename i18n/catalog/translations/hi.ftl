@@ -13,7 +13,7 @@ browser.about.hoursago = { $count ->
    *[other] { $count } घंटे पहले
 }
 
-browser.about.journalunknown = जर्नल अज्ञात
+browser.about.journalunknown = जर्नल की जानकारी नहीं है
 
 browser.about.justnow = अभी-अभी
 
@@ -385,7 +385,7 @@ browser.copy.unknownstate = यह एक्सटेंशन इस पेज 
 
 browser.copy.warm1 = solstone में आपका स्वागत है।
 
-browser.copy.warm2 = solstone ऐप वही सामग्री लेता है जो आप उसके साथ साझा करते हैं। यह सब आपके जर्नल में जाता है।
+browser.copy.warm2 = आप solstone ऐप के साथ जो साझा करें, ऐप उसे लेता है और वह सब आपके जर्नल में जाता है।
 
 browser.copy.warm3 = आपका जर्नल हमेशा निजी है, सिर्फ़ आपका।
 
@@ -508,7 +508,7 @@ browser.options.version = v{ $version }
 
 browser.options.whatyoushare = आप क्या साझा करते हैं
 
-browser.options.whichsitesdowant = आपके जर्नल में कौन-सी साइटें शामिल हों?
+browser.options.whichsitesdowant = अपने जर्नल में कौन-सी साइटें शामिल करें?
 
 browser.options.yoursites = आपकी साइटें
 
@@ -534,7 +534,7 @@ browser.popup.copybutton = { $phase ->
 
 browser.popup.copyfailed = कॉपी नहीं हो सकी। टेक्स्ट चुनें और कॉपी करें।
 
-browser.popup.included = शामिल है
+browser.popup.included = शामिल
 
 browser.popup.leaveoutthis = यह साइट शामिल न करें
 

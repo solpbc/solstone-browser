@@ -2,14 +2,14 @@ browser.about.block = ส่วนขยาย solstone { $version } · { $os } 
     { $journal }
 
 browser.about.daysago = { $count ->
-   *[other] { $count } วันที่แล้ว
-}
+    *[other] { $count } วันก่อน
+    }
 
 browser.about.extensionversion = ส่วนขยาย solstone { $value1 }
 
 browser.about.hoursago = { $count ->
-   *[other] { $count } ชั่วโมงที่แล้ว
-}
+    *[other] { $count } ชั่วโมงก่อน
+    }
 
 browser.about.journalunknown = ไม่ทราบว่าเป็น journal ใด
 
@@ -21,8 +21,8 @@ browser.about.lines = { $own }
     { $journal }
 
 browser.about.minutesago = { $count ->
-   *[other] { $count } นาทีที่แล้ว
-}
+    *[other] { $count } นาทีก่อน
+    }
 
 browser.brand.name = solstone
 
@@ -214,7 +214,7 @@ browser.copy.failpageretry = เก็บหน้าจากเว็บไซ
 
 browser.copy.failrestartsite = เริ่มรับข้อมูลจากเว็บไซต์นี้ไม่ได้ ให้นำออกแล้วเพิ่มอีกครั้ง
 
-browser.copy.failsave = บันทึกไม่ได้ ลองอีกครั้ง
+browser.copy.failsave = บันทึกรายการนั้นไม่ได้ ลองอีกครั้ง
 
 browser.copy.failsetupfirst = ตั้งค่าให้เสร็จก่อน
 
@@ -380,7 +380,7 @@ browser.copy.unknownstate = ส่วนขยายนี้เข้าถึ�
 
 browser.copy.warm1 = ยินดีต้อนรับสู่ solstone
 
-browser.copy.warm2 = แอป solstone รับสิ่งที่คุณแชร์กับแอป และทั้งหมดจะไปยัง journal ของคุณ
+browser.copy.warm2 = แอป solstone รับสิ่งที่คุณแชร์กับแอป และทุกอย่างจะเข้า journal ของคุณ
 
 browser.copy.warm3 = journal ของคุณเป็นส่วนตัวเสมอและเป็นของคุณคนเดียว
 
@@ -446,7 +446,7 @@ browser.manifest.safaridescription = รับข้อความ ที่อ
 
 browser.options.addasite = เพิ่มเว็บไซต์
 
-browser.options.addsitesoneat = เพิ่มเว็บไซต์ทีละรายการ
+browser.options.addsitesoneat = เพิ่มเว็บไซต์ทีละแห่ง
 
 browser.options.agreeaddsitesone = ยอมรับและเพิ่มเว็บไซต์ทีละรายการ
 
@@ -503,7 +503,7 @@ browser.options.version = v{ $version }
 
 browser.options.whatyoushare = สิ่งที่คุณแชร์
 
-browser.options.whichsitesdowant = ต้องการให้เว็บไซต์ใดอยู่ใน journal ของคุณ?
+browser.options.whichsitesdowant = คุณต้องการให้เว็บไซต์ใดอยู่ใน journal ของคุณ?
 
 browser.options.yoursites = เว็บไซต์ของคุณ
 
@@ -529,7 +529,7 @@ browser.popup.copybutton = { $phase ->
 
 browser.popup.copyfailed = คัดลอกไม่ได้ เลือกข้อความแล้วคัดลอก
 
-browser.popup.included = รวมไว้แล้ว
+browser.popup.included = รวมอยู่แล้ว
 
 browser.popup.leaveoutthis = เว้นเว็บไซต์นี้
 

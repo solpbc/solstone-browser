@@ -110,7 +110,7 @@ browser.copy.appleftoutsiteson = 被排除在你的 journal 之外，包括你�
 
 browser.copy.appleftoutunreadable = solstone 扩展会排除它。solstone 应用目前无法读取 { $value1 } 的页面地址，因此在能够读取之前，应用从你的屏幕收下的内容不会包括 { $value1 }。
 
-browser.copy.apponlyleftout = 在 solstone 应用中未纳入
+browser.copy.apponlyleftout = 在 solstone 应用中已排除
 
 browser.copy.browsermenu = 你的浏览器的工具栏或扩展程序菜单
 
@@ -190,7 +190,7 @@ browser.copy.disclosurerest = 你在浏览器中允许的网站，就是 solston
     - 在邮件或聊天网站上，你的消息
     - 一些你已经输入但还没有发送的文字，以及网站显示的任何内容，哪怕是你认为要保密的，例如邮件里的一串代码{ $blank }绝不收下像素。绝不收下原始 HTML。你排除的网站不会被收下，但这些页面中显示的其他网站仍会被收下。{ $blank }没有分析。没有遥测。不会回传。不统计任何人。
 
-browser.copy.everysiteleftout = 所有网站 · 未纳入 { $value1 }
+browser.copy.everysiteleftout = 所有网站 · 已排除 { $value1 }
 
 browser.copy.extensionleftout = solstone 扩展会排除它。
 
@@ -206,7 +206,7 @@ browser.copy.failedbody = { $browser ->
 
 browser.copy.failgeneric = 出了问题。重试。
 
-browser.copy.failleftout = 此网站未纳入。先不要再排除它。
+browser.copy.failleftout = 此网站已排除。先不要再排除它。
 
 browser.copy.failpage = 此网站的一个页面未能保留
 
@@ -228,7 +228,7 @@ browser.copy.hostalready = { $host } 已在你的列表中。
 
 browser.copy.hostremoved = 已移除 { $host }。不会再有新内容从它而来；已经在你的 journal 里的内容会留在那里。
 
-browser.copy.isleftoutstopleaving = { $value1 } 未纳入。先不要再排除它。
+browser.copy.isleftoutstopleaving = { $value1 } 已排除。先不要再排除它。
 
 browser.copy.isnolongerleftout = { $value1 } 不再被排除。
 
@@ -249,7 +249,7 @@ browser.copy.leftoutannouncement = { $scope ->
     }
 
 browser.copy.leftoutsummary = { $count ->
-        *[other] 未纳入 { $count } 个网站
+        *[other] 已排除 { $count } 个网站
     }
 
 browser.copy.linuxcantreach = { $place ->
@@ -307,12 +307,12 @@ browser.copy.sharegoesin = { $arg1 }你在那里分享的内容，现在会进�
 browser.copy.sharegoesinnow = { $arg1 }你在那里分享的内容，现在会进入你的 journal。
 
 browser.copy.sharingallcount = { $count ->
-        *[other] 未纳入 { $count } 个网站
+        *[other] 已排除 { $count } 个网站
     }
 
 browser.copy.sharingevery = 所有网站
 
-browser.copy.sharingexcluded = 所有网站 · 未纳入 { $count }
+browser.copy.sharingexcluded = 所有网站 · 已排除 { $count }
 
 browser.copy.sheettitle = { $scope ->
        *[exact] 添加 { $host }？
@@ -533,7 +533,7 @@ browser.popup.included = 已纳入
 
 browser.popup.leaveoutthis = 排除此网站
 
-browser.popup.leftout = 未纳入
+browser.popup.leftout = 已排除
 
 browser.popup.manage = 管理 ›
 

@@ -385,7 +385,7 @@ browser.copy.unknownstate = ఈ ఎక్స్‌టెన్షన్ ఈ ప�
 
 browser.copy.warm1 = solstone‌కు స్వాగతం.
 
-browser.copy.warm2 = solstone యాప్ మీరు పంచుకున్నదాన్ని స్వీకరిస్తుంది, మరియు అంతా మీ జర్నల్‌లోకి వెళుతుంది.
+browser.copy.warm2 = solstone యాప్ మీరు పంచుకున్నదాన్ని స్వీకరిస్తుంది. అదంతా మీ జర్నల్‌లోకి వెళ్తుంది.
 
 browser.copy.warm3 = మీ జర్నల్ ఎప్పుడూ ప్రైవేట్, మీదే.
 

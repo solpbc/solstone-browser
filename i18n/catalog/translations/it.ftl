@@ -340,9 +340,9 @@ browser.copy.step1cantreach = { $place ->
 browser.copy.step1intakeoff = attivali in fonti, nelle impostazioni dell'app di solstone. questa pagina va avanti da sola.
 
 browser.copy.step1notpaired = { $place ->
-   *[computer] accoppia l'app di solstone su questo computer con il tuo diario. questa pagina va avanti da sola quando è accoppiata.
-    [iphone] accoppia l'app di solstone su questo iphone con il tuo diario e conferma la marca del tuo diario. questa pagina va avanti da sola quando l'hai fatto.
-    [ipad] accoppia l'app di solstone su questo ipad con il tuo diario e conferma la marca del tuo diario. questa pagina va avanti da sola quando l'hai fatto.
+   *[computer] abbina l'app di solstone su questo computer con il tuo diario. questa pagina va avanti da sola quando è abbinata.
+    [iphone] abbina l'app di solstone su questo iphone con il tuo diario e conferma la marca del tuo diario. questa pagina va avanti da sola quando l'hai fatto.
+    [ipad] abbina l'app di solstone su questo ipad con il tuo diario e conferma la marca del tuo diario. questa pagina va avanti da sola quando l'hai fatto.
 }
 
 browser.copy.step1openapp = { $place ->
@@ -696,12 +696,12 @@ browser.status.nothingrightnow = ora non entra niente di nuovo
 browser.status.nothingwaiting = niente in attesa di andare nel tuo diario
 
 browser.status.notpaired = { $place ->
-   *[computer] accoppia l'app di solstone su questo computer con il tuo diario, poi torna.
-    [iphone] accoppia l'app di solstone su questo iphone con il tuo diario e conferma la marca del tuo diario, poi torna.
-    [ipad] accoppia l'app di solstone su questo ipad con il tuo diario e conferma la marca del tuo diario, poi torna.
+   *[computer] abbina l'app di solstone su questo computer con il tuo diario, poi torna.
+    [iphone] abbina l'app di solstone su questo iphone con il tuo diario e conferma la marca del tuo diario, poi torna.
+    [ipad] abbina l'app di solstone su questo ipad con il tuo diario e conferma la marca del tuo diario, poi torna.
 }
 
-browser.status.notpairedheadline = l'app di solstone non è ancora accoppiata
+browser.status.notpairedheadline = l'app di solstone non è ancora abbinata
 
 browser.status.notreaching = non arriva nel tuo diario
 
@@ -745,7 +745,7 @@ browser.status.unavailablereason = l'estensione di solstone non può mostrare lo
 
 browser.status.untilanswers = non entra niente finché non risponde
 
-browser.status.untilpaired = non entra niente finché non è accoppiata
+browser.status.untilpaired = non entra niente finché non è abbinata
 
 browser.status.untilroom = non entra niente di nuovo finché non c'è spazio
 

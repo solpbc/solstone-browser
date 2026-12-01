@@ -17,7 +17,7 @@ browser.about.journalunknown = జర్నల్ తెలియదు
 
 browser.about.justnow = ఇప్పుడే
 
-browser.about.lastseen = { $space }· చివరిసారి కనిపించింది { $value1 }
+browser.about.lastseen = { $space }· చివరిసారి { $value1 } కనిపించింది
 
 browser.about.lines = { $own }
     { $journal }
@@ -35,23 +35,23 @@ browser.chrome.dismiss = వదిలివేయండి
 
 browser.chrome.inyourbrowser = మీ బ్రౌజర్‌లో
 
-browser.chrome.itgoesto = ఇది వెళ్తుంది
+browser.chrome.itgoesto = ఎక్కడికి వెళ్తుంది
 
 browser.copy.accessdeniedhelp = { $surface ->
-   *[safari-desktop] ఒకదాన్ని చేర్చడానికి, solstone కోసం Safari వెబ్‌సైట్ సెట్టింగ్‌లలో దాన్ని అనుమతించండి‌కు సెట్ చేయండి.
-    [safari-mobile] ఒకదాన్ని చేర్చడానికి, సెట్టింగ్‌లలో యాప్‌లు, Safari, ఎక్స్‌టెన్షన్‌లు, solstone కింద దాన్ని అనుమతించండి‌కు సెట్ చేయండి.
+   *[safari-desktop] సైట్‌ను చేర్చాలంటే Safari వెబ్‌సైట్ సెట్టింగ్స్లో solstone కోసం "అనుమతించండి" ఎంచుకోండి.
+    [safari-mobile] సైట్‌ను చేర్చాలంటే సెట్టింగ్స్ › యాప్‌లు › Safari › ఎక్స్‌టెన్షన్‌లు › solstoneలో "అనుమతించండి" ఎంచుకోండి.
 }
 
 browser.copy.accessgrantedjoin = { $granted }
 
 browser.copy.accessgrantednote = { $surface ->
-   *[safari-desktop] Safari వెబ్‌సైట్ సెట్టింగ్‌లలో నిరాకరించండి‌కు సెట్ చేసిన సైట్ ఆఫ్‌లోనే ఉంటుంది.
-    [safari-mobile] సెట్టింగ్‌లలో యాప్‌లు, Safari, ఎక్స్‌టెన్షన్‌లు, solstone కింద నిరాకరించండి‌కు సెట్ చేసిన సైట్ ఆఫ్‌లోనే ఉంటుంది.
+   *[safari-desktop] Safari వెబ్‌సైట్ సెట్టింగ్స్లో "తిరస్కరించండి" ఎంచుకున్న సైట్ ఆఫ్‌లోనే ఉంటుంది.
+    [safari-mobile] సెట్టింగ్స్ › యాప్‌లు › Safari › ఎక్స్‌టెన్షన్‌లు › solstoneలో "తిరస్కరించండి" ఎంచుకున్న సైట్ ఆఫ్‌లోనే ఉంటుంది.
 }
 
-browser.copy.addblockedbelow = Safari { $under } అనుమతిస్తున్నంతసేపు { $arg1 } గురించి అడగదు. { $arg3 } చేర్చాలంటే, Safari వెబ్‌సైట్ సెట్టింగ్‌లలో దాన్ని అనుమతించండి‌కు సెట్ చేయండి.
+browser.copy.addblockedbelow = Safari { $under }ను అనుమతిస్తే { $arg1 } గురించి అడగదు. { $arg3 } చేర్చాలంటే Safari సైట్ సెట్టింగ్స్‌లో "అనుమతించండి" ఎంచుకోండి.
 
-browser.copy.adddenied = అనుమతి నిరాకరించబడింది. ఏదీ చేర్చబడలేదు.
+browser.copy.adddenied = అనుమతి లేదు. ఏ సైటూ చేర్చలేదు.
 
 browser.copy.added = { $scope ->
    *[exact] { $host } చేర్చబడింది.
@@ -81,7 +81,7 @@ browser.copy.addhelpsuffix = { $browser ->
    *[other] మీ బ్రౌజర్ సొంత సెట్టింగ్‌లలో మీరు అనుమతించిన సైట్ ఇక్కడ కూడా చేర్చబడుతుంది.
 }
 
-browser.copy.addnotnow = ఇప్పుడు సైట్‌ను చేర్చడం సాధ్యం కాలేదు. ఎందుకో పై స్థితి చెబుతుంది.
+browser.copy.addnotnow = ఇప్పుడు సైట్‌ను చేర్చలేం. కారణం పైన ఉంది.
 
 browser.copy.allowin = { $browser ->
     [firefox] Firefox‌లో అనుమతించండి
@@ -103,7 +103,7 @@ browser.copy.allowsthesolstoneextensionon = { $value1 } ప్రతి వె�
 
 browser.copy.allowsthesolstoneextensionon2 = { $value1 } మీరు చేర్చని సైట్‌లలో, { $value2 } లాగా, solstone ఎక్స్‌టెన్షన్‌ను అనుమతిస్తుంది, కానీ మీరు చేర్చిన సైట్‌లు మాత్రమే స్వీకరించబడతాయి. వాటిని పంచుకోవడంలో ఈమెయిల్ మరియు చాట్ సైట్‌లలోని సందేశాలు, మీరు టైప్ చేసి ఇంకా పంపని పదాలు ఉండవచ్చు, అంతా మీ జర్నల్‌లోకి వెళ్తుంది.
 
-browser.copy.allsitesandpagesare = { $value1 } సైట్‌లు మరియు పేజీలన్నీ ఇక మినహాయించబడి లేవు.
+browser.copy.allsitesandpagesare = ఇక { $value1 } సైట్‌లు, పేజీలేవీ మినహాయించబడవు.
 
 browser.copy.alreadyallowseverywebsiteso = { $value1 } ఇప్పటికే ప్రతి వెబ్‌సైట్‌ను అనుమతిస్తుంది, కాబట్టి అంగీకరిస్తే ప్రతి సైట్ పంచుకోబడుతుంది. బదులుగా ఒక్కొక్క సైట్‌ను ఎంచుకోవాలంటే, ముందు దాన్ని ఇక్కడ మార్చండి: { $value2 }.
 
@@ -111,7 +111,7 @@ browser.copy.appleftoutaway = solstone యాప్ కూడా దీన్న
 
 browser.copy.appleftoutsiteson = మీ జర్నల్ నుండి మినహాయించబడింది, మీ స్క్రీన్‌లోని ఈ బ్రౌజర్ విండో మరియు స్క్రీన్ కార్యకలాపం కూడా.
 
-browser.copy.appleftoutunreadable = solstone ఎక్స్‌టెన్షన్ దీన్ని మినహాయిస్తుంది. solstone యాప్ ఇప్పుడు { $value1 } పేజీ చిరునామాలను చదవలేదు, కాబట్టి solstone యాప్ వాటిని చదవగలిగే వరకు { $value1 } మీ స్క్రీన్ నుండి అది స్వీకరించేదానిలో ఉండదు.
+browser.copy.appleftoutunreadable = solstone ఎక్స్‌టెన్షన్ దీన్ని మినహాయిస్తుంది. solstone యాప్ ఇప్పుడు { $value1 } పేజీ చిరునామాలను చదవలేకపోతోంది. వాటిని చదవగలిగే వరకు యాప్ మీ స్క్రీన్ నుంచి స్వీకరించే వాటిలో { $value1 } ఉండదు.
 
 browser.copy.apponlyleftout = solstone యాప్‌లో మినహాయించబడింది
 
@@ -143,27 +143,27 @@ browser.copy.couldntcheck = { $browser ->
    *[other] మీ బ్రౌజర్ ఏమి అనుమతిస్తుందో సరిచూడలేకపోయింది. మళ్ళీ ప్రయత్నించండి.
 }
 
-browser.copy.couldntstart = మీ సైట్‌లపై స్టార్ట్ చేయలేకపోయింది
+browser.copy.couldntstart = మీ సైట్‌లలో మొదలవలేదు
 
 browser.copy.deniednote = { $surface ->
-   *[safari-desktop] దీన్ని చేర్చడానికి, Safari వెబ్‌సైట్ సెట్టింగ్‌లలో దాన్ని అనుమతించండి‌కు సెట్ చేయండి.
-    [safari-mobile] దీన్ని చేర్చడానికి, సెట్టింగ్‌లలో యాప్‌లు, Safari, ఎక్స్‌టెన్షన్‌లు, solstone కింద దాన్ని అనుమతించండి‌కు సెట్ చేయండి.
+   *[safari-desktop] ఈ సైట్‌ను చేర్చాలంటే Safari వెబ్‌సైట్ సెట్టింగ్స్లో "అనుమతించండి" ఎంచుకోండి.
+    [safari-mobile] ఈ సైట్‌ను చేర్చాలంటే సెట్టింగ్స్ › యాప్‌లు › Safari › ఎక్స్‌టెన్షన్‌లు › solstoneలో "అనుమతించండి" ఎంచుకోండి.
 }
 
 browser.copy.deniedtitle = { $browser ->
-    [firefox] Firefox ఈ సైట్‌లను ఈ ఎక్స్‌టెన్షన్ స్వీకరించనివ్వదు:
-    [edge] Edge ఈ సైట్‌లను ఈ ఎక్స్‌టెన్షన్ స్వీకరించనివ్వదు:
-    [chrome] Chrome ఈ సైట్‌లను ఈ ఎక్స్‌టెన్షన్ స్వీకరించనివ్వదు:
-    [safari] Safari ఈ సైట్‌లను నిరాకరిస్తోంది, కాబట్టి అవి స్వీకరించబడవు:
-   *[other] మీ బ్రౌజర్ ఈ సైట్‌లను ఈ ఎక్స్‌టెన్షన్ స్వీకరించనివ్వదు:
+    [firefox] Firefox ఈ సైట్‌లను స్వీకరించడానికి ఎక్స్‌టెన్షన్‌కు అనుమతి ఇవ్వదు:
+    [edge] Edge ఈ సైట్‌లను స్వీకరించడానికి ఎక్స్‌టెన్షన్‌కు అనుమతి ఇవ్వదు:
+    [chrome] Chrome ఈ సైట్‌లను స్వీకరించడానికి ఎక్స్‌టెన్షన్‌కు అనుమతి ఇవ్వదు:
+    [safari] Safari ఈ సైట్‌లకు అనుమతి నిరాకరిస్తోంది. అందుకే ఇవి స్వీకరించబడవు:
+   *[other] మీ బ్రౌజర్ ఈ సైట్‌లను స్వీకరించడానికి ఎక్స్‌టెన్షన్‌కు అనుమతి ఇవ్వదు:
 }
 
 browser.copy.denyingsite = { $browser ->
-    [firefox] Firefox ఈ సైట్‌ను నిరాకరిస్తోంది
-    [edge] Edge ఈ సైట్‌ను నిరాకరిస్తోంది
-    [chrome] Chrome ఈ సైట్‌ను నిరాకరిస్తోంది
-    [safari] Safari ఈ సైట్‌ను నిరాకరిస్తోంది
-   *[other] మీ బ్రౌజర్ ఈ సైట్‌ను నిరాకరిస్తోంది
+    [firefox] Firefox ఈ సైట్‌కు అనుమతి నిరాకరిస్తోంది
+    [edge] Edge ఈ సైట్‌కు అనుమతి నిరాకరిస్తోంది
+    [chrome] Chrome ఈ సైట్‌కు అనుమతి నిరాకరిస్తోంది
+    [safari] Safari ఈ సైట్‌కు అనుమతి నిరాకరిస్తోంది
+   *[other] మీ బ్రౌజర్ ఈ సైట్‌కు అనుమతి నిరాకరిస్తోంది
 }
 
 browser.copy.desktopactivityon = solstone ఎక్స్‌టెన్షన్ ఈ సైట్‌ను స్వీకరించడం లేదు. ఈ బ్రౌజర్ కార్యకలాపం ఇంకా మీ జర్నల్‌లోకి వెళ్తుంది.
@@ -177,27 +177,27 @@ browser.copy.disclosure = { $place ->
 }
 
 browser.copy.disclosurepause = { $surface ->
-   *[desktop] solstone ఎక్స్‌టెన్షన్‌లో ఎప్పుడైనా పాజ్ చేయండి. solstone యాప్‌ను పాజ్ చేస్తే ఈ ఎక్స్‌టెన్షన్ కూడా ఆగుతుంది, సెట్టింగ్‌లలో దాన్ని ఆఫ్ చేస్తే తప్ప. పాజ్ చేయడం ఇప్పటికే స్వీకరించినదాన్ని నిలిచి ఉంచదు. ఒక సైట్‌ను తీసివేస్తే, దాని నుండి కొత్తది ఏదీ రాదు. మీ జర్నల్‌లో ఇప్పటికే ఉన్నది అక్కడే ఉంటుంది.
-    [mobile] solstone ఎక్స్‌టెన్షన్‌లో ఎప్పుడైనా పాజ్ చేయండి. పాజ్ చేయడం ఇప్పటికే స్వీకరించినదాన్ని నిలిచి ఉంచదు. ఒక సైట్‌ను తీసివేస్తే, దాని నుండి కొత్తది ఏదీ రాదు. మీ జర్నల్‌లో ఇప్పటికే ఉన్నది అక్కడే ఉంటుంది.
+   *[desktop] solstone ఎక్స్‌టెన్షన్‌లో ఎప్పుడైనా పాజ్ చేయండి. solstone యాప్‌ను పాజ్ చేస్తే ఈ ఎక్స్‌టెన్షన్ కూడా ఆగుతుంది, సెట్టింగ్‌లలో యాప్‌తో పాటు పాజ్ చేసే ఎంపికను ఆఫ్ చేస్తే తప్ప. ఇప్పటికే స్వీకరించినవి జర్నల్‌కు పంపడాన్ని పాజ్ ఆపదు. ఒక సైట్‌ను తీసివేస్తే, దాని నుండి కొత్తది ఏదీ రాదు. మీ జర్నల్‌లో ఇప్పటికే ఉన్నది అక్కడే ఉంటుంది.
+    [mobile] solstone ఎక్స్‌టెన్షన్‌లో ఎప్పుడైనా పాజ్ చేయండి. ఇప్పటికే స్వీకరించినవి జర్నల్‌కు పంపడాన్ని పాజ్ ఆపదు. ఒక సైట్‌ను తీసివేస్తే, దాని నుండి కొత్తది ఏదీ రాదు. మీ జర్నల్‌లో ఇప్పటికే ఉన్నది అక్కడే ఉంటుంది.
 }
 
 browser.copy.disclosureprivate = { $surface ->
-   *[desktop] solstone ఎక్స్‌టెన్షన్ అంతరంగిక విండోల నుండి ఏదీ స్వీకరించదు, మీ బ్రౌజర్ అక్కడ దాన్ని నడవనిస్తున్నా. ఇది ఈ ఎక్స్‌టెన్షన్‌కు మాత్రమే వర్తిస్తుంది.
-    [mobile] solstone ఎక్స్‌టెన్షన్ అంతరంగిక బ్రౌజింగ్ నుండి ఏదీ స్వీకరించదు, Safari అక్కడ దాన్ని నడవనిస్తున్నా. ఇది ఈ ఎక్స్‌టెన్షన్‌కు మాత్రమే వర్తిస్తుంది.
+   *[desktop] మీ బ్రౌజర్ అక్కడ ఎక్స్‌టెన్షన్‌ను నడవనిచ్చినా, solstone ఎక్స్‌టెన్షన్ అంతరంగిక విండోల నుంచి ఏదీ స్వీకరించదు. ఇది ఈ ఎక్స్‌టెన్షన్‌కు మాత్రమే వర్తిస్తుంది.
+    [mobile] Safari అక్కడ ఎక్స్‌టెన్షన్‌ను నడవనిచ్చినా, solstone ఎక్స్‌టెన్షన్ గోప్య బ్రౌజింగ్ నుంచి ఏదీ స్వీకరించదు. ఇది ఈ ఎక్స్‌టెన్షన్‌కు మాత్రమే వర్తిస్తుంది.
 }
 
-browser.copy.disclosurerest = మీ బ్రౌజర్‌లో మీరు అనుమతించిన సైట్‌లే solstone ఎక్స్‌టెన్షన్ స్వీకరించే సైట్‌లు, అది ప్రతి సైట్ అయి ఉండవచ్చు. ఆ సైట్‌లలో, ఒక ట్యాబ్ తెరిచి ఉన్నప్పుడల్లా, అది పేజీలోని వచనాన్ని మరియు సుమారు లేఅవుట్‌ను స్వీకరిస్తుంది, అంతా మీ జర్నల్‌లోకి వెళ్తుంది:
-    - మీరు చూడగలిగే వచనం, స్క్రోల్ చేస్తే కనిపించే వచనం, నేపథ్య ట్యాబ్‌లలోని వచనం, స్క్రీన్ రీడర్‌లకు మరియు టూల్‌టిప్‌లకు పేజీలు ఇచ్చే కొన్ని లేబుల్‌లు, మరియు పేజీలో ఉన్నా మీకు చూపని వచనం
-    - ప్రతి పేజీ చిరునామా, ? లేదా # తర్వాత ఉన్నది లేకుండా, దాని శీర్షిక, మీరు అందులో ఉన్న సమయం, మరియు దాని లింక్‌లు చూపే సైట్‌లు
-    - ట్యాబ్ ముందు ఉందా, దాని విండోకు ఫోకస్ ఉందా, ఆడియో లేదా వీడియో ప్లే అవుతోందా, పేజీ భాష, ఏ బ్రౌజర్ అనేది, మరియు ట్యాబ్ ఎంతసేపు తెరిచి ఉందనేది
-    - ఈమెయిల్ లేదా చాట్ సైట్‌లో, మీ సందేశాలు
-    - మీరు టైప్ చేసి ఇంకా పంపని కొన్ని పదాలు, మరియు ఒక సైట్ చూపేది ఏదైనా, మీరు రహస్యంగా భావించేది కూడా, ఒక ఈమెయిల్‌లోని కోడ్‌లాగా{ $blank }పిక్సెల్‌లు ఎప్పుడూ కాదు. ముడి HTML ఎప్పుడూ కాదు. మీరు మినహాయించిన సైట్‌లు స్వీకరించబడవు, కానీ ఆ పేజీల లోపల చూపే ఇతర సైట్‌లు స్వీకరించబడతాయి.{ $blank }అనలిటిక్స్ లేదు. టెలిమెట్రీ లేదు. ఫోన్ హోమ్ లేదు. ఎవరినీ లెక్కించలేదు.
+browser.copy.disclosurerest = మీ బ్రౌజర్‌లో మీరు అనుమతించే సైట్‌లను solstone ఎక్స్‌టెన్షన్ స్వీకరిస్తుంది. అవి అన్ని సైట్‌లూ కావచ్చు. ఆ సైట్‌ల ట్యాబ్ తెరిచి ఉన్నప్పుడు పేజీ వచనం, దాని అమరికను సుమారుగా స్వీకరిస్తుంది. అంతా మీ జర్నల్‌కు వెళ్తుంది:
+    - మీకు కనిపించే వచనం, స్క్రోల్ చేస్తే కనిపించే వచనం, నేపథ్య ట్యాబ్‌లలోని వచనం, స్క్రీన్ రీడర్‌లు, టూల్‌టిప్‌లకు ఇచ్చే కొన్ని లేబుల్‌లు, పేజీలో ఉన్నా మీకు చూపని వచనం
+    - ? లేదా # తర్వాతి భాగం లేని పేజీ చిరునామా, శీర్షిక, మీరు చూసిన సమయం, లింక్‌లు చూపే సైట్‌లు
+    - ట్యాబ్ ముందుందా, దాని విండోపై ఫోకస్ ఉందా, ఆడియో లేదా వీడియో ప్లే అయిందా, పేజీ భాష, బ్రౌజర్, ట్యాబ్ తెరిచి ఉన్న వ్యవధి
+    - ఈమెయిల్ లేదా చాట్ సైట్‌లో మీ సందేశాలు
+    - మీరు టైప్ చేసి పంపని కొన్ని పదాలు, సైట్ చూపించిన ఏదైనా, ఈమెయిల్‌లోని కోడ్‌లా మీరు రహస్యంగా భావించేది కూడా{ $blank }పిక్సెల్‌లు, ముడి HTML ఎప్పుడూ స్వీకరించదు. మీరు మినహాయించిన సైట్‌లను స్వీకరించదు, కానీ వాటి పేజీల్లో కనిపించే ఇతర సైట్‌లను స్వీకరిస్తుంది.{ $blank }అనలిటిక్స్ లేదు. టెలిమెట్రీ లేదు. తయారీదారుతో ఆటోమేటిక్ సంప్రదింపులు లేవు. ఎవరినీ లెక్కించదు.
 
 browser.copy.everysiteleftout = ప్రతి సైట్ · { $value1 } మినహాయించబడింది
 
 browser.copy.extensionleftout = solstone ఎక్స్‌టెన్షన్ దీన్ని మినహాయిస్తుంది.
 
-browser.copy.failadd = సైట్‌ను చేర్చలేకపోయింది. మళ్ళీ ప్రయత్నించండి.
+browser.copy.failadd = సైట్‌ను చేర్చలేకపోయింది. మళ్లీ ప్రయత్నించండి.
 
 browser.copy.failedbody = { $browser ->
     [firefox] Firefox‌లో ప్రతి సైట్‌ను ఆన్ చేయడంలో ఏదో తప్పు జరిగింది.
@@ -211,13 +211,13 @@ browser.copy.failgeneric = ఏదో తప్పు జరిగింది. �
 
 browser.copy.failleftout = ఈ సైట్ మినహాయించబడింది. ముందు మినహాయించడం ఆపండి.
 
-browser.copy.failpage = ఈ సైట్ నుండి ఒక పేజీని ఉంచుకోలేకపోయింది
+browser.copy.failpage = ఈ సైట్‌లో ఒక పేజీని ఉంచలేకపోయాం
 
 browser.copy.failpageretry = ఈ సైట్ నుండి ఒక పేజీని ఉంచుకోలేకపోయింది. పేజీ మారినప్పుడు ఎక్స్‌టెన్షన్ మళ్ళీ ప్రయత్నిస్తుంది.
 
 browser.copy.failrestartsite = ఈ సైట్‌పై స్టార్ట్ చేయలేకపోయింది. దాన్ని తీసివేసి మళ్ళీ చేర్చండి.
 
-browser.copy.failsave = దాన్ని సేవ్ చేయలేకపోయింది. మళ్ళీ ప్రయత్నించండి.
+browser.copy.failsave = సేవ్ కాలేదు. మళ్ళీ ప్రయత్నించండి.
 
 browser.copy.failsetupfirst = ముందు సెటప్ పూర్తి చేయండి.
 
@@ -225,7 +225,7 @@ browser.copy.failsite = ఈ సైట్‌లో ఏదో తప్పు జ�
 
 browser.copy.failsitefull = ఇప్పుడు ఈ సైట్ నుండి మరింతదానికి చోటు లేదు
 
-browser.copy.fielderror = ఒక వెబ్‌సైట్ చిరునామా ఇవ్వండి, mail.google.com లాగా.
+browser.copy.fielderror = సైట్ చిరునామా ఇవ్వండి, ఉదా. mail.google.com.
 
 browser.copy.hostalready = { $host } ఇప్పటికే మీ జాబితాలో ఉంది.
 
@@ -239,7 +239,7 @@ browser.copy.isntallowingeverywebsite = { $value1 } ప్రతి వెబ్
 
 browser.copy.leaveouthelp = bank.com మినహాయిస్తే, మరో పేజీ లోపల ఉన్నా, www.bank.com మరియు login.bank.com లాంటి bank.com సైట్‌లు మరియు పేజీలన్నీ మినహాయించబడతాయి. దాని పేజీల లోపల చూపే ఇతర సైట్‌లు ఇంకా పంచుకోబడతాయి, వాటిని కూడా మినహాయించకపోతే.
 
-browser.copy.leaveoutneedsaccess = సైట్‌లను మినహాయించడానికి, solstone యాప్ సెట్టింగ్‌లలో యాక్సెసిబిలిటీని అనుమతించండి.
+browser.copy.leaveoutneedsaccess = సైట్‌లను మినహాయించాలంటే solstone యాప్ సెట్టింగ్‌లలో యాక్సెసిబిలిటీ అనుమతి ఇవ్వండి.
 
 browser.copy.leaveoutnote = { $scope ->
    *[exact] దీన్ని మినహాయించడం దీనికి వర్తిస్తుంది: { $host }. దాని పేజీల లోపల చూపే ఇతర సైట్‌లు ఇంకా పంచుకోబడతాయి.
@@ -276,7 +276,7 @@ browser.copy.nowallowseverywebsiteevery = { $value1 } ఇప్పుడు ప�
 
 browser.copy.onlythesitesalreadyallows = { $value1 } ఇప్పటికే అనుమతించే సైట్‌లు మాత్రమే ఆన్ అయి ఉన్నాయి.
 
-browser.copy.permissiondeclinedonlythesites = అనుమతి నిరాకరించబడింది. { $value1 } ఇప్పటికే అనుమతించే సైట్‌లు మాత్రమే ఆన్ అయి ఉన్నాయి. ఒక సైట్‌ను చేర్చాలంటే, దాన్ని తెరిచి, { $value2 } నుండి solstone తెరిచి, ఈ సైట్‌ను చేర్చండి ఎంచుకోండి.
+browser.copy.permissiondeclinedonlythesites = అనుమతి ఇవ్వలేదు. { $value1 } ఇప్పటికే అనుమతించిన సైట్‌లు మాత్రమే ఆన్‌లో ఉన్నాయి. సైట్‌ను చేర్చాలంటే దాన్ని తెరవండి. { $value2 } నుంచి solstone తెరిచి "ఈ సైట్‌ను చేర్చండి" ఎంచుకోండి.
 
 browser.copy.permissionschanged = { $browser ->
     [firefox] సేవ్ చేస్తుండగా Firefox అనుమతులు మారాయి. మళ్ళీ ప్రయత్నించండి.
@@ -287,13 +287,13 @@ browser.copy.permissionschanged = { $browser ->
 }
 
 browser.copy.privatenote = { $surface ->
-   *[desktop] ఈ ఎక్స్‌టెన్షన్ అంతరంగిక బ్రౌజింగ్ నుండి ఏదీ స్వీకరించదు.
-    [mobile] ఈ ఎక్స్‌టెన్షన్ అంతరంగిక బ్రౌజింగ్ నుండి ఏదీ స్వీకరించదు.
+   *[desktop] ఈ ఎక్స్‌టెన్షన్ అంతరంగిక బ్రౌజింగ్ నుంచి ఏదీ స్వీకరించదు.
+    [mobile] ఈ ఎక్స్‌టెన్షన్ గోప్య బ్రౌజింగ్ నుంచి ఏదీ స్వీకరించదు.
 }
 
 browser.copy.privatestate = { $surface ->
    *[desktop] అంతరంగిక విండో
-    [mobile] అంతరంగిక బ్రౌజింగ్
+    [mobile] గోప్య బ్రౌజింగ్
 }
 
 browser.copy.restricted = { $browser ->
@@ -356,15 +356,15 @@ browser.copy.step3body = { $browser ->
    *[other] మీ బ్రౌజర్ దీన్ని అనుమతించమని మిమ్మల్ని అడుగుతుంది.
 }
 
-browser.copy.stepextensionsleft = ఎడమవైపు ఎక్స్‌టెన్షన్‌లు కింద, solstone ఎంచుకోండి.
+browser.copy.stepextensionsleft = ఎడమవైపు ఎక్స్‌టెన్షన్‌లలో solstone ఎంచుకోండి.
 
-browser.copy.stepforother = ఇతర వెబ్‌సైట్‌ల కోసం అనే దాన్ని అనుమతించండి‌కు సెట్ చేయండి.
+browser.copy.stepforother = "ఇతర వెబ్‌సైట్‌ల కోసం"లో "అనుమతించండి" ఎంచుకోండి.
 
-browser.copy.stepotherwebsites = ఇతర వెబ్‌సైట్‌ల కోసం అనే దాన్ని అనుమతించండి‌కు సెట్ చేయండి.
+browser.copy.stepotherwebsites = "ఇతర వెబ్‌సైట్‌ల కోసం"లో "అనుమతించండి" ఎంచుకోండి.
 
-browser.copy.stepsafariwebsites = Safariలో, Safari › సెట్టింగ్‌లు ఎంచుకోండి, తర్వాత వెబ్‌సైట్‌లు.
+browser.copy.stepsafariwebsites = Safari › సెట్టింగ్స్ › వెబ్‌సైట్‌లు తెరవండి.
 
-browser.copy.stepsettingsapps = సెట్టింగ్‌లలో, యాప్‌లు తెరవండి, తర్వాత Safari, తర్వాత ఎక్స్‌టెన్షన్‌లు, తర్వాత solstone.
+browser.copy.stepsettingsapps = సెట్టింగ్స్ › యాప్‌లు › Safari › ఎక్స్‌టెన్షన్‌లు › solstone తెరవండి.
 
 browser.copy.stillallowseverywebsite = { $value1 } ఇంకా ప్రతి వెబ్‌సైట్‌ను అనుమతిస్తోంది.
 
@@ -377,8 +377,8 @@ browser.copy.truncation = ఈ సైట్‌లో మీరు పంచుక
 browser.copy.tryagain = మళ్ళీ ప్రయత్నించండి
 
 browser.copy.unknownnote = { $surface ->
-   *[safari-desktop] Safari వెబ్‌సైట్ సెట్టింగ్‌లలో అది నిరాకరించండి‌కు సెట్ అయి ఉంటే, అది స్వీకరించబడదు.
-    [safari-mobile] సెట్టింగ్‌లలో యాప్‌లు, Safari, ఎక్స్‌టెన్షన్‌లు, solstone కింద అది నిరాకరించండి‌కు సెట్ అయి ఉంటే, అది స్వీకరించబడదు.
+   *[safari-desktop] Safari వెబ్‌సైట్ సెట్టింగ్స్లో ఈ సైట్‌కు "తిరస్కరించండి" ఎంచుకుంటే అది స్వీకరించబడదు.
+    [safari-mobile] సెట్టింగ్స్ › యాప్‌లు › Safari › ఎక్స్‌టెన్షన్‌లు › solstoneలో ఈ సైట్‌కు "తిరస్కరించండి" ఎంచుకుంటే అది స్వీకరించబడదు.
 }
 
 browser.copy.unknownstate = ఈ ఎక్స్‌టెన్షన్ ఈ పేజీ వద్దకు చేరలేదు
@@ -395,7 +395,7 @@ browser.extension.clearedextensionsstorage = మీరు ఈ ఎక్స్‌
 
 browser.extension.clearedextensionsstorage2 = మీరు ఈ ఎక్స్‌టెన్షన్ నిల్వను తుడిచివేశారు, కాబట్టి అది పాజ్ అయి ఉంది. మీరు కొనసాగించినప్పుడు, solstone యాప్‌లో మీరు మినహాయించినది తప్ప, Safari అనుమతించే ప్రతి సైట్ మీ జర్నల్‌లోకి వెళ్తుంది.
 
-browser.extension.enterwebsiteaddresslike = వెబ్‌సైట్ చిరునామా ఎంటర్ చేయండి, bank.com లాగా.
+browser.extension.enterwebsiteaddresslike = సైట్ చిరునామా ఇవ్వండి, ఉదా. bank.com.
 
 browser.extension.everysiteoffexcept = మీరు ఒక్కొక్కటిగా చేర్చిన సైట్‌లు తప్ప, ప్రతి సైట్ ఆఫ్‌లో ఉంది.
 
@@ -403,9 +403,9 @@ browser.extension.everysiteoffincluding = మీరు ఒక్కొక్క�
 
 browser.extension.everywebsiteincludingones = మీ బ్రౌజర్ అనుమతించాక, మీరు తర్వాత వెళ్లేవాటితో సహా, ప్రతి వెబ్‌సైట్. సైట్‌లను మినహాయించవచ్చు.
 
-browser.extension.extensionsbuttonsafaris = Safari చిరునామా బార్‌లోని ఎక్స్‌టెన్షన్‌ల బటన్
+browser.extension.extensionsbuttonsafaris = Safari చిరునామా బార్‌లో ఎక్స్‌టెన్షన్‌ల బటన్
 
-browser.extension.extensiontakesnothingfrom = ఈ ఎక్స్‌టెన్షన్ అంతరంగిక విండోల నుండి ఏదీ స్వీకరించదు.
+browser.extension.extensiontakesnothingfrom = ఈ ఎక్స్‌టెన్షన్ అంతరంగిక విండోల నుంచి ఏదీ స్వీకరించదు.
 
 browser.extension.extensiontakesonlysites = ఈ ఎక్స్‌టెన్షన్ మీరు చేర్చిన సైట్‌లను మాత్రమే స్వీకరిస్తుంది, అంతా మీ జర్నల్‌లోకి వెళ్తుంది.
 
@@ -413,13 +413,13 @@ browser.extension.onlysitesallowopen = మీరు అనుమతించే 
 
 browser.extension.onlysitessafarialready = Safari ఇప్పటికే అనుమతించే సైట్‌లు మాత్రమే ఆన్ అయి ఉన్నాయి. ప్రతి సైట్‌ను పంచుకోవడానికి:
 
-browser.extension.safarispagemenu = Safari పేజీ మెనూ
+browser.extension.safarispagemenu = Safari పేజీ మెన్యూ
 
-browser.extension.safaristillisnt = Safari ఇంకా ప్రతి వెబ్‌సైట్‌ను అనుమతించడం లేదు. అన్ని వెబ్‌సైట్‌లు (లేదా ఇతర వెబ్‌సైట్‌లు) అనే దాన్ని అనుమతించండి‌కు సెట్ చేయండి.
+browser.extension.safaristillisnt = Safari ఇంకా అన్ని సైట్‌లను అనుమతించదు. "అన్ని వెబ్‌సైట్‌లు" లేదా "ఇతర వెబ్‌సైట్‌లు"లో "అనుమతించండి" ఎంచుకోండి.
 
-browser.extension.safaristillisnt2 = Safari ఇంకా ప్రతి వెబ్‌సైట్‌ను అనుమతించడం లేదు. ఇతర వెబ్‌సైట్‌ల కోసం అనే దాన్ని అనుమతించండి‌కు సెట్ చేయండి.
+browser.extension.safaristillisnt2 = Safari ఇంకా అన్ని సైట్‌లను అనుమతించదు. "ఇతర వెబ్‌సైట్‌ల కోసం"లో "అనుమతించండి" ఎంచుకోండి.
 
-browser.extension.setallwebsitesother = అన్ని వెబ్‌సైట్‌లు (లేదా ఇతర వెబ్‌సైట్‌లు) అనే దాన్ని అనుమతించండి‌కు సెట్ చేయండి.
+browser.extension.setallwebsitesother = "అన్ని వెబ్‌సైట్‌లు" లేదా "ఇతర వెబ్‌సైట్‌లు"లో "అనుమతించండి" ఎంచుకోండి.
 
 browser.extension.shareall = అంతా పంచుకోండి
 
@@ -427,15 +427,15 @@ browser.extension.sharethemtoo = వాటిని కూడా పంచుక
 
 browser.extension.sharingeverysiteincludes = ప్రతి సైట్‌ను పంచుకోవడంలో ఈమెయిల్ మరియు చాట్ సైట్‌లలోని సందేశాలు, మీరు టైప్ చేసి ఇంకా పంపని పదాలు ఉంటాయి, అంతా మీ జర్నల్‌లోకి వెళ్తుంది.
 
-browser.extension.sitesetdenythere = అక్కడ నిరాకరించండి‌కు సెట్ చేసిన సైట్ ఆఫ్‌లోనే ఉంటుంది.
+browser.extension.sitesetdenythere = అక్కడ "తిరస్కరించండి" ఎంచుకున్న సైట్ ఆఫ్‌లోనే ఉంటుంది.
 
-browser.extension.solstoneextensionleavesout = solstone ఎక్స్‌టెన్షన్ దీన్ని మినహాయిస్తుంది. యాక్సెసిబిలిటీ వచ్చే వరకు solstone యాప్ వెబ్‌సైట్‌లను మినహాయించలేదు.
+browser.extension.solstoneextensionleavesout = solstone ఎక్స్‌టెన్షన్ దీన్ని మినహాయిస్తుంది. solstone యాప్ సైట్‌లను మినహాయించాలంటే యాక్సెసిబిలిటీ అనుమతి కావాలి.
 
 browser.extension.stopsharingeverysite = ప్రతి సైట్‌ను పంచుకోవడం ఆపండి
 
-browser.extension.stopsharingeverysite2 = ప్రతి సైట్‌ను పంచుకోవడం ఆపడానికి, సెట్టింగ్‌లలో యాప్‌లు, Safari, ఎక్స్‌టెన్షన్‌లు, solstone కింద అన్ని వెబ్‌సైట్‌లు (లేదా ఇతర వెబ్‌సైట్‌లు) అనే దాన్ని అడగండి‌కు సెట్ చేయండి.
+browser.extension.stopsharingeverysite2 = అన్ని సైట్‌లను పంచుకోవడం ఆపాలంటే సెట్టింగ్స్ › యాప్‌లు › Safari › ఎక్స్‌టెన్షన్‌లు › solstoneలో "అన్ని వెబ్‌సైట్‌లు" లేదా "ఇతర వెబ్‌సైట్‌లు"కి "అడగండి" ఎంచుకోండి.
 
-browser.extension.stopsharingeverysite3 = ప్రతి సైట్‌ను పంచుకోవడం ఆపడానికి, Safari వెబ్‌సైట్ సెట్టింగ్‌లలో ఇతర వెబ్‌సైట్‌ల కోసం అనే దాన్ని అడగండి‌కు సెట్ చేయండి.
+browser.extension.stopsharingeverysite3 = అన్ని సైట్‌లను పంచుకోవడం ఆపాలంటే Safari వెబ్‌సైట్ సెట్టింగ్స్లో "ఇతర వెబ్‌సైట్‌ల కోసం"కి "అడగండి" ఎంచుకోండి.
 
 browser.failure.raw = ఏదో తప్పు జరిగింది: { $raw }
 
@@ -544,7 +544,7 @@ browser.popup.manage = నిర్వహించండి ›
 
 browser.popup.notadded = చేర్చబడలేదు
 
-browser.popup.nottakenin = ఇప్పుడు స్వీకరించబడడం లేదు
+browser.popup.nottakenin = ప్రస్తుతం స్వీకరించదు
 
 browser.popup.pauseall = { $phase ->
    *[running] అన్నీ పాజ్ చేయండి
@@ -562,12 +562,12 @@ browser.popup.settings = సెట్టింగ్‌లు ›
 browser.popup.sharing = పంచుకోవడం
 
 browser.popup.sitecountallon = { $count ->
-    [one] { $count } సైట్, అన్నీ ఆన్
+    [one] { $count } సైట్, ఆన్
    *[other] { $count } సైట్‌లు, అన్నీ ఆన్
 }
 
 browser.popup.sitecountallpaused = { $count ->
-    [one] { $count } సైట్, అన్నీ పాజ్
+    [one] { $count } సైట్, పాజ్
    *[other] { $count } సైట్‌లు, అన్నీ పాజ్
 }
 
@@ -601,8 +601,8 @@ browser.status.apppausednote = { $place ->
 }
 
 browser.status.apppausedreason = { $surface ->
-   *[desktop] పాజ్ చేయడం ఇప్పటికే స్వీకరించినదాన్ని నిలిచి ఉంచదు. solstone యాప్ నుండి కొనసాగించండి.
-    [mobile] పాజ్ చేయడం ఇప్పటికే స్వీకరించినదాన్ని నిలిచి ఉంచదు. solstone యాప్‌లో Safari‌ను కొనసాగించండి.
+   *[desktop] ఇప్పటికే స్వీకరించినవి జర్నల్‌కు పంపడాన్ని పాజ్ ఆపదు. solstone యాప్ నుండి కొనసాగించండి.
+    [mobile] ఇప్పటికే స్వీకరించినవి జర్నల్‌కు పంపడాన్ని పాజ్ ఆపదు. solstone యాప్‌లో Safari‌ను కొనసాగించండి.
 }
 
 browser.status.cantreach = solstone యాప్‌తో కనెక్ట్ కాలేదు
@@ -663,9 +663,9 @@ browser.status.keptfornowreason = { $place ->
 }
 
 browser.status.keptwaiting = { $place ->
-   *[computer] ఈ కంప్యూటర్‌లో నిలిచి ఉంది, మీ జర్నల్‌లోకి వెళ్లడానికి వేచి ఉంది.
-    [iphone] ఈ iphone‌లో నిలిచి ఉంది, మీ జర్నల్‌లోకి వెళ్లడానికి వేచి ఉంది.
-    [ipad] ఈ ipad‌లో నిలిచి ఉంది, మీ జర్నల్‌లోకి వెళ్లడానికి వేచి ఉంది.
+   *[computer] ఈ కంప్యూటర్‌లో ఉంది, మీ జర్నల్‌కు చేరడానికి వేచి ఉంది
+    [iphone] ఈ iphone‌లో ఉంది, మీ జర్నల్‌కు చేరడానికి వేచి ఉంది
+    [ipad] ఈ ipad‌లో ఉంది, మీ జర్నల్‌కు చేరడానికి వేచి ఉంది
 }
 
 browser.status.lastpages = చివరి పేజీలు మీ జర్నల్‌కు చేరాయి
@@ -684,7 +684,7 @@ browser.status.nothingnew = కొత్తది ఏదీ స్వీకర�
 
 browser.status.nothingrightnow = ఇప్పుడు కొత్తది ఏదీ స్వీకరించబడడం లేదు
 
-browser.status.nothingwaiting = మీ జర్నల్‌లోకి వెళ్లడానికి ఏదీ వేచి లేదు
+browser.status.nothingwaiting = మీ జర్నల్‌కు చేరాల్సినవి ఏవీ లేవు
 
 browser.status.notpaired = { $place ->
    *[computer] ఈ కంప్యూటర్‌లోని solstone యాప్‌ను మీ జర్నల్‌తో పెయిరింగ్ చేయండి, తర్వాత తిరిగి రండి.
@@ -694,9 +694,9 @@ browser.status.notpaired = { $place ->
 
 browser.status.notpairedheadline = solstone యాప్ ఇంకా పెయిర్ కాలేదు.
 
-browser.status.notreaching = మీ జర్నల్‌తో కనెక్ట్ కావడం లేదు
+browser.status.notreaching = మీ జర్నల్‌కు చేరడం లేదు
 
-browser.status.nowordyet = మీ జర్నల్‌తో కనెక్ట్ అవుతోందో లేదో ఇంకా తెలియదు
+browser.status.nowordyet = మీ జర్నల్‌కు చేరుతోందో ఇంకా తెలియదు
 
 browser.status.openandadd = మీరు పంచుకోవాలనుకునే సైట్‌ను తెరిచి, ఈ సైట్‌ను చేర్చండి ఎంచుకోండి.
 
@@ -704,11 +704,11 @@ browser.status.pagesoff = solstone యాప్‌లో బ్రౌజర్ �
 
 browser.status.pausedhere = ఈ బ్రౌజర్‌లో పాజ్ అయి ఉంది
 
-browser.status.pausedoesnthold = పాజ్ చేయడం ఇప్పటికే స్వీకరించినదాన్ని నిలిచి ఉంచదు.
+browser.status.pausedoesnthold = ఇప్పటికే స్వీకరించినవి పంపడాన్ని పాజ్ ఆపదు.
 
 browser.status.pressure = ఈ బ్రౌజర్ నుండి మీరు పంచుకున్నది solstone యాప్ అంగీకరించే వరకు వేచి ఉంది. చోటు వచ్చాక కొత్త పేజీలు మళ్ళీ స్వీకరించబడతాయి.
 
-browser.status.reaching = మీ జర్నల్‌తో కనెక్ట్ అవుతోంది
+browser.status.reaching = మీ జర్నల్‌కు చేరుతోంది
 
 browser.status.readthenchoose = solstone ఎక్స్‌టెన్షన్ స్వీకరించేది చదవండి, తర్వాత మీ మొదటి సైట్‌ను ఎంచుకోండి.
 
@@ -735,7 +735,7 @@ browser.status.unavailablereason = solstone ఎక్స్‌టెన్షన
 
 browser.status.untilanswers = అది స్పందించే వరకు ఏదీ స్వీకరించబడదు
 
-browser.status.untilpaired = అది పెయిర్ అయ్యే వరకు ఏదీ స్వీకరించబడదు
+browser.status.untilpaired = పెయిర్ అయ్యేదాకా స్వీకరించదు
 
 browser.status.untilroom = చోటు వచ్చే వరకు కొత్తది ఏదీ స్వీకరించబడదు
 
@@ -764,9 +764,9 @@ browser.status.updatechecking = { $place ->
 browser.status.updateextension = solstone ఎక్స్‌టెన్షన్‌ను అప్‌డేట్ చేయండి
 
 browser.status.updatefirefoxmanual = { $place ->
-   *[computer] ఈ కంప్యూటర్‌లోని solstone యాప్‌కు ఈ ఎక్స్‌టెన్షన్ కొత్త వెర్షన్ కావాలి. Firefoxలో యాడ్-ఆన్‌లు మరియు థీమ్‌లు తెరవండి, తర్వాత గేర్ మెనూ నుండి అప్‌డేట్‌లు సరిచూడండి ఎంచుకోండి.
-    [iphone] ఈ iphone‌లోని solstone యాప్‌కు ఈ ఎక్స్‌టెన్షన్ కొత్త వెర్షన్ కావాలి. Firefoxలో యాడ్-ఆన్‌లు మరియు థీమ్‌లు తెరవండి, తర్వాత గేర్ మెనూ నుండి అప్‌డేట్‌లు సరిచూడండి ఎంచుకోండి.
-    [ipad] ఈ ipad‌లోని solstone యాప్‌కు ఈ ఎక్స్‌టెన్షన్ కొత్త వెర్షన్ కావాలి. Firefoxలో యాడ్-ఆన్‌లు మరియు థీమ్‌లు తెరవండి, తర్వాత గేర్ మెనూ నుండి అప్‌డేట్‌లు సరిచూడండి ఎంచుకోండి.
+   *[computer] ఈ కంప్యూటర్‌లోని solstone యాప్‌కు ఈ ఎక్స్‌టెన్షన్ కొత్త వెర్షన్ కావాలి. Firefoxలో "పొడగింతలు, అలంకారాలు" విభాగాన్ని తెరవండి. గేర్ మెనూలో "నవీకరణల కొరకు పరిశీలించు" ఎంచుకోండి.
+    [iphone] ఈ iphone‌లోని solstone యాప్‌కు ఈ ఎక్స్‌టెన్షన్ కొత్త వెర్షన్ కావాలి. Firefoxలో "పొడగింతలు, అలంకారాలు" విభాగాన్ని తెరవండి. గేర్ మెనూలో "నవీకరణల కొరకు పరిశీలించు" ఎంచుకోండి.
+    [ipad] ఈ ipad‌లోని solstone యాప్‌కు ఈ ఎక్స్‌టెన్షన్ కొత్త వెర్షన్ కావాలి. Firefoxలో "పొడగింతలు, అలంకారాలు" విభాగాన్ని తెరవండి. గేర్ మెనూలో "నవీకరణల కొరకు పరిశీలించు" ఎంచుకోండి.
 }
 
 browser.status.updatepending = { $place ->
@@ -789,4 +789,4 @@ browser.status.waitedweek = { $place ->
     [ipad] Safari నుండి కొన్ని పేజీలు మీ జర్నల్‌లోకి వెళ్లడానికి ఒక వారం కంటే ఎక్కువ వేచి ఉన్నాయి. అవి ఇంకా ఈ ipad‌లో నిలిచి ఉన్నాయి. solstone యాప్‌ను తెరిస్తే అవి మీ జర్నల్‌లోకి వెళ్తాయి.
 }
 
-browser.status.waitedweekheadline = కొన్ని పేజీలు ఒక వారం కంటే ఎక్కువ వేచి ఉన్నాయి
+browser.status.waitedweekheadline = కొన్ని పేజీలు వారం పైగా వేచి ఉన్నాయి

@@ -340,9 +340,9 @@ browser.copy.step1cantreach = { $place ->
 browser.copy.step1intakeoff = active-les dans les sources des paramètres de l’app solstone. la page passe à la suite toute seule.
 
 browser.copy.step1notpaired = { $place ->
-   *[computer] associe l’app solstone sur cet ordinateur à ton journal. cette page passe alors d’elle-même à la suite.
-    [iphone] associe l’app solstone sur cet iphone à ton journal et confirme la marque de ton journal. cette page passe alors d’elle-même à la suite.
-    [ipad] associe l’app solstone sur cet ipad à ton journal et confirme la marque de ton journal. cette page passe alors d’elle-même à la suite.
+   *[computer] associe l’app solstone sur cet ordinateur à ton journal. cette page passe à la suite dès que c’est fait.
+    [iphone] associe l’app solstone sur cet iphone à ton journal et confirme la marque de ton journal. cette page passe à la suite dès que c’est fait.
+    [ipad] associe l’app solstone sur cet ipad à ton journal et confirme la marque de ton journal. cette page passe à la suite dès que c’est fait.
     }
 
 browser.copy.step1openapp = { $place ->
@@ -394,7 +394,7 @@ browser.copy.warm2 = l’app solstone reçoit ce que tu partages avec elle, et t
 
 browser.copy.warm3 = ton journal est toujours privé, rien qu’à toi.
 
-browser.extension.addingsitecoversevery = ajouter un site couvre tous les sites et pages qui en dépendent.
+browser.extension.addingsitecoversevery = ajouter un site couvre tous les sites et pages sous son nom.
 
 browser.extension.clearedextensionsstorage = tu as effacé le stockage de cette extension. elle est donc en pause et les sites que tu avais exclus ne le sont plus. à la reprise, tous les sites autorisés par Safari iront dans ton journal.
 

@@ -15,7 +15,7 @@ browser.about.journalunknown = journal 未知
 
 browser.about.justnow = 刚刚
 
-browser.about.lastseen = { $space }· 上次见到 { $value1 }
+browser.about.lastseen = { $space }· 上次连上 { $value1 }
 
 browser.about.lines = { $own }
     { $journal }
@@ -36,14 +36,14 @@ browser.chrome.itgoesto = 去向
 
 browser.copy.accessdeniedhelp = { $surface ->
        *[safari-desktop] 要纳入一个网站，在 Safari 为 solstone 提供的网站设置里把它设为“允许”。
-        [safari-mobile] 要纳入一个网站，在“设置”的“应用”、Safari、“扩展”、solstone 中把它设为“允许”。
+        [safari-mobile] 要纳入一个网站，在“设置”>“App”>“Safari 浏览器”>“扩展”> solstone 中把它设为“允许”。
     }
 
 browser.copy.accessgrantedjoin = { $granted }
 
 browser.copy.accessgrantednote = { $surface ->
        *[safari-desktop] 在 Safari 的网站设置中设为“拒绝”的网站会保持关闭。
-        [safari-mobile] 在“设置”的“应用”、Safari、“扩展”、solstone 中设为“拒绝”的网站会保持关闭。
+        [safari-mobile] 在“设置”>“App”>“Safari 浏览器”>“扩展”> solstone 中设为“拒绝”的网站会保持关闭。
     }
 
 browser.copy.addblockedbelow = Safari 允许 { $under } 时，不会再询问 { $arg1 }。要添加 { $arg3 }，在 Safari 的网站设置中把它设为“允许”。
@@ -67,7 +67,7 @@ browser.copy.addhelpjoined = { $browser ->
         [edge] 你在 Edge 自己的设置里允许的网站，这里也会开启。
         [chrome] 你在 Chrome 自己的设置里允许的网站，这里也会开启。
         [safari] 你在 Safari 自己的设置里允许的网站，这里也会开启。
-       *[other] 你在你的浏览器自己的设置里允许的网站，这里也会开启。
+       *[other] 你在浏览器设置里允许的网站，这里也会开启。
     }
 
 browser.copy.addhelpsuffix = { $browser ->
@@ -75,7 +75,7 @@ browser.copy.addhelpsuffix = { $browser ->
         [edge] 你在 Edge 自己的设置里允许的网站，也会添加到这里。
         [chrome] 你在 Chrome 自己的设置里允许的网站，也会添加到这里。
         [safari] 你在 Safari 自己的设置里允许的网站，也会添加到这里。
-       *[other] 你在你的浏览器自己的设置里允许的网站，也会添加到这里。
+       *[other] 你在浏览器设置里允许的网站，也会添加到这里。
     }
 
 browser.copy.addnotnow = 现在无法添加网站。原因见上方状态。
@@ -106,7 +106,7 @@ browser.copy.alreadyallowseverywebsiteso = { $value1 } 已经允许每一个网�
 
 browser.copy.appleftoutaway = solstone 应用也会排除它。
 
-browser.copy.appleftoutsiteson = 被排除在你的 journal 之外，包括你屏幕上的此浏览器窗口和活动。
+browser.copy.appleftoutsiteson = 不会进入你的 journal，屏幕画面和活动也不包含这个浏览器窗口。
 
 browser.copy.appleftoutunreadable = solstone 扩展会排除它。solstone 应用目前无法读取 { $value1 } 的页面地址，因此在能够读取之前，应用从你的屏幕收下的内容不会包括 { $value1 }。
 
@@ -144,7 +144,7 @@ browser.copy.couldntstart = 无法在你的网站上开始
 
 browser.copy.deniednote = { $surface ->
        *[safari-desktop] 要纳入它，在 Safari 的网站设置中把它设为“允许”。
-        [safari-mobile] 要纳入它，在“设置”的“应用”、Safari、“扩展”、solstone 中把它设为“允许”。
+        [safari-mobile] 要纳入它，在“设置”>“App”>“Safari 浏览器”>“扩展”> solstone 中把它设为“允许”。
     }
 
 browser.copy.deniedtitle = { $browser ->
@@ -168,9 +168,9 @@ browser.copy.desktopactivityon = solstone 扩展没有在收下此网站。此�
 browser.copy.desktopscreenon = solstone 扩展没有在收下此网站。你的屏幕仍会进入你的 journal。
 
 browser.copy.disclosure = { $place ->
-       *[computer] 去向：没有任何内容离开此浏览器，只会交给这台电脑上的 solstone 应用。从那里，它经由 solstone 应用已经在用的连接进入你的 journal。
-        [iphone] 去向：没有任何内容离开此浏览器，只会交给这台 iphone 上的 solstone 应用。从那里，它经由 solstone 应用已经在用的连接进入你的 journal。solstone 应用关闭时，solstone 扩展仍会继续收下你允许的网站。收下的内容会留在这台 iphone 上，等你下次打开 solstone 应用时进入你的 journal。
-        [ipad] 去向：没有任何内容离开此浏览器，只会交给这台 ipad 上的 solstone 应用。从那里，它经由 solstone 应用已经在用的连接进入你的 journal。solstone 应用关闭时，solstone 扩展仍会继续收下你允许的网站。收下的内容会留在这台 ipad 上，等你下次打开 solstone 应用时进入你的 journal。
+       *[computer] 去向：内容从此浏览器只会交给这台电脑上的 solstone 应用。再通过 solstone 应用已经在用的连接进入你的 journal。
+        [iphone] 去向：内容从此浏览器只会交给这台 iphone 上的 solstone 应用。再通过 solstone 应用已经在用的连接进入你的 journal。solstone 应用关闭时，solstone 扩展仍会继续收下你允许的网站。收下的内容会留在这台 iphone 上，等你下次打开 solstone 应用时进入你的 journal。
+        [ipad] 去向：内容从此浏览器只会交给这台 ipad 上的 solstone 应用。再通过 solstone 应用已经在用的连接进入你的 journal。solstone 应用关闭时，solstone 扩展仍会继续收下你允许的网站。收下的内容会留在这台 ipad 上，等你下次打开 solstone 应用时进入你的 journal。
     }
 
 browser.copy.disclosurepause = { $surface ->
@@ -180,15 +180,15 @@ browser.copy.disclosurepause = { $surface ->
 
 browser.copy.disclosureprivate = { $surface ->
        *[desktop] solstone 扩展不会从隐私窗口收下任何内容，即使你的浏览器允许它在那里运行。这只涵盖此扩展。
-        [mobile] solstone 扩展不会从隐私浏览收下任何内容，即使 Safari 允许它在那里运行。这只涵盖此扩展。
+        [mobile] solstone 扩展不会从无痕浏览收下任何内容，即使 Safari 允许它在那里运行。这只涵盖此扩展。
     }
 
 browser.copy.disclosurerest = 你在浏览器中允许的网站，就是 solstone 扩展收下的网站，其中可以包括每一个网站。在这些网站上，只要标签页开着，它就收下页面的文字和大致布局，并且全部进入你的 journal：
     - 你能看到的文字、滚动才能看到的文字、后台标签页中的文字、页面提供给屏幕阅读器和工具提示的一些标签，以及页面里有但没有显示给你的文字
-    - 每个页面的地址（去掉 ? 或 # 之后的部分）、标题、你在这个页面上的时间，以及链接指向的网站
-    - 标签页是否在最前面、它的窗口是否处于焦点、是否正在播放音频或视频、页面语言、是哪个浏览器，以及标签页打开了多久
+    - 每个页面的地址（去掉 ? 或 # 之后的部分）、标题、你访问页面的时间，以及链接指向的网站
+    - 标签页是否在前台、所在窗口是否获得焦点、是否正在播放音频或视频、页面语言、是哪个浏览器，以及标签页打开了多久
     - 在邮件或聊天网站上，你的消息
-    - 一些你已经输入但还没有发送的文字，以及网站显示的任何内容，哪怕是你认为要保密的，例如邮件里的一串代码{ $blank }绝不收下像素。绝不收下原始 HTML。你排除的网站不会被收下，但这些页面中显示的其他网站仍会被收下。{ $blank }没有分析。没有遥测。不会回传。不统计任何人。
+    - 一些你已经输入但还没有发送的文字，以及网站显示的任何内容，哪怕是你认为要保密的，例如邮件里的一串代码{ $blank }绝不收下像素。绝不收下原始 HTML。你排除的网站不会被收下，但这些页面中显示的其他网站仍会被收下。{ $blank }没有分析。没有遥测。不会主动向服务方回传数据。没人做过统计。
 
 browser.copy.everysiteleftout = 所有网站 · 已排除 { $value1 }
 
@@ -220,7 +220,7 @@ browser.copy.failsetupfirst = 先完成设置。
 
 browser.copy.failsite = 此网站上出了问题
 
-browser.copy.failsitefull = 此网站目前没有更多空间
+browser.copy.failsitefull = 目前没有空间保留此网站的更多内容
 
 browser.copy.fielderror = 输入网站地址，例如 mail.google.com。
 
@@ -322,26 +322,26 @@ browser.copy.sheettitle = { $scope ->
 browser.copy.sownsettingsdont = { $value1 } 自己的设置不会显示你排除的网站。它们在 solstone 自己的列表里。
 
 browser.copy.step1cantreach = { $place ->
-       *[computer] solstone 扩展与这台电脑上的 solstone 应用配合工作，没有它就不会收下任何内容。如果这台电脑上还没有 solstone 应用，到 { $site } 获取。solstone 应用一应答，此页面会自己继续。
-        [iphone] solstone 扩展与这台 iphone 上的 solstone 应用配合工作，没有它就不会收下任何内容。如果这台 iphone 上还没有 solstone 应用，到 { $site } 获取。solstone 应用一应答，此页面会自己继续。
-        [ipad] solstone 扩展与这台 ipad 上的 solstone 应用配合工作，没有它就不会收下任何内容。如果这台 ipad 上还没有 solstone 应用，到 { $site } 获取。solstone 应用一应答，此页面会自己继续。
+       *[computer] solstone 扩展与这台电脑上的 solstone 应用配合工作，没有它就不会收下任何内容。如果这台电脑上还没有 solstone 应用，到 { $site } 获取。solstone 应用一应答，此页面会自动进入下一步。
+        [iphone] solstone 扩展与这台 iphone 上的 solstone 应用配合工作，没有它就不会收下任何内容。如果这台 iphone 上还没有 solstone 应用，到 { $site } 获取。solstone 应用一应答，此页面会自动进入下一步。
+        [ipad] solstone 扩展与这台 ipad 上的 solstone 应用配合工作，没有它就不会收下任何内容。如果这台 ipad 上还没有 solstone 应用，到 { $site } 获取。solstone 应用一应答，此页面会自动进入下一步。
     }
 
-browser.copy.step1intakeoff = 在 solstone 应用的设置里，到来源下面开启它们。此页面会自己继续。
+browser.copy.step1intakeoff = 在 solstone 应用的设置里，到来源下面开启它们。此页面会自动进入下一步。
 
 browser.copy.step1notpaired = { $place ->
-       *[computer] 把这台电脑上的 solstone 应用与你的 journal 配对。配对完成后，此页面会自己继续。
-        [iphone] 把这台 iphone 上的 solstone 应用与你的 journal 配对，并确认你的 journal 的标记。你完成后，此页面会自己继续。
-        [ipad] 把这台 ipad 上的 solstone 应用与你的 journal 配对，并确认你的 journal 的标记。你完成后，此页面会自己继续。
+       *[computer] 把这台电脑上的 solstone 应用与你的 journal 配对。配对完成后，此页面会自动进入下一步。
+        [iphone] 把这台 iphone 上的 solstone 应用与你的 journal 配对，并确认你的 journal 的标记。你完成后，此页面会自动进入下一步。
+        [ipad] 把这台 ipad 上的 solstone 应用与你的 journal 配对，并确认你的 journal 的标记。你完成后，此页面会自动进入下一步。
     }
 
 browser.copy.step1openapp = { $place ->
-       *[computer] solstone 扩展与这台电脑上的 solstone 应用配合工作，没有它就不会收下任何内容。打开 solstone 应用以继续。它一应答，此页面会自己继续。
-        [iphone] solstone 扩展与这台 iphone 上的 solstone 应用配合工作，没有它就不会收下任何内容。solstone 应用目前没有应答。此扩展会自行重试，它一应答，此页面会自己继续。
-        [ipad] solstone 扩展与这台 ipad 上的 solstone 应用配合工作，没有它就不会收下任何内容。solstone 应用目前没有应答。此扩展会自行重试，它一应答，此页面会自己继续。
+       *[computer] solstone 扩展与这台电脑上的 solstone 应用配合工作，没有它就不会收下任何内容。打开 solstone 应用以继续。它一应答，此页面会自动进入下一步。
+        [iphone] solstone 扩展与这台 iphone 上的 solstone 应用配合工作，没有它就不会收下任何内容。solstone 应用目前没有应答。此扩展会自行重试，它一应答，此页面会自动进入下一步。
+        [ipad] solstone 扩展与这台 ipad 上的 solstone 应用配合工作，没有它就不会收下任何内容。solstone 应用目前没有应答。此扩展会自行重试，它一应答，此页面会自动进入下一步。
     }
 
-browser.copy.step2pending = 上方步骤完成后，你会同意这项。
+browser.copy.step2pending = 完成上一步后，就可以在这里选择是否同意。
 
 browser.copy.step3body = { $browser ->
         [firefox] Firefox 会要求你允许它。
@@ -353,13 +353,13 @@ browser.copy.step3body = { $browser ->
 
 browser.copy.stepextensionsleft = 在左侧的“扩展”下，选择 solstone。
 
-browser.copy.stepforother = 将“其他网站”设为“允许”。
+browser.copy.stepforother = 将“访问其他网站时”设为“允许”。
 
-browser.copy.stepotherwebsites = 将“其他网站”设为“允许”。
+browser.copy.stepotherwebsites = 将“访问其他网站时”设为“允许”。
 
-browser.copy.stepsafariwebsites = 在 Safari 中，选择 Safari › 设置，然后选择“网站”。
+browser.copy.stepsafariwebsites = 在 Safari 浏览器中，选取“Safari 浏览器”>“设置”，然后点按“网站”。
 
-browser.copy.stepsettingsapps = 在“设置”中打开“应用”，然后打开 Safari，然后打开“扩展”，然后打开 solstone。
+browser.copy.stepsettingsapps = 打开“设置”，依次选择“App”>“Safari 浏览器”>“扩展”> solstone。
 
 browser.copy.stillallowseverywebsite = { $value1 } 仍然允许每一个网站。
 
@@ -373,10 +373,10 @@ browser.copy.tryagain = 重试
 
 browser.copy.unknownnote = { $surface ->
        *[safari-desktop] 如果它在 Safari 的网站设置中被设为“拒绝”，就不会被收下。
-        [safari-mobile] 如果它在“设置”的“应用”、Safari、“扩展”、solstone 中被设为“拒绝”，就不会被收下。
+        [safari-mobile] 如果它在“设置”>“App”>“Safari 浏览器”>“扩展”> solstone 中被设为“拒绝”，就不会被收下。
     }
 
-browser.copy.unknownstate = 此扩展无法到达此页面
+browser.copy.unknownstate = 此扩展目前无法访问此页面
 
 browser.copy.warm1 = 欢迎使用 solstone。
 
@@ -412,7 +412,7 @@ browser.extension.safarispagemenu = Safari 的页面菜单
 
 browser.extension.safaristillisnt = Safari 仍然没有允许每一个网站。将“所有网站”（或“其他网站”）设为“允许”。
 
-browser.extension.safaristillisnt2 = Safari 仍然没有允许每一个网站。将“其他网站”设为“允许”。
+browser.extension.safaristillisnt2 = Safari 仍然没有允许每一个网站。将“访问其他网站时”设为“允许”。
 
 browser.extension.setallwebsitesother = 将“所有网站”（或“其他网站”）设为“允许”。
 
@@ -428,11 +428,11 @@ browser.extension.solstoneextensionleavesout = solstone 扩展会排除它。在
 
 browser.extension.stopsharingeverysite = 停止分享每一个网站
 
-browser.extension.stopsharingeverysite2 = 要停止分享每一个网站，在“设置”的“应用”、Safari、“扩展”、solstone 中，将“所有网站”（或“其他网站”）设为“询问”。
+browser.extension.stopsharingeverysite2 = 要停止分享每一个网站，在“设置”>“App”>“Safari 浏览器”>“扩展”> solstone 中，将“所有网站”（或“其他网站”）设为“询问”。
 
-browser.extension.stopsharingeverysite3 = 要停止分享每一个网站，在 Safari 的网站设置中将“其他网站”设为“询问”。
+browser.extension.stopsharingeverysite3 = 要停止分享每一个网站，在 Safari 的网站设置中将“访问其他网站时”设为“询问”。
 
-browser.failure.raw = 出了问题: { $raw }
+browser.failure.raw = 出了问题：{ $raw }
 
 browser.labels.onnow = 当前已开启
 
@@ -462,7 +462,7 @@ browser.options.keepmysites = 保留我的网站
 
 browser.options.leaveout = 排除
 
-browser.options.leaveoutasite = 排除一个网站
+browser.options.leaveoutasite = 排除网站
 
 browser.options.leaveoutplaceholder = bank.com
 
@@ -478,7 +478,7 @@ browser.options.pause = 暂停
 
 browser.options.pauseheading = 随 solstone 应用一起暂停
 
-browser.options.pausehelp = 开: 这台电脑上的 solstone 应用暂停时，此扩展也一起暂停。关: 你暂停 solstone 应用时，此扩展会继续收下你分享的网站，并且全部进入你的 journal。
+browser.options.pausehelp = 开：这台电脑上的 solstone 应用暂停时，此扩展也一起暂停。关：你暂停 solstone 应用时，此扩展会继续收下你分享的网站，并且全部进入你的 journal。
 
 browser.options.pauselabel = solstone 应用暂停时暂停此扩展
 
@@ -508,7 +508,7 @@ browser.options.whichsitesdowant = 你想把哪些网站放进你的 journal？
 browser.options.yoursites = 你的网站
 
 browser.page.markerstate = { $phase ->
-       *[on] 开启
+       *[on] 已开启
         [paused] 已暂停
     }
 
@@ -648,9 +648,9 @@ browser.status.keptfornow = { $place ->
     }
 
 browser.status.keptfornowreason = { $place ->
-       *[computer] 你从此浏览器分享的内容暂时留在这台电脑上。详情在 solstone 应用里。
-        [iphone] 你从此浏览器分享的内容暂时留在这台 iphone 上。详情在 solstone 应用里。
-        [ipad] 你从此浏览器分享的内容暂时留在这台 ipad 上。详情在 solstone 应用里。
+       *[computer] 你从此浏览器分享的内容暂时留在这台电脑上。详细信息在 solstone 应用里。
+        [iphone] 你从此浏览器分享的内容暂时留在这台 iphone 上。详细信息在 solstone 应用里。
+        [ipad] 你从此浏览器分享的内容暂时留在这台 ipad 上。详细信息在 solstone 应用里。
     }
 
 browser.status.keptwaiting = { $place ->
@@ -661,7 +661,7 @@ browser.status.keptwaiting = { $place ->
 
 browser.status.lastpages = 最近的页面已进入你的 journal
 
-browser.status.lostbrowsers = 你从浏览器分享的部分内容未能保留，因此不会进入你的 journal。详情在 solstone 应用里。
+browser.status.lostbrowsers = 你从浏览器分享的部分内容未能保留，因此不会进入你的 journal。详细信息在 solstone 应用里。
 
 browser.status.lostthis = 你从此浏览器分享的部分内容未能保留，因此不会进入你的 journal。
 
@@ -685,9 +685,9 @@ browser.status.notpaired = { $place ->
 
 browser.status.notpairedheadline = solstone 应用尚未配对
 
-browser.status.notreaching = 尚未到达你的 journal
+browser.status.notreaching = 内容未能送达你的 journal
 
-browser.status.nowordyet = 还不知道是否在到达你的 journal
+browser.status.nowordyet = 尚未确认内容能否送达你的 journal
 
 browser.status.openandadd = 打开一个你想分享的网站，然后选择“添加此网站”。
 
@@ -699,7 +699,7 @@ browser.status.pausedoesnthold = 暂停不会拦下已经收下的内容。
 
 browser.status.pressure = 你从此浏览器分享的内容正在等待 solstone 应用接受。一旦有空间，就会再次收下新页面。
 
-browser.status.reaching = 正在到达你的 journal
+browser.status.reaching = 内容可以送达你的 journal
 
 browser.status.readthenchoose = 先阅读 solstone 扩展收下的内容，然后选择你的第一个网站。
 
@@ -712,7 +712,7 @@ browser.status.somecouldnt = 有些页面未能保留
 browser.status.stopleavinghostout = 不要再排除 { $value1 }
 
 browser.status.storefull = { $place ->
-       *[computer] 这台电脑上存放你从浏览器分享的内容的空间已满。一旦有空间，就会再次收下新页面。详情在 solstone 应用里。
+       *[computer] 这台电脑上存放你从浏览器分享的内容的空间已满。一旦有空间，就会再次收下新页面。详细信息在 solstone 应用里。
         [iphone] 这台 iphone 上存放 Safari 页面的空间已满。打开 solstone 应用以腾出空间。
         [ipad] 这台 ipad 上存放 Safari 页面的空间已满。打开 solstone 应用以腾出空间。
     }
@@ -754,9 +754,9 @@ browser.status.updatechecking = { $place ->
 browser.status.updateextension = 更新 solstone 扩展
 
 browser.status.updatefirefoxmanual = { $place ->
-       *[computer] 这台电脑上的 solstone 应用需要此扩展的更新版本。在 Firefox 中打开“附加组件和主题”，然后从齿轮菜单选择“检查更新”。
-        [iphone] 这台 iphone 上的 solstone 应用需要此扩展的更新版本。在 Firefox 中打开“附加组件和主题”，然后从齿轮菜单选择“检查更新”。
-        [ipad] 这台 ipad 上的 solstone 应用需要此扩展的更新版本。在 Firefox 中打开“附加组件和主题”，然后从齿轮菜单选择“检查更新”。
+       *[computer] 这台电脑上的 solstone 应用需要此扩展的更新版本。在 Firefox 中打开“扩展和主题”，然后从齿轮菜单选择“检查更新”。
+        [iphone] 这台 iphone 上的 solstone 应用需要此扩展的更新版本。在 Firefox 中打开“扩展和主题”，然后从齿轮菜单选择“检查更新”。
+        [ipad] 这台 ipad 上的 solstone 应用需要此扩展的更新版本。在 Firefox 中打开“扩展和主题”，然后从齿轮菜单选择“检查更新”。
     }
 
 browser.status.updatepending = { $place ->
@@ -774,7 +774,7 @@ browser.status.updatesafarimanual = { $place ->
     }
 
 browser.status.waitedweek = { $place ->
-       *[computer] 你的浏览器中有些页面等待进入你的 journal 已超过一周。它们仍留在这台电脑上。详情在 solstone 应用里。
+       *[computer] 你的浏览器中有些页面等待进入你的 journal 已超过一周。它们仍留在这台电脑上。详细信息在 solstone 应用里。
         [iphone] Safari 有些页面等待进入你的 journal 已超过一周。它们仍留在这台 iphone 上。打开 solstone 应用，它们就会进入你的 journal。
         [ipad] Safari 有些页面等待进入你的 journal 已超过一周。它们仍留在这台 ipad 上。打开 solstone 应用，它们就会进入你的 journal。
     }

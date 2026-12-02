@@ -128,7 +128,7 @@ browser.copy.browsername = { $brand ->
    *[other] ton navigateur
     }
 
-browser.copy.checkagain = vérifier à nouveau
+browser.copy.checkagain = vérifier de nouveau
 
 browser.copy.checking = { $browser ->
     [firefox] vérification de Firefox en cours…
@@ -220,7 +220,7 @@ browser.copy.failpageretry = une page de ce site n’a pas pu être conservée. 
 
 browser.copy.failrestartsite = impossible de démarrer sur ce site. retire-le et ajoute-le à nouveau.
 
-browser.copy.failsave = échec de l’enregistrement. réessaie.
+browser.copy.failsave = impossible d’enregistrer. réessaie.
 
 browser.copy.failsetupfirst = termine d’abord la configuration.
 
@@ -392,7 +392,7 @@ browser.copy.warm1 = bienvenue dans solstone.
 
 browser.copy.warm2 = l’app solstone reçoit ce que tu partages avec elle, et tout va dans ton journal.
 
-browser.copy.warm3 = ton journal reste toujours privé, rien qu’à toi.
+browser.copy.warm3 = ton journal est toujours privé, rien qu’à toi.
 
 browser.extension.addingsitecoversevery = ajouter un site couvre tous les sites et pages qui en dépendent.
 
@@ -400,7 +400,7 @@ browser.extension.clearedextensionsstorage = tu as effacé le stockage de cette 
 
 browser.extension.clearedextensionsstorage2 = tu as effacé le stockage de cette extension. elle est donc en pause. à la reprise, tous les sites autorisés par Safari iront dans ton journal, sauf ceux que tu as exclus dans l’app solstone.
 
-browser.extension.enterwebsiteaddresslike = saisis une adresse, comme bank.com.
+browser.extension.enterwebsiteaddresslike = saisis une adresse de site web, comme bank.com.
 
 browser.extension.everysiteoffexcept = tous les sites sont désactivés, sauf ceux que tu as ajoutés un par un.
 
@@ -505,7 +505,7 @@ browser.options.siterowaria = { $action ->
     [include] inclure à nouveau { $host }
     }
 
-browser.options.stopleavingout = lever l’exclusion
+browser.options.stopleavingout = ne plus exclure
 
 browser.options.takesin = ce que reçoit l’extension solstone
 
@@ -537,7 +537,7 @@ browser.popup.copybutton = { $phase ->
     [copied] copié
     }
 
-browser.popup.copyfailed = copie impossible. sélectionne le texte et copie-le.
+browser.popup.copyfailed = impossible de copier. sélectionne le texte et copie-le.
 
 browser.popup.included = inclus
 

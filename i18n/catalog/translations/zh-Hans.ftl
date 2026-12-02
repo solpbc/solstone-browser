@@ -214,7 +214,7 @@ browser.copy.failpageretry = 此网站的一个页面未能保留。页面变化
 
 browser.copy.failrestartsite = 无法在此网站上开始。移除它，然后重新添加。
 
-browser.copy.failsave = 无法保存。重试。
+browser.copy.failsave = 无法保存这项。重试。
 
 browser.copy.failsetupfirst = 先完成设置。
 
@@ -380,7 +380,7 @@ browser.copy.unknownstate = 此扩展无法到达此页面
 
 browser.copy.warm1 = 欢迎使用 solstone。
 
-browser.copy.warm2 = solstone 应用收下你分享给它的内容，并且全部进入你的 journal。
+browser.copy.warm2 = solstone 应用收下你分享给它的内容，全部进入你的 journal。
 
 browser.copy.warm3 = 你的 journal 始终是私密的，而且只属于你。
 
@@ -488,14 +488,14 @@ browser.options.readagain = 再读一次
 
 browser.options.remove = 移除
 
-browser.options.shareeverysite = 分享每一个网站
+browser.options.shareeverysite = 分享每个网站
 
 browser.options.siterowaria = { $action ->
        *[remove] 移除 { $host }
         [include] 重新纳入 { $host }
     }
 
-browser.options.stopleavingout = 不要再排除
+browser.options.stopleavingout = 停止排除
 
 browser.options.takesin = solstone 扩展收下的内容
 
@@ -503,7 +503,7 @@ browser.options.version = v{ $version }
 
 browser.options.whatyoushare = 你分享的内容
 
-browser.options.whichsitesdowant = 你希望哪些网站进入你的 journal？
+browser.options.whichsitesdowant = 你想把哪些网站放进你的 journal？
 
 browser.options.yoursites = 你的网站
 
@@ -527,9 +527,9 @@ browser.popup.copybutton = { $phase ->
         [copied] 已复制
     }
 
-browser.popup.copyfailed = 无法复制。选中文字后再复制。
+browser.popup.copyfailed = 无法复制。选中文本再复制。
 
-browser.popup.included = 已纳入
+browser.popup.included = 已包含
 
 browser.popup.leaveoutthis = 排除此网站
 
@@ -719,7 +719,7 @@ browser.status.storefull = { $place ->
 
 browser.status.turnpageson = 在 solstone 应用的设置里，到来源下面重新开启浏览器页面。
 
-browser.status.unavailable = 状态不可用
+browser.status.unavailable = 没有数据
 
 browser.status.unavailablereason = solstone 扩展目前无法显示状态。
 

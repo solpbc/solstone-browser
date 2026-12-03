@@ -503,7 +503,7 @@ browser.options.version = v{ $version }
 
 browser.options.whatyoushare = မျှဝေသည့်အရာများ
 
-browser.options.whichsitesdowant = ဂျာနယ်ထဲ မည်သည့်ဝဘ်ဆိုက်များ ထည့်လိုသနည်း။
+browser.options.whichsitesdowant = ဂျာနယ်ထဲသို့ မည်သည့်ဝဘ်ဆိုက်များ ထည့်လိုပါသနည်း။
 
 browser.options.yoursites = သင့်ဝဘ်ဆိုက်များ
 

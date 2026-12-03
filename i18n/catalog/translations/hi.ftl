@@ -519,7 +519,7 @@ browser.page.markerstate = { $phase ->
 
 browser.popup.about = जानकारी
 
-browser.popup.added = जोड़ दिया गया
+browser.popup.added = जोड़ा गया
 
 browser.popup.addedidle = जोड़ दिया गया। टैब खोलें या फिर लोड करें।
 

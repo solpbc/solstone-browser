@@ -115,7 +115,7 @@ browser.copy.appleftoutunreadable = solstone एक्सटेंशन इस�
 
 browser.copy.apponlyleftout = solstone ऐप में शामिल नहीं है
 
-browser.copy.browsermenu = ब्राउज़र का टूलबार या एक्सटेंशन मेन्यू
+browser.copy.browsermenu = ब्राउज़र का टूलबार या एक्सटेंशन मेनू
 
 browser.copy.browsername = { $brand ->
         [firefox] Firefox
@@ -239,7 +239,7 @@ browser.copy.isntallowingeverywebsite = { $value1 } हर वेबसाइट
 
 browser.copy.leaveouthelp = bank.com को शामिल न करने पर उसकी कोई भी साइट या पेज शामिल नहीं होता, जैसे www.bank.com और login.bank.com। यह तब भी लागू है जब वे किसी दूसरे पेज में दिखते हैं। इसके पेजों में दिखाई गई दूसरी साइटें अब भी साझा होती हैं, सिवाय उनके जिन्हें आप भी शामिल नहीं करते।
 
-browser.copy.leaveoutneedsaccess = साइटों को शामिल न करने के लिए solstone ऐप की सेटिंग्स में सुलभता की अनुमति दें।
+browser.copy.leaveoutneedsaccess = साइटों को शामिल न करने के लिए solstone ऐप की सेटिंग्स में ऐक्सेसिबिलिटी की अनुमति दें।
 
 browser.copy.leaveoutnote = { $scope ->
    *[exact] इसे शामिल न करने पर { $host } शामिल नहीं होगा। इसके पेजों में दिखाई गई दूसरी साइटें साझा होती रहेंगी।
@@ -409,11 +409,11 @@ browser.extension.extensiontakesnothingfrom = यह एक्सटेंशन
 
 browser.extension.extensiontakesonlysites = यह एक्सटेंशन सिर्फ़ आपकी जोड़ी हुई साइटों से सामग्री लेता है। यह सब आपके जर्नल में जाता है।
 
-browser.extension.onlysitesallowopen = सिर्फ़ वे साइटें जिनकी आप अनुमति देते हैं। कोई साइट खोलें, ब्राउज़र के टूलबार या एक्सटेंशन मेन्यू से solstone खोलें और "यह साइट जोड़ें" चुनें।
+browser.extension.onlysitesallowopen = सिर्फ़ वे साइटें जिनकी आप अनुमति देते हैं। कोई साइट खोलें, ब्राउज़र के टूलबार या एक्सटेंशन मेनू से solstone खोलें और "यह साइट जोड़ें" चुनें।
 
 browser.extension.onlysitessafarialready = सिर्फ़ वे साइटें चालू हैं जिनकी Safari पहले से अनुमति देता है। हर साइट साझा करने के लिए:
 
-browser.extension.safarispagemenu = Safari का पेज मेन्यू
+browser.extension.safarispagemenu = Safari का पेज मेनू
 
 browser.extension.safaristillisnt = Safari अब भी हर वेबसाइट की अनुमति नहीं देता। "All Websites" या "Other Websites" के लिए "Allow" चुनें।
 
@@ -429,7 +429,7 @@ browser.extension.sharingeverysiteincludes = हर साइट साझा �
 
 browser.extension.sitesetdenythere = वहाँ जिस साइट के लिए "Deny" चुना गया है, वह बंद रहती है।
 
-browser.extension.solstoneextensionleavesout = solstone एक्सटेंशन इसे शामिल नहीं करता। solstone ऐप सुलभता की अनुमति मिलने के बाद ही वेबसाइटों को शामिल न करने का विकल्प दे सकता है।
+browser.extension.solstoneextensionleavesout = solstone एक्सटेंशन इसे शामिल नहीं करता। solstone ऐप ऐक्सेसिबिलिटी की अनुमति मिलने के बाद ही वेबसाइटों को शामिल न करने का विकल्प दे सकता है।
 
 browser.extension.stopsharingeverysite = हर साइट साझा करना बंद करें
 
@@ -763,11 +763,12 @@ browser.status.updatechecking = { $place ->
 
 browser.status.updateextension = solstone एक्सटेंशन अपडेट करें
 
-browser.status.updatefirefoxmanual = { $place ->
-   *[computer] इस कंप्यूटर पर solstone ऐप को इस एक्सटेंशन का नया वर्शन चाहिए। Firefox में "Add-ons and themes" खोलें और गियर मेन्यू में "Check for Updates" चुनें।
-    [iphone] इस iPhone पर solstone ऐप को इस एक्सटेंशन का नया वर्शन चाहिए। Firefox में "Add-ons and themes" खोलें और गियर मेन्यू में "Check for Updates" चुनें।
-    [ipad] इस iPad पर solstone ऐप को इस एक्सटेंशन का नया वर्शन चाहिए। Firefox में "Add-ons and themes" खोलें और गियर मेन्यू में "Check for Updates" चुनें।
-}
+browser.status.updatefirefoxmanual =
+    { $place ->
+   *[computer] इस कंप्यूटर पर solstone ऐप को इस एक्सटेंशन का नया वर्शन चाहिए। Firefox में "Add-ons and themes" खोलें और गियर मेनू में "Check for Updates" चुनें।
+    [iphone] इस iPhone पर solstone ऐप को इस एक्सटेंशन का नया वर्शन चाहिए। Firefox में "Add-ons and themes" खोलें और गियर मेनू में "Check for Updates" चुनें।
+    [ipad] इस iPad पर solstone ऐप को इस एक्सटेंशन का नया वर्शन चाहिए। Firefox में "Add-ons and themes" खोलें और गियर मेनू में "Check for Updates" चुनें।
+    }
 
 browser.status.updatepending = { $place ->
    *[computer] इस कंप्यूटर पर solstone ऐप को इस एक्सटेंशन का नया वर्शन चाहिए। { $browser } में वह अभी नहीं मिला है। वहाँ अपने आप फिर जाँच होगी।

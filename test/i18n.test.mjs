@@ -37,3 +37,62 @@ test('English parity is explicit and does not strip isolation from future caller
  assert.throws(()=>api.render('en-US',id,args,{useIsolating:'false'}));
  assert.throws(()=>api.render('en-US',id,[]));
 });
+test('resolveLocale matches Simplified Chinese variants without capturing Traditional Chinese',()=>{
+ const indexSource=read('extension/i18n/index.js');
+ const contractsSource=read('extension/i18n/contracts.js');
+ const packaged=new Set(['en-US','es-419','de','it','te','th','hi','my','zh-Hans','fr']);
+ const resolve=(lang,available=packaged)=>{
+  const context=vm.createContext({
+   Intl,
+   navigator:{languages:[lang],language:lang},
+   SolstoneI18nBundles:{
+    browser:{
+     render(tag){
+      if(!available.has(tag))throw new Error('Unknown locale: '+tag);
+      return 'ok';
+     }
+    }
+   }
+  });
+  vm.runInContext(contractsSource+';'+indexSource,context);
+  return context.SolstoneI18n.locale;
+ };
+ for(const [input,expected] of [
+  ['zh-Hans','zh-Hans'],
+  ['zh-hans','zh-Hans'],
+  ['zh-Hans-CN','zh-Hans'],
+  ['zh-Hans-SG','zh-Hans'],
+  ['zh-Hans-US','zh-Hans'],
+  ['zh-Hans-MY','zh-Hans'],
+  ['zh-Hans-HK','zh-Hans'],
+  ['zh-Hans-TW','zh-Hans'],
+  ['zh-CN','zh-Hans'],
+  ['zh_CN','zh-Hans'],
+  ['zh-SG','zh-Hans'],
+  ['zh-MY','zh-Hans'],
+  ['zh','zh-Hans'],
+  ['zh-TW','en-US'],
+  ['zh-HK','en-US'],
+  ['zh-MO','en-US'],
+  ['zh-Hant','en-US'],
+  ['zh-Hant-TW','en-US'],
+  ['zh-Hant-CN','en-US'],
+  ['zh-Latn','en-US'],
+  ['zh-TW-u-nu-hans','en-US'],
+  ['zh-CN-u-ca-gregory','zh-Hans'],
+  ['es-MX','es-419'],
+  ['es-ES','es-419'],
+  ['es','es-419'],
+  ['de-AT','de'],
+  ['it-CH','it'],
+  ['fr-CA','fr'],
+  ['hi-IN','hi'],
+  ['te-IN','te'],
+  ['th-TH','th'],
+  ['my-MM','my'],
+  ['en-GB','en-US'],
+ ]){
+  assert.equal(resolve(input),expected,input);
+  assert.equal(resolve(input,new Set(['en-US'])),'en-US',input+' (en-US only)');
+ }
+});

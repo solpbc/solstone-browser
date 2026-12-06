@@ -31,11 +31,24 @@
       const tag = String(raw).trim().replace(/_/g, "-");
       if (!tag) continue;
       if (hasPackagedLocale(tag)) return tag;
-      const parts = tag.split("-");
+      const parts = tag.split("-").filter(Boolean);
       const primary = parts[0].toLowerCase();
-      if (parts.length > 1) {
-        const canonical = `${primary}-${parts[1].toUpperCase()}`;
+      const second = parts[1];
+      if (second) {
+        const normalizedSecond = second.length === 4
+          ? second[0].toUpperCase() + second.slice(1).toLowerCase()
+          : second.toUpperCase();
+        const canonical = `${primary}-${normalizedSecond}`;
         if (hasPackagedLocale(canonical)) return canonical;
+      }
+      if (primary === "zh" && hasPackagedLocale("zh-Hans")) {
+        const sub1 = parts[1]?.toLowerCase() ?? "";
+        const explicitScript = /^[a-z]{4}$/.test(sub1) ? sub1 : null;
+        if (explicitScript === "hans") return "zh-Hans";
+        if (!explicitScript) {
+          const region = /^([a-z]{2}|\d{3})$/.test(sub1) ? sub1 : null;
+          if (!region || region === "cn" || region === "sg" || region === "my") return "zh-Hans";
+        }
       }
       if (primary === "es" && hasPackagedLocale("es-419")) return "es-419";
       if (hasPackagedLocale(primary)) return primary;

@@ -8,6 +8,7 @@ Notable changes to the extension. The version is `manifest.json`'s `version`;
 
 ### Added
 
+- the solstone extension now follows your browser's language across nine additional languages: Latin American Spanish, German, Italian, French, Thai, Hindi, Telugu, Burmese, and Simplified Chinese. for Burmese, the extension's description in your browser's extensions list stays in English while the popup and settings show Burmese.
 - when your browser allows every website, settings has a field to leave a site out by typing its address, so it stays out before you ever open it. settings also says that your browser's own settings don't show the sites you leave out.
 
 ### Changed

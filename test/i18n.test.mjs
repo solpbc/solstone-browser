@@ -28,7 +28,17 @@ test('classic script renders every emitted contract without a module loader',()=
  vm.runInContext(read('extension/i18n/catalog.js'),context);
  const classic=context.SolstoneI18nBundles.browser;
  const eligible=cases.filter(c=>c.target==='classic');assert.ok(eligible.length>0);
- for(const c of eligible)assert.equal(classic.render(c.locale,c.message_id,Object.entries(c.inputs),{useIsolating:false}),c.logical_expected.replace(/[\u2068\u2069]/g,''),c.message_id);
+ const myNumber=new Intl.NumberFormat('my');
+ const expectedClassic=c=>{
+  let expected=c.logical_expected;
+  if(c.locale==='my'){
+   for(const value of Object.values(c.inputs)){
+    if(typeof value==='number')expected=expected.replaceAll(`\u2068${value}\u2069`,`\u2068${myNumber.format(value)}\u2069`);
+   }
+  }
+  return expected.replace(/[\u2068\u2069]/g,'');
+ };
+ for(const c of eligible)assert.equal(classic.render(c.locale,c.message_id,Object.entries(c.inputs),{useIsolating:false}),expectedClassic(c),`${c.locale}/${c.message_id}`);
 });
 test('English parity is explicit and does not strip isolation from future callers',()=>{
  const id='browser.failure.raw',args=[['raw','العربية <test>']];
@@ -94,5 +104,41 @@ test('resolveLocale matches Simplified Chinese variants without capturing Tradit
  ]){
   assert.equal(resolve(input),expected,input);
   assert.equal(resolve(input,new Set(['en-US'])),'en-US',input+' (en-US only)');
+ }
+ const resolveList=(langs,available=packaged)=>{
+  const context=vm.createContext({
+   Intl,
+   navigator:{languages:langs,language:langs[0]??''},
+   SolstoneI18nBundles:{
+    browser:{
+     render(tag){
+      if(!available.has(tag))throw new Error('Unknown locale: '+tag);
+      return 'ok';
+     }
+    }
+   }
+  });
+  vm.runInContext(contractsSource+';'+indexSource,context);
+  return context.SolstoneI18n.locale;
+ };
+ for(const [langs,expected,avail] of [
+  [['zh-TW','zh','en-US'],'en-US',packaged],
+  [['zh-HK','zh-TW','zh','en-US'],'en-US',packaged],
+  [['zh-MO','zh'],'en-US',packaged],
+  [['zh-Hant','zh','de'],'de',packaged],
+  [['zh-Hant-CN','zh','fr'],'fr',packaged],
+  [['zh-Latn','zh','it'],'it',packaged],
+  [['zh-TW','zh-u-ca-gregory'],'en-US',packaged],
+  [['zh-u-ca-gregory'],'zh-Hans',packaged],
+  [['zh-TW','zh-CN'],'zh-Hans',packaged],
+  [['zh-CN','zh','en-US'],'zh-Hans',packaged],
+  [['zh-TW','zh','en-US'],'zh-Hant',new Set([...packaged,'zh-Hant'])],
+  [['hi-Latn'],'en-US',packaged],
+  [['es-GQ'],'en-US',packaged],
+  [['es-Cyrl-MX'],'en-US',packaged],
+  [['en-GB','fr'],'en-US',packaged],
+  [['pt-PT'],'en-US',new Set(['en-US','pt-BR'])],
+ ]){
+  assert.equal(resolveList(langs,avail),expected,langs.join(','));
  }
 });

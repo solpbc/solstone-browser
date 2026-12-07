@@ -6,12 +6,26 @@
   const contracts = globalThis.SolstoneI18nContracts;
   const SOURCE_LOCALE = "en-US";
   const PROBE_ID = "browser.options.remove";
+  const ES_419_REGIONS = new Set([
+    "AR", "BO", "BR", "BZ", "CL", "CO", "CR", "CU", "DO", "EC", "GT",
+    "HN", "MX", "NI", "PA", "PE", "PR", "PY", "SV", "US", "UY", "VE",
+  ]);
+  const SIBLING_LOCALES = { es: "es-419", "es-es": "es-419" };
   function hasPackagedLocale(tag) {
     try {
       api.render(tag, PROBE_ID, [], { useIsolating: false });
       return true;
     } catch {
       return false;
+    }
+  }
+  function parseLocale(raw) {
+    const normalized = String(raw).trim().replace(/_/g, "-");
+    if (!normalized || normalized === "*") return null;
+    try {
+      return new Intl.Locale(normalized);
+    } catch {
+      return null;
     }
   }
   function resolveLocale() {
@@ -27,31 +41,54 @@
       if (Array.isArray(navigator.languages)) rawCandidates.push(...navigator.languages);
       if (typeof navigator.language === "string") rawCandidates.push(navigator.language);
     }
+    let blockBareZh = false;
     for (const raw of rawCandidates) {
       const tag = String(raw).trim().replace(/_/g, "-");
       if (!tag) continue;
       if (hasPackagedLocale(tag)) return tag;
-      const parts = tag.split("-").filter(Boolean);
-      const primary = parts[0].toLowerCase();
-      const second = parts[1];
-      if (second) {
-        const normalizedSecond = second.length === 4
-          ? second[0].toUpperCase() + second.slice(1).toLowerCase()
-          : second.toUpperCase();
-        const canonical = `${primary}-${normalizedSecond}`;
-        if (hasPackagedLocale(canonical)) return canonical;
-      }
-      if (primary === "zh" && hasPackagedLocale("zh-Hans")) {
-        const sub1 = parts[1]?.toLowerCase() ?? "";
-        const explicitScript = /^[a-z]{4}$/.test(sub1) ? sub1 : null;
-        if (explicitScript === "hans") return "zh-Hans";
-        if (!explicitScript) {
-          const region = /^([a-z]{2}|\d{3})$/.test(sub1) ? sub1 : null;
-          if (!region || region === "cn" || region === "sg" || region === "my") return "zh-Hans";
+      const loc = parseLocale(tag);
+      if (!loc) continue;
+      if (hasPackagedLocale(loc.baseName)) return loc.baseName;
+      const lang = loc.language;
+      if (lang === "zh" && !loc.script && !loc.region && blockBareZh) continue;
+      const max = loc.maximize();
+      if (lang === "zh") {
+        if (max.script === "Hans") {
+          if (hasPackagedLocale("zh-Hans")) return "zh-Hans";
+          if (hasPackagedLocale("zh")) return "zh";
+          continue;
         }
+        if (max.script === "Hant" && hasPackagedLocale("zh-Hant")) return "zh-Hant";
+        blockBareZh = true;
+        continue;
       }
-      if (primary === "es" && hasPackagedLocale("es-419")) return "es-419";
-      if (hasPackagedLocale(primary)) return primary;
+      if (loc.script && loc.region) {
+        const full = `${lang}-${loc.script}-${loc.region}`;
+        if (hasPackagedLocale(full)) return full;
+      }
+      if (loc.region) {
+        const reg = `${lang}-${loc.region}`;
+        if (hasPackagedLocale(reg)) return reg;
+      }
+      if (lang === "es" && max.script === "Latn" && loc.region && ES_419_REGIONS.has(loc.region) && hasPackagedLocale("es-419")) {
+        return "es-419";
+      }
+      if (loc.script) {
+        const scr = `${lang}-${loc.script}`;
+        if (hasPackagedLocale(scr)) return scr;
+      }
+      if (lang === "en" && max.script === "Latn") {
+        if (hasPackagedLocale(SOURCE_LOCALE)) return SOURCE_LOCALE;
+        if (hasPackagedLocale("en")) return "en";
+      }
+      if (hasPackagedLocale(lang)) {
+        const bareMax = parseLocale(lang)?.maximize();
+        if (bareMax && bareMax.script === max.script) return lang;
+      }
+      if (!loc.script || loc.script === "Latn") {
+        const sibling = SIBLING_LOCALES[loc.baseName.toLowerCase()];
+        if (sibling && hasPackagedLocale(sibling)) return sibling;
+      }
     }
     return SOURCE_LOCALE;
   }

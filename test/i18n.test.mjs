@@ -105,9 +105,11 @@ test('resolveLocale matches Simplified Chinese variants without capturing Tradit
   assert.equal(resolve(input),expected,input);
   assert.equal(resolve(input,new Set(['en-US'])),'en-US',input+' (en-US only)');
  }
- const resolveList=(langs,available=packaged)=>{
+ const resolveList=(langs,available=packaged,ui,override)=>{
   const context=vm.createContext({
    Intl,
+   chrome:{i18n:{getUILanguage:()=>ui}},
+   SOLSTONE_LOCALE:override,
    navigator:{languages:langs,language:langs[0]??''},
    SolstoneI18nBundles:{
     browser:{
@@ -121,6 +123,11 @@ test('resolveLocale matches Simplified Chinese variants without capturing Tradit
   vm.runInContext(contractsSource+';'+indexSource,context);
   return context.SolstoneI18n.locale;
  };
+ assert.equal(resolveList(['my-MM','en-US'],packaged,'en-US'),'my');
+ assert.equal(resolveList(['my-MM','en-US'],packaged,'en-US','en-US'),'en-US');
+ assert.equal(resolveList(['en-US','my'],packaged,'en-US'),'en-US');
+ assert.equal(resolveList(['my','de'],packaged,'de'),'de');
+ assert.equal(resolveList(['my'],new Set(['en-US']),'en-US'),'en-US');
  for(const [langs,expected,avail] of [
   [['zh-TW','zh','en-US'],'en-US',packaged],
   [['zh-HK','zh-TW','zh','en-US'],'en-US',packaged],

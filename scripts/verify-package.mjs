@@ -8,7 +8,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -268,16 +268,30 @@ function assertRequiredArchiveFiles(root, filesSet, label) {
   }
 }
 
-// The Safari build rides inside the Mac app's extension bundle. It differs from
-// the source only where Safari's runtime does: no Chrome identity or Gecko
-// settings, an event-page background, and the minimum Safari that loads a
-// Developer ID extension outside the App Store.
-// App Store Connect refuses a Safari web extension whose description is over 112
-// characters. Chrome's store shows the source manifest's longer description.
+// The Safari build rides inside the Mac and iOS apps' extension bundles. It
+// differs from the source only where Safari's runtime or App Store Connect does:
+// no Chrome identity or Gecko settings, an event-page background, the minimum
+// Safari that loads a Developer ID extension outside the App Store, a literal
+// brand name (App Store Connect does not resolve __MSG_ in Safari manifest.name
+// and rejects raw names over 40 characters under ITMS-90849), and a shorter
+// description (App Store Connect refuses descriptions over 112 characters).
+const SAFARI_NAME = "solstone";
+const SAFARI_BRAND_NAME_KEY = "m62726f777365722e6272616e642e6e616d65";
 const SAFARI_DESCRIPTION = "__MSG_m62726f777365722e6d616e69666573742e7361666172696465736372697074696f6e__";
+
+function resolveWebExtensionMessage(entry, label) {
+  assert.ok(entry && typeof entry.message === "string", `${label} is missing message string`);
+  if (entry.message === "$SAFE$") {
+    const content = entry.placeholders?.safe?.content;
+    assert.equal(typeof content, "string", `${label} uses $SAFE$ without placeholders.safe.content`);
+    return content;
+  }
+  return entry.message;
+}
 
 export function safariManifest(sourceManifest) {
   const manifest = structuredClone(sourceManifest);
+  manifest.name = SAFARI_NAME;
   manifest.description = SAFARI_DESCRIPTION;
   delete manifest.key;
   delete manifest.update_url;
@@ -297,6 +311,36 @@ export function iosSafariManifest(safari) {
 export function verifySafariArtifact({ root = ROOT, stagePath } = {}) {
   const sourceManifest = readJson(join(root, "extension", "manifest.json"), "source manifest");
   const manifest = readJson(join(stagePath, "manifest.json"), "Safari manifest");
+  assert.equal(typeof manifest.name, "string", "Safari build: name must be a non-empty string");
+  assert.ok(manifest.name.length > 0, "Safari build: name must be a non-empty string");
+  assert.ok(
+    !manifest.name.startsWith("__MSG_"),
+    `Safari build: name must not be a __MSG_ token (App Store Connect ITMS-90849): ${JSON.stringify(manifest.name)}`,
+  );
+  assert.ok(
+    manifest.name.length <= 40,
+    `Safari build: name exceeds App Store Connect's 40-character limit (ITMS-90849): ${manifest.name.length}`,
+  );
+  const localesDir = join(stagePath, "_locales");
+  assert.ok(existsSync(localesDir), "Safari build: _locales directory is missing");
+  const localeDirs = readdirSync(localesDir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort();
+  assert.ok(localeDirs.length > 0, "Safari build: _locales directory has no locale folders");
+  for (const locale of localeDirs) {
+    const messagesPath = join(localesDir, locale, "messages.json");
+    const messages = readJson(messagesPath, `Safari _locales/${locale}/messages.json`);
+    const brandName = resolveWebExtensionMessage(
+      messages[SAFARI_BRAND_NAME_KEY],
+      `Safari _locales/${locale}/messages.json[${SAFARI_BRAND_NAME_KEY}]`,
+    );
+    assert.equal(
+      brandName,
+      SAFARI_NAME,
+      `Safari build: _locales/${locale} brand name ${JSON.stringify(brandName)} diverges from literal Safari name ${JSON.stringify(SAFARI_NAME)}`,
+    );
+  }
   assert.deepStrictEqual(manifest, safariManifest(sourceManifest), "Safari manifest must be the Safari overlay of the source");
   assert.ok(manifest.description.length <= 112, "Safari build: description exceeds the App Store's 112-character limit");
   assertRuntimeFiles(manifest, (file) => existsSync(join(stagePath, file)), "Safari build");

@@ -6,23 +6,25 @@ Notable changes to the extension. The version is `manifest.json`'s `version`;
 
 ## [Unreleased]
 
+## [0.5.11] (2026-12-13)
+
 ### Added
 
-- the solstone extension now follows your browser's language across nine additional languages: Latin American Spanish, German, Italian, French, Thai, Hindi, Telugu, Burmese, and Simplified Chinese. for Burmese, the extension's description in your browser's extensions list stays in English while the popup and settings show Burmese.
 - when your browser allows every website, settings has a field to leave a site out by typing its address, so it stays out before you ever open it. settings also says that your browser's own settings don't show the sites you leave out.
+- the solstone extension now follows your browser's language across nine additional languages: Latin American Spanish, German, Italian, French, Thai, Hindi, Telugu, Burmese, and Simplified Chinese. for Burmese, the extension's description in your browser's extensions list stays in English while the popup and settings show Burmese.
 
 ### Changed
 
-- on iphone and ipad, the popup no longer describes the prompt Safari shows after you tap `add this site`.
 - on a mac, while the solstone app doesn't have Accessibility, the extension no longer offers to leave a site out, and the popup and settings say so where the button was.
+- on iphone and ipad, the popup no longer describes the prompt Safari shows after you tap `add this site`.
 
 ### Fixed
 
-- in the popup's list of sites that need attention, a site the extension couldn't start on shows its whole address across the row, instead of one letter per line.
-- in settings, a site the solstone app also leaves out can only be included again while the extension is connected to the solstone app, so settings no longer says it's back in while the app still leaves it out.
-- the popup's count of sites left out includes the ones you left out in the solstone app.
-- with pages open, the solstone extension uses less battery and processor time, because it no longer repeats the same work every few seconds while nothing on them changes.
 - on iphone and ipad, a page you leave open in Safari no longer goes into your journal again, or counts as another page in the solstone app, each time Safari wakes the extension.
+- in settings, a site the solstone app also leaves out can only be taken off the left-out list while the extension is connected to the solstone app, so settings no longer says it's back in while the app still leaves it out.
+- the popup's count of sites left out includes the ones you left out in the solstone app.
+- in the popup's list of sites that need attention, a site the extension couldn't start on shows its whole address across the row, instead of one letter per line.
+- with pages open, the solstone extension uses less battery and processor time, because it no longer repeats the same work every few seconds while nothing on them changes.
 
 ## [0.5.10] (2026-11-07)
 

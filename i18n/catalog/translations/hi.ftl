@@ -35,7 +35,7 @@ browser.chrome.dismiss = बंद करें
 
 browser.chrome.inyourbrowser = आपके ब्राउज़र में
 
-browser.chrome.itgoesto = यहाँ जाता है
+browser.chrome.itgoesto = जहाँ जाता है
 
 browser.copy.accessdeniedhelp = { $surface ->
    *[safari-desktop] किसी साइट को शामिल करने के लिए Safari में solstone की वेबसाइट सेटिंग्स में उसके लिए "Allow" चुनें।
@@ -111,7 +111,7 @@ browser.copy.appleftoutaway = solstone ऐप भी इसे शामिल �
 
 browser.copy.appleftoutsiteson = आपके जर्नल से बाहर, स्क्रीन और गतिविधि में दिखने वाली इस ब्राउज़र विंडो समेत।
 
-browser.copy.appleftoutunreadable = solstone एक्सटेंशन इसे बाहर रखता है। solstone ऐप अभी { $value1 } के पेजों के पते नहीं पढ़ पा रहा है। जब तक ऐप उन्हें पढ़ नहीं पाता, वह आपकी स्क्रीन से ली जाने वाली सामग्री में { $value1 } को शामिल नहीं करता।
+browser.copy.appleftoutunreadable = solstone एक्सटेंशन इसे शामिल नहीं करता। solstone ऐप अभी { $value1 } के पेजों के पते नहीं पढ़ पा रहा है। जब तक ऐप उन्हें पढ़ नहीं पाता, वह आपकी स्क्रीन से ली जाने वाली सामग्री में { $value1 } को शामिल नहीं करता।
 
 browser.copy.apponlyleftout = solstone ऐप में शामिल नहीं है
 
@@ -332,7 +332,7 @@ browser.copy.step1cantreach = { $place ->
     [ipad] solstone एक्सटेंशन इस iPad पर solstone ऐप के साथ काम करता है। ऐप के बिना कोई सामग्री नहीं ली जाती। अगर solstone ऐप इस iPad पर अभी नहीं है, तो उसे { $site } से पाएँ। solstone ऐप का जवाब मिलते ही यह पेज अपने आप आगे बढ़ेगा।
 }
 
-browser.copy.step1intakeoff = solstone ऐप की सेटिंग्स में "स्रोत" के तहत इन्हें चालू करें। यह पेज अपने आप आगे बढ़ेगा।
+browser.copy.step1intakeoff = solstone ऐप की सेटिंग्स में "डेटा स्रोत" के तहत इन्हें चालू करें। यह पेज अपने आप आगे बढ़ेगा।
 
 browser.copy.step1notpaired = { $place ->
    *[computer] इस कंप्यूटर के solstone ऐप की अपने जर्नल से जोड़ी बनाएँ। जोड़ी बनते ही यह पेज अपने आप आगे बढ़ेगा।
@@ -342,8 +342,8 @@ browser.copy.step1notpaired = { $place ->
 
 browser.copy.step1openapp = { $place ->
    *[computer] solstone एक्सटेंशन इस कंप्यूटर पर solstone ऐप के साथ काम करता है। ऐप के बिना कोई सामग्री नहीं ली जाती। आगे बढ़ने के लिए solstone ऐप खोलें। जवाब मिलते ही यह पेज अपने आप आगे बढ़ेगा।
-    [iphone] solstone एक्सटेंशन इस iPhone पर solstone ऐप के साथ काम करता है। ऐप के बिना कोई सामग्री नहीं ली जाती। solstone ऐप अभी जवाब नहीं दे रहा है। एक्सटेंशन अपने आप फिर कोशिश करेगा और जवाब मिलते ही यह पेज आगे बढ़ेगा।
-    [ipad] solstone एक्सटेंशन इस iPad पर solstone ऐप के साथ काम करता है। ऐप के बिना कोई सामग्री नहीं ली जाती। solstone ऐप अभी जवाब नहीं दे रहा है। एक्सटेंशन अपने आप फिर कोशिश करेगा और जवाब मिलते ही यह पेज आगे बढ़ेगा।
+    [iphone] solstone एक्सटेंशन इस iPhone पर solstone ऐप के साथ काम करता है। ऐप के बिना कोई सामग्री नहीं ली जाती। solstone ऐप अभी जवाब नहीं दे रहा है। एक्सटेंशन अपने आप फिर कोशिश करेगा और जवाब मिलते ही यह पेज अपने आप आगे बढ़ेगा।
+    [ipad] solstone एक्सटेंशन इस iPad पर solstone ऐप के साथ काम करता है। ऐप के बिना कोई सामग्री नहीं ली जाती। solstone ऐप अभी जवाब नहीं दे रहा है। एक्सटेंशन अपने आप फिर कोशिश करेगा और जवाब मिलते ही यह पेज अपने आप आगे बढ़ेगा।
 }
 
 browser.copy.step2pending = ऊपर का चरण पूरा होने के बाद इस पर सहमति दे सकेंगे।
@@ -393,7 +393,7 @@ browser.extension.addingsitecoversevery = कोई साइट जोड़न
 
 browser.extension.clearedextensionsstorage = आपने इस एक्सटेंशन का स्टोरेज साफ़ किया है। इसलिए यह रुका हुआ है और जिन साइटों को आपने शामिल नहीं किया था, वे अब शामिल हैं। फिर शुरू करने पर Safari से अनुमति पाने वाली हर साइट की सामग्री आपके जर्नल में जाती है।
 
-browser.extension.clearedextensionsstorage2 = आपने इस एक्सटेंशन का स्टोरेज साफ़ किया है, इसलिए यह रुका हुआ है। फिर शुरू करने पर Safari से अनुमति पाई हर साइट की सामग्री आपके जर्नल में जाती है, सिवाय उनके जिन्हें आपने solstone ऐप में शामिल नहीं किया है।
+browser.extension.clearedextensionsstorage2 = आपने इस एक्सटेंशन का स्टोरेज साफ़ किया है, इसलिए यह रुका हुआ है। फिर शुरू करने पर Safari की अनुमति वाली हर साइट की सामग्री आपके जर्नल में जाती है, सिवाय उनके जिन्हें आपने solstone ऐप में शामिल नहीं किया है।
 
 browser.extension.enterwebsiteaddresslike = वेबसाइट का पता डालें, जैसे bank.com।
 
@@ -401,7 +401,7 @@ browser.extension.everysiteoffexcept = एक-एक करके जोड़�
 
 browser.extension.everysiteoffincluding = हर साइट बंद है, वे भी जिन्हें आपने एक-एक करके जोड़ा था। किसी साइट को फिर साझा करने के लिए उसे जोड़ें।
 
-browser.extension.everywebsiteincludingones = आपके ब्राउज़र की अनुमति मिलने पर हर वेबसाइट, वे भी जिन्हें आप बाद में खोलेंगे। आप चाहें तो कुछ साइटें शामिल न करें।
+browser.extension.everywebsiteincludingones = आपके ब्राउज़र की अनुमति मिलने पर हर वेबसाइट, वे भी जिन्हें आप बाद में खोलेंगे। आप साइटें शामिल न कर सकते हैं।
 
 browser.extension.extensionsbuttonsafaris = Safari के पता बार में एक्सटेंशन बटन
 
@@ -467,7 +467,7 @@ browser.options.keepmysites = मेरी साइटें रखें
 
 browser.options.leaveout = शामिल न करें
 
-browser.options.leaveoutasite = कोई साइट शामिल न करें
+browser.options.leaveoutasite = साइट शामिल न करें
 
 browser.options.leaveoutplaceholder = bank.com
 
@@ -521,7 +521,7 @@ browser.popup.about = जानकारी
 
 browser.popup.added = जोड़ा गया
 
-browser.popup.addedidle = जोड़ दिया गया। टैब खोलें या फिर लोड करें।
+browser.popup.addedidle = जोड़ दिया गया। टैब खोलें या उसे फिर से लोड करें।
 
 browser.popup.attentionheading = जिन साइटों पर ध्यान देना है
 
@@ -605,7 +605,7 @@ browser.status.apppausedreason = { $surface ->
     [mobile] रोकने से पहले ली जा चुकी सामग्री नहीं रुकती। solstone ऐप में Safari फिर शुरू करें।
 }
 
-browser.status.cantreach = solstone ऐप से संपर्क नहीं हो पा रहा
+browser.status.cantreach = solstone ऐप से कनेक्शन नहीं बन पा रहा
 
 browser.status.cantreachanswering = { $place ->
    *[computer] इस कंप्यूटर पर solstone ऐप जवाब नहीं दे रहा है। आगे बढ़ने के लिए इसे खोलें।
@@ -620,7 +620,7 @@ browser.status.cantreachgetapp = { $place ->
 }
 
 browser.status.cantreachreopen = { $place ->
-   *[computer] इस कंप्यूटर पर solstone ऐप खोलें। अगर वह पहले से खुला है, तो उसकी सेटिंग्स में "स्रोत" देखें।
+   *[computer] इस कंप्यूटर पर solstone ऐप खोलें। अगर वह पहले से खुला है, तो उसकी सेटिंग्स में "डेटा स्रोत" देखें।
     [iphone] इस iPhone पर solstone ऐप अभी जवाब नहीं दे रहा है। यह एक्सटेंशन अपने आप फिर कोशिश करेगा।
     [ipad] इस iPad पर solstone ऐप अभी जवाब नहीं दे रहा है। यह एक्सटेंशन अपने आप फिर कोशिश करेगा।
 }
@@ -663,9 +663,9 @@ browser.status.keptfornowreason = { $place ->
 }
 
 browser.status.keptwaiting = { $place ->
-   *[computer] इस कंप्यूटर पर रखा है। आपके जर्नल में जाना बाकी है
-    [iphone] इस iPhone पर रखा है। आपके जर्नल में जाना बाकी है
-    [ipad] इस iPad पर रखा है। आपके जर्नल में जाना बाकी है
+   *[computer] इस कंप्यूटर पर रखा है। आपके जर्नल में जाना बाकी है।
+    [iphone] इस iPhone पर रखा है। आपके जर्नल में जाना बाकी है।
+    [ipad] इस iPad पर रखा है। आपके जर्नल में जाना बाकी है।
 }
 
 browser.status.lastpages = आखिरी पेज आपके जर्नल तक पहुँच गए
@@ -706,7 +706,7 @@ browser.status.pausedhere = इस ब्राउज़र में रुक�
 
 browser.status.pausedoesnthold = रोकने से पहले ली जा चुकी सामग्री नहीं रुकती।
 
-browser.status.pressure = इस ब्राउज़र से साझा की गई सामग्री को solstone ऐप का स्वीकार करना बाकी है। जगह मिलने पर फिर से नए पेज लिए जाते हैं।
+browser.status.pressure = solstone ऐप को इस ब्राउज़र से साझा की गई सामग्री स्वीकार करनी बाकी है। जगह मिलने पर फिर से नए पेज लिए जाते हैं।
 
 browser.status.reaching = आपके जर्नल तक पहुँच रहा
 
@@ -727,7 +727,7 @@ browser.status.storefull = { $place ->
     [ipad] इस iPad पर Safari पेजों के लिए जगह भर गई है। जगह बनाने के लिए solstone ऐप खोलें।
 }
 
-browser.status.turnpageson = solstone ऐप की सेटिंग्स में "स्रोत" के तहत ब्राउज़र पेज फिर चालू करें।
+browser.status.turnpageson = solstone ऐप की सेटिंग्स में "डेटा स्रोत" के तहत ब्राउज़र पेज फिर चालू करें।
 
 browser.status.unavailable = स्थिति उपलब्ध नहीं
 
@@ -785,9 +785,9 @@ browser.status.updatesafarimanual = { $place ->
 }
 
 browser.status.waitedweek = { $place ->
-   *[computer] आपके ब्राउज़रों के कुछ पेजों को आपके जर्नल में जाने के लिए एक हफ़्ते से ज़्यादा इंतज़ार हो चुका है। वे अब भी इस कंप्यूटर पर हैं। solstone ऐप में ब्यौरा है।
-    [iphone] Safari के कुछ पेजों को आपके जर्नल में जाने के लिए एक हफ़्ते से ज़्यादा इंतज़ार हो चुका है। वे अब भी इस iPhone पर हैं। solstone ऐप खोलें और वे आपके जर्नल में चले जाएँगे।
-    [ipad] Safari के कुछ पेजों को आपके जर्नल में जाने के लिए एक हफ़्ते से ज़्यादा इंतज़ार हो चुका है। वे अब भी इस iPad पर हैं। solstone ऐप खोलें और वे आपके जर्नल में चले जाएँगे।
+   *[computer] आपके ब्राउज़रों के कुछ पेजों को आपके जर्नल में जाने के लिए एक हफ़्ते से ज़्यादा इंतज़ार हो चुका है। वे अब भी इस कंप्यूटर पर रखे हैं। solstone ऐप में ब्यौरा है।
+    [iphone] Safari के कुछ पेजों को आपके जर्नल में जाने के लिए एक हफ़्ते से ज़्यादा इंतज़ार हो चुका है। वे अब भी इस iPhone पर रखे हैं। solstone ऐप खोलें और वे आपके जर्नल में चले जाएँगे।
+    [ipad] Safari के कुछ पेजों को आपके जर्नल में जाने के लिए एक हफ़्ते से ज़्यादा इंतज़ार हो चुका है। वे अब भी इस iPad पर रखे हैं। solstone ऐप खोलें और वे आपके जर्नल में चले जाएँगे।
 }
 
 browser.status.waitedweekheadline = कुछ पेज एक हफ़्ते से ज़्यादा समय से बाकी हैं

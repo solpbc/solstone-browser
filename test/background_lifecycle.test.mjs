@@ -617,7 +617,8 @@ test("a fence registers the entry host in the turn it is added", async () => {
 test("an unchanged wake does not register, unregister, inject, or fan out, and hello still admits the site", async () => {
   const mock = createMockChrome();
   mock.storageData.cfg = { siteGrant: "live", fence: null };
-  mock.storageData.grantWatch = { patterns: ["*://bank.com/*"], injectedVersion: "0.5.10" };
+  mock.storageData.grantWatch = { patterns: ["*://bank.com/*"], injectedVersion: MANIFEST.version };
+  mock.tabsList.splice(0, mock.tabsList.length, { id: 101, url: "https://bank.com/page" });
   mock.grantedPermissions.clear();
   mock.grantedPermissions.add("*://bank.com/*");
   mock.registeredScripts.set("cs-bank.com", {
@@ -789,9 +790,9 @@ test("an update re-injects once into granted tabs, and the same version injects 
   await new Promise((resolve) => setImmediate(resolve));
   assert.deepEqual(first.injected, [1]);
   assert.equal(first.registerCalls(), 0);
-  assert.equal(first.mock.storageData.grantWatch.injectedVersion, "0.5.10");
+  assert.equal(first.mock.storageData.grantWatch.injectedVersion, MANIFEST.version);
 
-  const again = fencedMock("0.5.10");
+  const again = fencedMock(MANIFEST.version);
   const sandboxAgain = createSandbox(again.mock);
   vm.runInNewContext(readExtFile("background.js"), sandboxAgain);
   await sandboxAgain.SolstoneBackground.ensureInit();

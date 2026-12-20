@@ -23,7 +23,13 @@
   };
 
   function cmd(message) {
-    return new Promise((resolve) => chrome.runtime.sendMessage(message, (response) => resolve(response || {})));
+    return new Promise((resolve) => chrome.runtime.sendMessage(message, (response) => {
+      if (chrome.runtime?.lastError) {
+        resolve({ ok: false, error: chrome.runtime.lastError.message || "unavailable" });
+        return;
+      }
+      resolve(response && typeof response === "object" ? response : { ok: false });
+    }));
   }
 
   async function currentTab() {
@@ -216,7 +222,7 @@
       // Declining the browser's prompt is the owner's answer, not a failure; a policy block stays red.
       showActionMessage(blocked || t("browser.copy.adddenied"), blocked ? "bad" : "ok");
     }
-    else if (result.error) showActionError(result.error);
+    else if (result.error || result.ok === false) showActionError(result.error || "capture_unavailable");
     await refresh();
   }
 
@@ -276,7 +282,7 @@
       pauseAction.onclick = async () => {
         showActionMessage("");
         const result = await cmd({ cmd: "setPaused", paused: !state.paused });
-        if (result.error) showActionError(result.error);
+        if (result?.error || result?.ok === false) showActionError(result?.error || "storage_error");
         await refresh();
       };
     }
@@ -336,7 +342,7 @@
   async function resumeFromNotice() {
     showActionMessage("");
     const result = await cmd({ cmd: "setPaused", paused: false });
-    if (result?.error) showActionError(result.error);
+    if (result?.error || result?.ok === false) showActionError(result?.error || "storage_error");
     await refresh();
   }
 
@@ -439,7 +445,8 @@
 
   async function refresh() {
     const sequence = ++paintSequence;
-    const nextState = await cmd({ cmd: "getState" });
+    const rawState = await cmd({ cmd: "getState" });
+    const nextState = rawState && typeof rawState === "object" && Object.keys(rawState).length > 0 ? rawState : { ok: false };
     if (sequence !== paintSequence) return;
     const epoch = Number.isSafeInteger(nextState?.captureEpoch) ? nextState.captureEpoch : appliedCaptureEpoch;
     if (epoch < appliedCaptureEpoch) return;

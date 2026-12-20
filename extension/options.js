@@ -14,7 +14,21 @@
   const View = globalThis.SolstonePopupView;
   const Actions = globalThis.SolstoneActions;
   const $ = (id) => document.getElementById(id);
-  const cmd = (message) => new Promise((resolve) => chrome.runtime.sendMessage(message, (response) => resolve(response || {})));
+  const cmd = (message) => new Promise((resolve) => chrome.runtime.sendMessage(message, (response) => {
+    if (chrome.runtime?.lastError) {
+      resolve({ ok: false, error: chrome.runtime.lastError.message || "unavailable" });
+      return;
+    }
+    if (response && typeof response === "object") {
+      if (message?.cmd === "getState" && Copy?.MOBILE === true && Object.keys(response).length === 0) {
+        resolve({ ok: false });
+        return;
+      }
+      resolve(response);
+      return;
+    }
+    resolve(message?.cmd === "getState" && Copy?.MOBILE !== true ? {} : { ok: false });
+  }));
 
   function renderDisclosure(element) {
     if (!element || !Copy) return;
@@ -22,7 +36,7 @@
     else element.textContent = Copy.DISCLOSURE_BODY;
   }
 
-  const SITES_CARD_ACTIONS = new Set(["open-settings", "allow-all-sites", "retry-all-sites"]);
+  const SITES_CARD_ACTIONS = new Set(["open-settings", "allow-all-sites"]);
   let state = null;
   let accessCheck = null;
   let everySiteRequestPending = false;
@@ -163,8 +177,8 @@
       const blocked = result.blockedBy ? Copy.addBlockedBelow(state?.brand, rawHost, result.blockedBy) : "";
       // Declining Safari's prompt is the owner's answer, not a failure, so it reads plain; a policy block stays red.
       announce(blocked || Copy.ADD_DENIED, blocked ? "bad" : "");
-    } else if (result.error) {
-      showActionError(result.error);
+    } else if (result.error || result.ok === false) {
+      showActionError(result.error || "capture_unavailable");
     } else if (result.ok) {
       const row = Status.siteRow(origin, state);
       announce(Copy.addedAnnouncement(displayHost, row.kind === "on-now"), "ok");
@@ -273,7 +287,15 @@
   }
 
   function getStep1State(st) {
-    if (!st || typeof st !== "object" || st.ok === false || !st.inst) {
+    if (st && typeof st === "object" && st.ok === false) {
+      return {
+        heading: t("browser.status.unavailable"),
+        body: t("browser.status.unavailablereason"),
+        action: null,
+        met: false,
+      };
+    }
+    if (!st || typeof st !== "object" || !st.inst) {
       return {
         heading: t("browser.options.lookingforapp", { place: Copy.PLACE }),
         body: "",
@@ -523,7 +545,7 @@
         resume.addEventListener("click", async () => {
           clearAnnouncement();
           const result = await cmd({ cmd: "setPaused", paused: false });
-          if (result.error) showActionError(result.error);
+          if (result?.error || result?.ok === false) showActionError(result?.error || "storage_error");
           await refresh();
         });
         actions.append(resume);
@@ -790,14 +812,16 @@
     const safari = state?.brand === "safari";
 
     if (isBroad) {
+      const allSitesFailed = state?.allSitesRegistration === "failed";
       if ($("accessGranted")) $("accessGranted").hidden = true;
       if ($("accessMissing")) $("accessMissing").hidden = false;
       if ($("accessTitle")) $("accessTitle").textContent = "";
       if (safari) {
         if ($("accessBody")) {
-          const parts = [Copy.everySiteOnLine(state?.brand), Copy.safariStopLine()];
+          const parts = allSitesFailed ? [Copy.safariStopLine()] : [Copy.everySiteOnLine(state?.brand), Copy.safariStopLine()];
           if (words.grantedNote) parts.push(words.grantedNote);
           $("accessBody").textContent = parts.join(" ");
+          $("accessBody").hidden = false;
         }
         if ($("accessSteps")) {
           $("accessSteps").replaceChildren();
@@ -808,7 +832,10 @@
         if ($("accessChecking")) $("accessChecking").textContent = "";
         if ($("accessAllow")) $("accessAllow").hidden = true;
       } else {
-        if ($("accessBody")) $("accessBody").textContent = Copy.everySiteOnLine(state?.brand);
+        if ($("accessBody")) {
+          $("accessBody").textContent = allSitesFailed ? "" : Copy.everySiteOnLine(state?.brand);
+          $("accessBody").hidden = allSitesFailed;
+        }
         if ($("accessSteps")) {
           $("accessSteps").replaceChildren();
           $("accessSteps").hidden = true;
@@ -830,7 +857,10 @@
       // a held owner gets the upgrade question.
       if (safari) {
         if ($("accessTitle")) $("accessTitle").textContent = words.missingTitle;
-        if ($("accessBody")) $("accessBody").textContent = words.missingBody;
+        if ($("accessBody")) {
+          $("accessBody").textContent = words.missingBody;
+          $("accessBody").hidden = false;
+        }
         const steps = $("accessSteps");
         if (steps) {
           steps.replaceChildren();
@@ -853,7 +883,10 @@
         if ($("accessChecking")) $("accessChecking").textContent = accessCheck ? words.checking : "";
       } else {
         if ($("accessTitle")) $("accessTitle").textContent = "";
-        if ($("accessBody")) $("accessBody").textContent = words.missingBody;
+        if ($("accessBody")) {
+          $("accessBody").textContent = words.missingBody;
+          $("accessBody").hidden = false;
+        }
         if ($("accessSteps")) {
           $("accessSteps").replaceChildren();
           $("accessSteps").hidden = true;
@@ -968,7 +1001,7 @@
               btn.addEventListener("click", async () => {
                 clearAnnouncement();
                 const res = await cmd({ cmd: "setLeftOut", host, out: false });
-                if (res?.error) showActionError(res.error);
+                if (res?.error || res?.ok === false) showActionError(res?.error || "storage_error");
                 else announce(Copy.includedAnnouncement(host), "ok");
                 await refresh();
               });
@@ -1034,7 +1067,7 @@
     resume.addEventListener("click", async () => {
       clearAnnouncement();
       const result = await cmd({ cmd: "setPaused", paused: false });
-      if (result?.error) showActionError(result.error);
+      if (result?.error || result?.ok === false) showActionError(result?.error || "storage_error");
       await refresh();
     });
     section.append(text, resume);
@@ -1318,7 +1351,9 @@
     const everySite = !state?.fence && H?.everySiteLive?.(state?.livePatterns) === true;
     if (isBroad && everySite) {
       const result = await cmd({ cmd: "stopSharingEverySite" });
-      if (result?.result) {
+      if (result?.error || result?.ok === false) {
+        showActionError(result?.error || "storage_error");
+      } else if (result?.result) {
         stopResultCode = result.result;
         announce(Copy?.stopResultCopy(state?.brand, result.result), "ok");
       }
@@ -1342,7 +1377,7 @@
     accessCheck = null;
     await refresh();
     if (result?.timedOut) renderSites();
-    else if (result?.error) showActionError(result.error);
+    else if (result?.error || result?.ok === false) showActionError(result?.error || "storage_error");
     else if (explicit && globalThis.SolstoneHosts?.everySiteLive?.(state?.livePatterns) !== true) {
       announce(Copy.accessCopy(state?.brand).stillMissing, "bad");
     }

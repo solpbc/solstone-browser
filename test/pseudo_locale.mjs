@@ -230,6 +230,20 @@ const POPUP_SCENARIOS = [
     tab: { id: 1, url: "https://mail.example/inbox" },
   },
   {
+    name: "popup-empty-state-response",
+    state: null,
+    tab: { id: 1, url: "https://mail.example/inbox" },
+    expectTextContains: { selector: "#verdictHeadline", pattern: "úúnááv" },
+  },
+  {
+    name: "popup-remove-error",
+    state: baseState(),
+    tab: { id: 1, url: "https://mail.example/inbox" },
+    cmdResponses: { removeGrantedOrigin: { ok: false, error: "storage_error" } },
+    clickSelector: "#pageSiteAction",
+    expectTextIn: "#actionMessage",
+  },
+  {
     name: "popup-connecting-handshake",
     state: baseState({ handshake: "pending", hostCapture: null, hostDelivery: null, capturePermitted: false, lease: null }),
     tab: { id: 1, url: "https://mail.example/inbox" },
@@ -383,6 +397,7 @@ const POPUP_SCENARIOS = [
     name: "popup-restricted-tab",
     state: baseState(),
     tab: { id: 4, url: "chrome://settings" },
+    expectTextContains: { selector: "#currentPageState", pattern: "Chróóméé" },
   },
   {
     name: "popup-upgrade-question",
@@ -407,6 +422,7 @@ const POPUP_SCENARIOS = [
       faults: { "https://bank.example": "denied" },
     }),
     tab: { id: 2, url: "https://bank.example/home" },
+    expectTextContains: { selector: "#currentPageState", pattern: "Sááfááríí" },
   },
   {
     name: "popup-safari-mobile-add",
@@ -579,7 +595,54 @@ const OPTIONS_SCENARIOS = [
     state: baseState({ livePatterns: [] }),
     submitHost: "not a valid host",
   },
+  {
+    name: "options-settings-all-sites-reg-failed",
+    state: baseState({
+      broadGrant: true,
+      livePatterns: ["*://*/*"],
+      allSitesRegistration: "failed",
+    }),
+    expectSelectorPresent: "#statusActions button",
+    expectTextNotContains: { selector: "#accessBody", pattern: "éévééry" },
+  },
+  {
+    name: "options-welcome-unavailable",
+    state: { ok: false, error: "worker state unavailable" },
+    expectVisible: "#welcomeView",
+    expectHidden: "#settingsView",
+    expectTextContains: { selector: "#step1Heading", pattern: "úúnááv" },
+    expectTextIn: "#step1Body",
+  },
+  {
+    name: "options-settings-stop-leaving-out-error",
+    state: baseState({
+      broadGrant: true,
+      livePatterns: ["*://*/*"],
+      excludedHosts: ["left.example"],
+      leftOutCapable: true,
+    }),
+    openDetails: ["#leftOutDetails"],
+    cmdResponses: { setLeftOut: { ok: false } },
+    clickSelector: "#leftOutList button.include",
+    expectSelectorPresent: "#actionMessage.bad",
+    expectTextIn: "#actionMessage",
+  },
 ];
+
+// Expected synthetic fixture values that legitimately stay unbracketed
+// after stripping pseudo-locale spans from visible text and attributes.
+const ALLOWED_UNBRACKETED_PATTERNS = [
+  /^[a-z0-9.-]+\.example$/i,
+  /^0\.5\.\d+$/,
+  /^\d+$/,
+  /^solstone\.app$/,
+  /^solstone-linux doctor$/,
+  /^0\.5\.\d+\s*·\s*(macos|linux|windows)\s+\d+(?:\.\d+)*\s*·\s*(arm64|x86_64|aarch64)(?:\s+journal\s+\d+(?:\.\d+)+\s*·\s*(macos|linux|windows)\s+\d+(?:\.\d+)*\s*·\s*(arm64|x86_64|aarch64))?(?:\s+\d+)?$/i,
+];
+
+function isAllowedUnbracketed(text) {
+  return ALLOWED_UNBRACKETED_PATTERNS.some((re) => re.test(text));
+}
 
 // Strip bracketed pseudo-locale spans and classify remaining visible text runs.
 function findUnbracketedRuns(items) {
@@ -589,7 +652,7 @@ function findUnbracketedRuns(items) {
     if (!stripped) continue;
     // Drop pure punctuation separators between bracketed spans.
     if (/^[\s·•:;,.\-—–/()✓›?!+]+$/.test(stripped)) continue;
-    runs.push({ ...item, unbracketed: stripped });
+    runs.push({ ...item, unbracketed: stripped, allowed: isAllowedUnbracketed(stripped) });
   }
   return runs;
 }
@@ -609,6 +672,9 @@ const COLLECT_VISIBLE_JS = () => {
     return true;
   };
   const items = [];
+  if (document.title && document.title.trim()) {
+    items.push({ kind: "document-title", id: "title", text: document.title.trim() });
+  }
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   let node;
   while ((node = walker.nextNode())) {
@@ -619,9 +685,9 @@ const COLLECT_VISIBLE_JS = () => {
     if (!text.trim()) continue;
     items.push({ kind: "text", id: parent.id || parent.className || parent.tagName.toLowerCase(), text: text.trim() });
   }
-  for (const el of document.querySelectorAll("[placeholder], [aria-label]")) {
+  for (const el of document.querySelectorAll("[placeholder], [aria-label], [title], [alt]")) {
     if (!isVisible(el)) continue;
-    for (const attr of ["placeholder", "aria-label"]) {
+    for (const attr of ["placeholder", "aria-label", "title", "alt"]) {
       const val = el.getAttribute(attr);
       if (val && val.trim()) items.push({ kind: attr, id: el.id || el.className || el.tagName.toLowerCase(), text: val.trim() });
     }
@@ -715,11 +781,42 @@ async function runScenario(browser, url, scenario, kind, outputDir, screenshots)
     const text = await page.evaluate((sel) => (document.querySelector(sel)?.textContent || "").trim(), scenario.expectTextIn);
     if (!text) checks.push(`empty-expected-text:${scenario.expectTextIn}`);
   }
+  if (scenario.expectTextContains) {
+    const text = await page.evaluate((sel) => (document.querySelector(sel)?.textContent || "").trim(), scenario.expectTextContains.selector);
+    if (!text.includes(scenario.expectTextContains.pattern)) {
+      checks.push(`missing-pattern:${scenario.expectTextContains.selector}:${scenario.expectTextContains.pattern}`);
+    }
+  }
+  if (scenario.expectTextNotContains) {
+    const text = await page.evaluate((sel) => (document.querySelector(sel)?.textContent || "").trim(), scenario.expectTextNotContains.selector);
+    if (text.includes(scenario.expectTextNotContains.pattern)) {
+      checks.push(`unexpected-pattern:${scenario.expectTextNotContains.selector}:${scenario.expectTextNotContains.pattern}`);
+    }
+  }
+  if (scenario.expectSelectorPresent) {
+    const present = await page.evaluate((sel) => document.querySelector(sel) !== null, scenario.expectSelectorPresent);
+    if (!present) checks.push(`missing-selector:${scenario.expectSelectorPresent}`);
+  }
+  if (scenario.expectHidden) {
+    const hidden = await page.evaluate((sel) => document.querySelector(sel)?.hidden === true, scenario.expectHidden);
+    if (!hidden) checks.push(`expected-hidden:${scenario.expectHidden}`);
+  }
+  if (scenario.expectVisible) {
+    const visible = await page.evaluate((sel) => {
+      const el = document.querySelector(sel);
+      return !!el && el.hidden !== true;
+    }, scenario.expectVisible);
+    if (!visible) checks.push(`expected-visible:${scenario.expectVisible}`);
+  }
   if (scenario.expectPageOkClass && !String(collected.pageStateClass || "").split(/\s+/).includes("ok")) {
     checks.push(`missing-ok-class:${collected.pageStateClass}`);
   }
   if (collected.rawBulletParagraphs.length > 0) {
     checks.push(`raw-bullet-paragraph:${collected.rawBulletParagraphs.map((p) => p.id).join(",")}`);
+  }
+  const unexpectedUnbracketed = unbracketed.filter((u) => !u.allowed);
+  if (unexpectedUnbracketed.length > 0) {
+    checks.push(`unexpected-unbracketed:${unexpectedUnbracketed.map((u) => `${u.kind}#${u.id}=${u.unbracketed}`).join(";")}`);
   }
   if (screenshots) {
     await page.screenshot({ path: path.join(outputDir, `${scenario.name}.png`), fullPage: true });

@@ -706,8 +706,8 @@ browser.status.updatesafarimanual = { $place ->
 
 browser.status.waitedweek = { $place ->
    *[computer] some pages from your browsers have waited more than a week to go into your journal. they're still kept on this computer. the solstone app has the details.
-    [iphone] some pages from Safari have waited more than a week to go into your journal. they're still kept on this iphone. open the solstone app and they go into your journal.
-    [ipad] some pages from Safari have waited more than a week to go into your journal. they're still kept on this ipad. open the solstone app and they go into your journal.
+    [iphone] some pages from Safari have waited more than a week to go into your journal. they're still kept on this iphone. open the solstone app to check on them.
+    [ipad] some pages from Safari have waited more than a week to go into your journal. they're still kept on this ipad. open the solstone app to check on them.
 }
 
 browser.status.waitedweekheadline = some pages have waited more than a week

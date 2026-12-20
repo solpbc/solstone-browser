@@ -329,7 +329,7 @@
           action: null,
           connecting: null,
         });
-        if (custody?.full === true && !items.some(it => it.kind === "app-store-full")) {
+        if (!mobile() && custody?.full === true && !items.some(it => it.kind === "app-store-full")) {
           items.push({
             layer: 4,
             kind: "app-store-full",

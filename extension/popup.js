@@ -226,7 +226,11 @@
     const adding = globalThis.SolstoneCopy.MOBILE === true && section.siteAction?.id === "add-site";
     $("pageLearn").hidden = !adding;
     if (!adding) return;
-    $("pageLearnWhat").textContent = globalThis.SolstoneCopy.DISCLOSURE_BODY;
+    if (globalThis.SolstoneDisclosure?.renderInto) {
+      globalThis.SolstoneDisclosure.renderInto($("pageLearnWhat"), globalThis.SolstoneCopy.DISCLOSURE_BODY);
+    } else {
+      $("pageLearnWhat").textContent = globalThis.SolstoneCopy.DISCLOSURE_BODY;
+    }
     $("pageLearnUnsent").textContent = "";
     $("pageLearnWhere").textContent = "";
   }
@@ -235,7 +239,7 @@
     if (!section) return;
     $("pageHost").textContent = section.host;
     $("currentPageState").textContent = section.state;
-    $("currentPageState").className = `page-state${section.state === "on now" ? " ok" : ""}`;
+    $("currentPageState").className = `page-state${section.stateKind === "on-now" ? " ok" : ""}`;
     if ($("pageNote")) {
       $("pageNote").textContent = section.note || "";
       $("pageNote").hidden = !section.note;
@@ -324,7 +328,7 @@
     paragraph.textContent = text;
     const button = document.createElement("button");
     button.type = "button";
-    button.textContent = "resume";
+    button.textContent = t("browser.popup.pauseall", { phase: "paused" });
     button.addEventListener("click", onResume);
     section.append(paragraph, button);
   }

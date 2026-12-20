@@ -6,6 +6,18 @@ Notable changes to the extension. The version is `manifest.json`'s `version`;
 
 ## [Unreleased]
 
+### Fixed
+
+- on iphone and ipad, when Safari pages have waited more than a week, the popup asks you to open the solstone app to check on them instead of saying they go into your journal.
+- on iphone and ipad, when storage is full and nothing new is being taken in, the popup no longer shows `no room for more right now` twice.
+- on iphone and ipad, `what it takes in` in the popup now shows paragraphs and a bulleted list instead of one block of text with dashes.
+- the `resume` button after clearing Safari's storage and `journal unknown` in the popup's `about` section now follow your browser's language, and `on now` keeps its green text in languages other than English.
+- in settings on a computer, the footer now shows the extension version.
+- in settings, the status card no longer repeats the headline when there's no second line, and the status card shows when the solstone app is paused while this extension keeps running.
+- under `your sites` in settings, a notice that part of a page was too long to keep now aligns with its own row and divider.
+- failed saves on the first-run question and on settings' pause switches, `keep my sites`, and `share every site` now show an error message instead of failing silently.
+- in settings in Safari, `check again` now checks for both `http` and `https` access before reporting every site is allowed.
+
 ## [0.5.11] (2026-12-13)
 
 ### Added

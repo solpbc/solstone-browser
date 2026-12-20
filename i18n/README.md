@@ -1,8 +1,11 @@
 # Extension string catalog
 
-The extension owns its English source in `catalog/`. It ships only `en-US`.
+The extension owns its English source in `catalog/`. Production ships `en-US`, `de`, `es-419`, `fr`, `hi`, `it`, `my`, `te`, `th` and `zh-Hans`.
 The generated classic script contains the pinned Fluent runtime and every UI
-message. Static manifest messages use the generated `_locales/en_US/messages.json`.
+message. Static manifest messages use the generated `_locales/<locale>/messages.json`
+folders (nine Chrome-listed folders; Burmese `my` has no `_locales/` folder,
+so static manifest text stays `en_US` while runtime UI runs from the classic
+bundle).
 No script fetches a catalog or imports a module at runtime.
 
 Regenerate with the catalog compiler from solstone-journal, at the revision
@@ -28,16 +31,16 @@ with `setAttribute`.
 
 English rendering explicitly disables Fluent's interpolation isolation to keep
 existing text and attributes byte-identical. The generated API defaults to
-isolation enabled, including for future right-to-left languages. Adding a
-language requires registry membership, a reviewed catalog and an explicit
-adapter change; the browser's locale does not select an unshipped language.
+isolation enabled, including for future right-to-left languages. Adding another
+language requires registry membership, a reviewed catalog and regenerating the
+bundle; the browser's locale does not select an unshipped language.
 
 Action IDs remain literals. Four portable-profile exceptions also retain their
-existing English: `browser.copy.step3body`, `browser.copy.linuxupdate`,
+existing English source form: `browser.copy.step3body`, `browser.copy.linuxupdate`,
 `browser.copy.linuxintakeoff` and `browser.copy.linuxstep1intake`. The first has
 independent device-menu and browser choices; the others interpolate commands
 that cannot be marked as protected runtime arguments by the current profile.
 
 ## Draft locales
 
-Draft locales registered in the pinned locale registry (`development` released, `production` withheld; including `es-419`, `de`, `it` and `te`) keep their draft translations in `catalog/translations/<locale>.ftl` (or sharded files under `catalog/translations/<locale>/`), and production builds exclude them. Unapproved legal and statutory messages stay absent from draft translation files and fall back to English in development builds. When editing English prose, run `i18n-catalog lock` to refresh `source-lock.json`, copy each changed `source` hash into its sidecar `source_revision`, and do not pass `--acknowledge <locale>` for any draft locale: leaving prior acknowledgments untouched marks edited draft entries stale until a translator updates them.
+Any future draft locale registered in the pinned locale registry (`tier: "draft"`; `development` released, `production` withheld) keeps its draft translations in `catalog/translations/<locale>.ftl` (or sharded files under `catalog/translations/<locale>/`), and production builds exclude it. The nine translated locales (`de`, `es-419`, `fr`, `hi`, `it`, `my`, `te`, `th` and `zh-Hans`) are released in production alongside `en-US`. Unapproved legal and statutory messages stay absent from translation files for draft and ordinary release locales and fall back to English in development and production builds. When editing English prose, run `i18n-catalog lock i18n/catalog` to refresh `source-lock.json`, copy each changed `source` hash into its sidecar `source_revision`, and do not pass `--acknowledge <locale>` for any locale whose translation you have not updated: leaving prior acknowledgments untouched marks edited entries stale until a translator updates them.

@@ -794,9 +794,9 @@ browser.status.updatesafarimanual = { $place ->
     }
 
 browser.status.waitedweek = { $place ->
-   *[computer] certaines pages de tes navigateurs attendent depuis plus d’une semaine d’aller dans ton journal. elles sont toujours sur cet ordinateur. les détails sont dans l’app solstone.
-    [iphone] certaines pages de Safari attendent depuis plus d’une semaine d’aller dans ton journal. elles sont toujours sur cet iphone. ouvre l’app solstone pour qu’elles aillent dans ton journal.
-    [ipad] certaines pages de Safari attendent depuis plus d’une semaine d’aller dans ton journal. elles sont toujours sur cet ipad. ouvre l’app solstone pour qu’elles aillent dans ton journal.
-    }
+   *[computer] certaines pages de tes navigateurs attendent depuis plus d’une semaine d’entrer dans ton journal. elles sont toujours conservées sur cet ordinateur. l’app solstone contient les détails.
+    [iphone] certaines pages de Safari attendent depuis plus d’une semaine d’entrer dans ton journal. elles sont toujours conservées sur cet iphone. ouvre l’app solstone pour les vérifier.
+    [ipad] certaines pages de Safari attendent depuis plus d’une semaine d’entrer dans ton journal. elles sont toujours conservées sur cet ipad. ouvre l’app solstone pour les vérifier.
+}
 
 browser.status.waitedweekheadline = des pages attendent depuis plus d’une semaine

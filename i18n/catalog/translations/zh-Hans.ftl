@@ -774,9 +774,9 @@ browser.status.updatesafarimanual = { $place ->
     }
 
 browser.status.waitedweek = { $place ->
-   *[computer] 浏览器中有些页面等待进入你的 journal 已超过一周，目前仍留在这台电脑上。详细信息在 solstone 应用里。
-    [iphone] Safari 中有些页面等待进入你的 journal 已超过一周，目前仍留在这台 iphone 上。打开 solstone 应用即可查看。
-    [ipad] Safari 中有些页面等待进入你的 journal 已超过一周，目前仍留在这台 ipad 上。打开 solstone 应用即可查看。
+   *[computer] 有些来自你的浏览器的页面已等了超过一周，还没进入你的 journal。它们目前仍留在这台电脑上。详细信息在 solstone 应用里。
+    [iphone] 有些来自 Safari 的页面已等了超过一周，还没进入你的 journal。它们目前仍留在这台 iphone 上。打开 solstone 应用即可查看。
+    [ipad] 有些来自 Safari 的页面已等了超过一周，还没进入你的 journal。它们目前仍留在这台 ipad 上。打开 solstone 应用即可查看。
 }
 
 browser.status.waitedweekheadline = 有些页面已等待超过一周

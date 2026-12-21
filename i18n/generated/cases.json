@@ -8912,7 +8912,7 @@
         "place": "computer"
       },
       "locale": "de",
-      "logical_expected": "some pages from your browsers have waited more than a week to go into your journal. they're still kept on this computer. the solstone app has the details.",
+      "logical_expected": "einige Seiten aus deinen Browsern warten seit mehr als einer Woche darauf, in dein Journal zu gelangen. sie werden noch auf diesem Computer behalten. die solstone-App hat die Einzelheiten.",
       "message_id": "browser.status.waitedweek",
       "own_reader": "fluent-js",
       "own_reader_call": "render(\"de\", \"browser.status.waitedweek\", [[\"place\", \"computer\"]])",
@@ -26812,7 +26812,7 @@
         "place": "computer"
       },
       "locale": "es-419",
-      "logical_expected": "some pages from your browsers have waited more than a week to go into your journal. they're still kept on this computer. the solstone app has the details.",
+      "logical_expected": "algunas páginas de tus navegadores llevan más de una semana en espera de ir a tu diario. siguen guardadas en esta computadora. la app de solstone tiene los detalles.",
       "message_id": "browser.status.waitedweek",
       "own_reader": "fluent-js",
       "own_reader_call": "render(\"es-419\", \"browser.status.waitedweek\", [[\"place\", \"computer\"]])",
@@ -35762,7 +35762,7 @@
         "place": "computer"
       },
       "locale": "fr",
-      "logical_expected": "some pages from your browsers have waited more than a week to go into your journal. they're still kept on this computer. the solstone app has the details.",
+      "logical_expected": "certaines pages de tes navigateurs attendent depuis plus d’une semaine d’entrer dans ton journal. elles sont toujours conservées sur cet ordinateur. l’app solstone contient les détails.",
       "message_id": "browser.status.waitedweek",
       "own_reader": "fluent-js",
       "own_reader_call": "render(\"fr\", \"browser.status.waitedweek\", [[\"place\", \"computer\"]])",
@@ -44712,7 +44712,7 @@
         "place": "computer"
       },
       "locale": "hi",
-      "logical_expected": "some pages from your browsers have waited more than a week to go into your journal. they're still kept on this computer. the solstone app has the details.",
+      "logical_expected": "आपके ब्राउज़रों के कुछ पेजों को आपके जर्नल में जाने के लिए एक हफ़्ते से ज़्यादा समय से इंतज़ार है। वे अब भी इस कंप्यूटर पर रखे गए हैं। solstone ऐप में इसका विवरण है।",
       "message_id": "browser.status.waitedweek",
       "own_reader": "fluent-js",
       "own_reader_call": "render(\"hi\", \"browser.status.waitedweek\", [[\"place\", \"computer\"]])",
@@ -53662,7 +53662,7 @@
         "place": "computer"
       },
       "locale": "it",
-      "logical_expected": "some pages from your browsers have waited more than a week to go into your journal. they're still kept on this computer. the solstone app has the details.",
+      "logical_expected": "alcune pagine dei tuoi browser aspettano da più di una settimana di andare nel tuo diario. restano ancora su questo computer. l'app di solstone ha i dettagli.",
       "message_id": "browser.status.waitedweek",
       "own_reader": "fluent-js",
       "own_reader_call": "render(\"it\", \"browser.status.waitedweek\", [[\"place\", \"computer\"]])",
@@ -62612,7 +62612,7 @@
         "place": "computer"
       },
       "locale": "my",
-      "logical_expected": "some pages from your browsers have waited more than a week to go into your journal. they're still kept on this computer. the solstone app has the details.",
+      "logical_expected": "ဘရောက်ဇာများမှ စာမျက်နှာအချို့သည် သင့်ဂျာနယ်ထဲ ရောက်ရန် စောင့်နေသည်မှာ တစ်ပတ်ကျော်ပြီဖြစ်သည်။ ၎င်းတို့ကို ဤကွန်ပျူတာတွင် ဆက်သိမ်းထားသည်။ solstone အက်ပ်တွင် အသေးစိတ် ရှိသည်။",
       "message_id": "browser.status.waitedweek",
       "own_reader": "fluent-js",
       "own_reader_call": "render(\"my\", \"browser.status.waitedweek\", [[\"place\", \"computer\"]])",
@@ -71562,7 +71562,7 @@
         "place": "computer"
       },
       "locale": "te",
-      "logical_expected": "some pages from your browsers have waited more than a week to go into your journal. they're still kept on this computer. the solstone app has the details.",
+      "logical_expected": "మీ బ్రౌజర్‌ల నుండి కొన్ని పేజీలు మీ జర్నల్‌లోకి వెళ్ళడానికి వారం కంటే ఎక్కువ వేచి ఉన్నాయి. అవి ఇంకా ఈ కంప్యూటర్‌లోనే ఉంచి ఉన్నాయి. వివరాలు solstone యాప్‌లో ఉన్నాయి.",
       "message_id": "browser.status.waitedweek",
       "own_reader": "fluent-js",
       "own_reader_call": "render(\"te\", \"browser.status.waitedweek\", [[\"place\", \"computer\"]])",
@@ -80512,7 +80512,7 @@
         "place": "computer"
       },
       "locale": "th",
-      "logical_expected": "some pages from your browsers have waited more than a week to go into your journal. they're still kept on this computer. the solstone app has the details.",
+      "logical_expected": "บางหน้าจากเบราว์เซอร์ของคุณรอเข้า journal มานานกว่า 1 สัปดาห์ หน้าเหล่านี้ยังเก็บอยู่บนคอมพิวเตอร์เครื่องนี้ ดูรายละเอียดได้ในแอป solstone",
       "message_id": "browser.status.waitedweek",
       "own_reader": "fluent-js",
       "own_reader_call": "render(\"th\", \"browser.status.waitedweek\", [[\"place\", \"computer\"]])",
@@ -89462,7 +89462,7 @@
         "place": "computer"
       },
       "locale": "zh-Hans",
-      "logical_expected": "some pages from your browsers have waited more than a week to go into your journal. they're still kept on this computer. the solstone app has the details.",
+      "logical_expected": "有些来自你的浏览器的页面已等了超过一周，还没进入你的 journal。它们目前仍留在这台电脑上。详细信息在 solstone 应用里。",
       "message_id": "browser.status.waitedweek",
       "own_reader": "fluent-js",
       "own_reader_call": "render(\"zh-Hans\", \"browser.status.waitedweek\", [[\"place\", \"computer\"]])",

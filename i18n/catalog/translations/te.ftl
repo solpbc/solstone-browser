@@ -38,14 +38,14 @@ browser.chrome.inyourbrowser = మీ బ్రౌజర్‌లో
 browser.chrome.itgoesto = ఎక్కడికి వెళ్తుంది
 
 browser.copy.accessdeniedhelp = { $surface ->
-   *[safari-desktop] సైట్‌ను చేర్చాలంటే Safari వెబ్‌సైట్ సెట్టింగ్స్లో solstone కోసం "అనుమతించండి" ఎంచుకోండి.
+   *[safari-desktop] సైట్‌ను చేర్చాలంటే Safari వెబ్‌సైట్ సెట్టింగ్స్‌లో solstone కోసం "అనుమతించండి" ఎంచుకోండి.
     [safari-mobile] సైట్‌ను చేర్చాలంటే సెట్టింగ్స్ › యాప్‌లు › Safari › ఎక్స్‌టెన్షన్‌లు › solstoneలో "అనుమతించండి" ఎంచుకోండి.
 }
 
 browser.copy.accessgrantedjoin = { $granted }
 
 browser.copy.accessgrantednote = { $surface ->
-   *[safari-desktop] Safari వెబ్‌సైట్ సెట్టింగ్స్లో "తిరస్కరించండి" ఎంచుకున్న సైట్ ఆఫ్‌లోనే ఉంటుంది.
+   *[safari-desktop] Safari వెబ్‌సైట్ సెట్టింగ్స్‌లో "తిరస్కరించండి" ఎంచుకున్న సైట్ ఆఫ్‌లోనే ఉంటుంది.
     [safari-mobile] సెట్టింగ్స్ › యాప్‌లు › Safari › ఎక్స్‌టెన్షన్‌లు › solstoneలో "తిరస్కరించండి" ఎంచుకున్న సైట్ ఆఫ్‌లోనే ఉంటుంది.
 }
 
@@ -146,7 +146,7 @@ browser.copy.couldntcheck = { $browser ->
 browser.copy.couldntstart = మీ సైట్‌లలో మొదలవలేదు
 
 browser.copy.deniednote = { $surface ->
-   *[safari-desktop] ఈ సైట్‌ను చేర్చాలంటే Safari వెబ్‌సైట్ సెట్టింగ్స్లో "అనుమతించండి" ఎంచుకోండి.
+   *[safari-desktop] ఈ సైట్‌ను చేర్చాలంటే Safari వెబ్‌సైట్ సెట్టింగ్స్‌లో "అనుమతించండి" ఎంచుకోండి.
     [safari-mobile] ఈ సైట్‌ను చేర్చాలంటే సెట్టింగ్స్ › యాప్‌లు › Safari › ఎక్స్‌టెన్షన్‌లు › solstoneలో "అనుమతించండి" ఎంచుకోండి.
 }
 
@@ -377,7 +377,7 @@ browser.copy.truncation = ఈ సైట్‌లో మీరు పంచుక
 browser.copy.tryagain = మళ్ళీ ప్రయత్నించండి
 
 browser.copy.unknownnote = { $surface ->
-   *[safari-desktop] Safari వెబ్‌సైట్ సెట్టింగ్స్లో ఈ సైట్‌కు "తిరస్కరించండి" ఎంచుకుంటే అది స్వీకరించబడదు.
+   *[safari-desktop] Safari వెబ్‌సైట్ సెట్టింగ్స్‌లో ఈ సైట్‌కు "తిరస్కరించండి" ఎంచుకుంటే అది స్వీకరించబడదు.
     [safari-mobile] సెట్టింగ్స్ › యాప్‌లు › Safari › ఎక్స్‌టెన్షన్‌లు › solstoneలో ఈ సైట్‌కు "తిరస్కరించండి" ఎంచుకుంటే అది స్వీకరించబడదు.
 }
 
@@ -435,7 +435,7 @@ browser.extension.stopsharingeverysite = ప్రతి సైట్‌ను �
 
 browser.extension.stopsharingeverysite2 = అన్ని సైట్‌లను పంచుకోవడం ఆపాలంటే సెట్టింగ్స్ › యాప్‌లు › Safari › ఎక్స్‌టెన్షన్‌లు › solstoneలో "అన్ని వెబ్‌సైట్‌లు" లేదా "ఇతర వెబ్‌సైట్‌లు"కి "అడగండి" ఎంచుకోండి.
 
-browser.extension.stopsharingeverysite3 = అన్ని సైట్‌లను పంచుకోవడం ఆపాలంటే Safari వెబ్‌సైట్ సెట్టింగ్స్లో "ఇతర వెబ్‌సైట్‌ల కోసం"కి "అడగండి" ఎంచుకోండి.
+browser.extension.stopsharingeverysite3 = అన్ని సైట్‌లను పంచుకోవడం ఆపాలంటే Safari వెబ్‌సైట్ సెట్టింగ్స్‌లో "ఇతర వెబ్‌సైట్‌ల కోసం"కి "అడగండి" ఎంచుకోండి.
 
 browser.failure.raw = ఏదో తప్పు జరిగింది: { $raw }
 
@@ -614,9 +614,9 @@ browser.status.cantreachanswering = { $place ->
 }
 
 browser.status.cantreachgetapp = { $place ->
-   *[computer] solstone ఎక్స్‌టెన్షన్ ఈ కంప్యూటర్‌లోని solstone యాప్‌తో పని చేస్తుంది. solstone యాప్ ఈ కంప్యూటర్‌లో ఇంకా లేకపోతే, దీని వద్ద పొందండి: { $site }.
-    [iphone] solstone ఎక్స్‌టెన్షన్ ఈ iphone‌లోని solstone యాప్‌తో పని చేస్తుంది. solstone యాప్ ఈ iphone‌లో ఇంకా లేకపోతే, దీని వద్ద పొందండి: { $site }.
-    [ipad] solstone ఎక్స్‌టెన్షన్ ఈ ipad‌లోని solstone యాప్‌తో పని చేస్తుంది. solstone యాప్ ఈ ipad‌లో ఇంకా లేకపోతే, దీని వద్ద పొందండి: { $site }.
+   *[computer] solstone ఎక్స్‌టెన్షన్ ఈ కంప్యూటర్‌లోని solstone యాప్‌తో పని చేస్తుంది. solstone యాప్ ఈ కంప్యూటర్‌లో ఇంకా లేకపోతే, ఇక్కడ పొందండి: { $site }.
+    [iphone] solstone ఎక్స్‌టెన్షన్ ఈ iphone‌లోని solstone యాప్‌తో పని చేస్తుంది. solstone యాప్ ఈ iphone‌లో ఇంకా లేకపోతే, ఇక్కడ పొందండి: { $site }.
+    [ipad] solstone ఎక్స్‌టెన్షన్ ఈ ipad‌లోని solstone యాప్‌తో పని చేస్తుంది. solstone యాప్ ఈ ipad‌లో ఇంకా లేకపోతే, ఇక్కడ పొందండి: { $site }.
 }
 
 browser.status.cantreachreopen = { $place ->
@@ -670,11 +670,11 @@ browser.status.keptwaiting = { $place ->
 
 browser.status.lastpages = చివరి పేజీలు మీ జర్నల్‌కు చేరాయి
 
-browser.status.lostbrowsers = మీ బ్రౌజర్‌ల నుండి మీరు పంచుకున్నదాంట్లో కొంత భాగం ఉంచుకోలేకపోయింది, కాబట్టి అది మీ జర్నల్‌లోకి వెళ్లదు. వివరాలు solstone యాప్‌లో ఉన్నాయి.
+browser.status.lostbrowsers = మీ బ్రౌజర్‌ల నుండి మీరు పంచుకున్నదాంట్లో కొంత భాగాన్ని ఉంచుకోలేకపోయింది, కాబట్టి అది మీ జర్నల్‌లోకి వెళ్లదు. వివరాలు solstone యాప్‌లో ఉన్నాయి.
 
-browser.status.lostthis = ఈ బ్రౌజర్ నుండి మీరు పంచుకున్నదాంట్లో కొంత భాగం ఉంచుకోలేకపోయింది, కాబట్టి అది మీ జర్నల్‌లోకి వెళ్లదు.
+browser.status.lostthis = ఈ బ్రౌజర్ నుండి మీరు పంచుకున్నదాంట్లో కొంత భాగాన్ని ఉంచుకోలేకపోయింది, కాబట్టి అది మీ జర్నల్‌లోకి వెళ్లదు.
 
-browser.status.noroom = ఇప్పుడు మరింతదానికి చోటు లేదు
+browser.status.noroom = ఇప్పుడు మరిన్నింటికి చోటు లేదు
 
 browser.status.nosites = సైట్‌లు ఇంకా ఏవీ లేవు
 

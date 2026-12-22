@@ -8,6 +8,7 @@ Notable changes to the extension. The version is `manifest.json`'s `version`;
 
 ### Fixed
 
+- in Safari on a mac, the toolbar icon no longer stays on connecting after you turn the extension on.
 - on iphone and ipad, when Safari pages have waited more than a week, the popup asks you to open the solstone app to check on them instead of saying they go into your journal.
 - on iphone and ipad, when storage is full and nothing new is being taken in, the popup no longer shows `no room for more right now` twice.
 - on iphone and ipad, `what it takes in` in the popup now shows paragraphs and a bulleted list instead of one block of text with dashes.

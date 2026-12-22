@@ -121,10 +121,31 @@ for (const device of [
     mock.chrome.action.setIcon = async () => { calls++; };
     mock.chrome.action.setBadgeText = async () => { calls++; };
     mock.chrome.action.setTitle = async () => { calls++; };
+    mock.chrome.action.enable = async () => { calls++; };
+    mock.chrome.runtime.getURL = (path) => `safari-web-extension://${mock.chrome.runtime.id}/${path}`;
+    mock.chrome.tabs.query = async () => [{ id: 101 }];
     const status = { ...states(bg).permitted, connectionGeneration: 1, handshake: "ready" };
     await bg.updateBadge(status);
     await bg.updateBadge(status);
     assert.equal(calls > 0, device.paints);
+  });
+}
+
+for (const browser of [
+  { name: "Safari", scheme: "safari-web-extension", redraws: [101, 202] },
+  { name: "Chrome", scheme: "chrome-extension", redraws: [] },
+]) {
+  test(`a paint in ${browser.name} ${browser.redraws.length ? "redraws the button on each window's active tab" : "touches no tab's button"}`, async () => {
+    const { mock, bg } = await startWorker();
+    mock.chrome.runtime.getURL = (path) => `${browser.scheme}://${mock.chrome.runtime.id}/${path}`;
+    const enabled = [];
+    mock.chrome.action.enable = async (tabId) => { enabled.push(tabId); };
+    mock.chrome.tabs.query = async (query) => query?.active ? [{ id: 101 }, { id: 202 }] : [];
+    const { permitted, closed } = states(bg);
+    await bg.updateBadge({ ...permitted, connectionGeneration: 1, handshake: "ready" });
+    enabled.length = 0;
+    await bg.updateBadge(closed);
+    assert.deepEqual(enabled, browser.redraws);
   });
 }
 

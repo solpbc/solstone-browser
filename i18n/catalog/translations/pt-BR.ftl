@@ -194,7 +194,7 @@ browser.copy.disclosurerest = os sites que você permite no navegador são os si
     - o endereço de cada página, sem nada depois de ? ou #, o título, quando você estava nela, e os sites para os quais os links apontam
     - se a aba estava na frente, se a janela tinha foco, se áudio ou vídeo estava tocando, o idioma da página, qual é o navegador, e há quanto tempo a aba está aberta
     - num site de e-mail ou de conversa, as suas mensagens
-    - algumas palavras que você digitou e ainda não enviou, e qualquer coisa que um site mostre, mesmo algo que você consideraria secreto, como um código num e-mail{ $blank }nunca pixels. nunca HTML bruto. sites que você deixa de fora não são recebidos, mas outros sites mostrados dentro dessas páginas ainda são.{ $blank }sem analytics. sem telemetria. sem ligar para casa. ninguém foi contado.
+    - algumas palavras que você digitou e ainda não enviou, e qualquer coisa que um site mostre, mesmo algo que você consideraria secreto, como um código num e-mail{ $blank }nunca pixels. nunca HTML bruto. sites que você deixa de fora não são recebidos, mas outros sites mostrados dentro dessas páginas ainda são.{ $blank }sem analytics. sem telemetria. sem contato com o fabricante. ninguém foi contado.
 
 browser.copy.everysiteleftout = todos os sites · { $value1 } deixados de fora
 
@@ -392,7 +392,7 @@ browser.copy.warm1 = boas-vindas ao solstone.
 
 browser.copy.warm2 = o app solstone recebe o que você compartilha com ele, e tudo vai para o seu diário.
 
-browser.copy.warm3 = o seu diário é sempre privado, só seu.
+browser.copy.warm3 = seu diário continua sempre privado, e só seu.
 
 browser.extension.addingsitecoversevery = adicionar um site cobre todos os sites e páginas abaixo dele.
 
@@ -774,9 +774,9 @@ browser.status.updatechecking = { $place ->
 browser.status.updateextension = atualize a extensão solstone
 
 browser.status.updatefirefoxmanual = { $place ->
-   *[computer] o app solstone neste computador precisa de uma versão mais nova desta extensão. no Firefox, abra Complementos e temas e escolha Verificar atualizações no menu de engrenagem.
-    [iphone] o app solstone neste iphone precisa de uma versão mais nova desta extensão. no Firefox, abra Complementos e temas e escolha Verificar atualizações no menu de engrenagem.
-    [ipad] o app solstone neste ipad precisa de uma versão mais nova desta extensão. no Firefox, abra Complementos e temas e escolha Verificar atualizações no menu de engrenagem.
+   *[computer] o app solstone neste computador precisa de uma versão mais nova desta extensão. no Firefox, abra Extensões e temas e escolha Verificar atualizações no menu de engrenagem.
+    [iphone] o app solstone neste iphone precisa de uma versão mais nova desta extensão. no Firefox, abra Extensões e temas e escolha Verificar atualizações no menu de engrenagem.
+    [ipad] o app solstone neste ipad precisa de uma versão mais nova desta extensão. no Firefox, abra Extensões e temas e escolha Verificar atualizações no menu de engrenagem.
 }
 
 browser.status.updatepending = { $place ->

@@ -375,9 +375,9 @@ browser.copy.warm3 = dein Journal ist immer privat, nur deins.
 
 browser.extension.addingsitecoversevery = eine Website hinzuzufügen umfasst jede Website und Seite darunter.
 
-browser.extension.clearedextensionsstorage = du hast den Speicher dieser Erweiterung geleert, also ist sie pausiert, und Websites, die du ausgelassen hast, sind nicht mehr ausgelassen. wenn du fortsetzt, geht jede Website, die Safari erlaubt, in dein Journal.
+browser.extension.clearedextensionsstorage = du hast den Speicher dieser Erweiterung geleert, also ist sie pausiert, und Websites, die du ausgelassen hast, sind nicht mehr ausgelassen. nach dem Fortsetzen geht jede Website, die Safari erlaubt, in dein Journal.
 
-browser.extension.clearedextensionsstorage2 = du hast den Speicher dieser Erweiterung geleert, also ist sie pausiert. wenn du fortsetzt, geht jede Website, die Safari erlaubt, in dein Journal, außer dem, was du in der solstone-App ausgelassen hast.
+browser.extension.clearedextensionsstorage2 = du hast den Speicher dieser Erweiterung geleert, also ist sie pausiert. nach dem Fortsetzen geht jede Website, die Safari erlaubt, in dein Journal, außer dem, was du in der solstone-App ausgelassen hast.
 
 browser.extension.enterwebsiteaddresslike = gib eine Website-Adresse ein, wie bank.com.
 
@@ -725,7 +725,7 @@ browser.status.untilupdated = nichts Neues wird entgegengenommen, bis sie aktual
 
 browser.status.untilyouadd = nichts wird entgegengenommen, bis du eine Website hinzufügst
 
-browser.status.untilyoudo = nichts wird entgegengenommen, bis du es tust
+browser.status.untilyoudo = bis dahin wird nichts entgegengenommen
 
 browser.status.updateapp = { $place ->
    *[computer] diese Erweiterung braucht eine neuere Version der solstone-App auf diesem Computer. schau unter Aktualisierungen in den Einstellungen der solstone-App.

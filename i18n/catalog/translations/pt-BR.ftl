@@ -791,7 +791,7 @@ browser.copy.declineddesktop = { $browser ->
 
 browser.copy.declinedipad = permissão recusada. só os sites que o Safari já permite estão ativados. para adicionar um site, abra-o, abra o solstone pelo botão de extensões na barra de endereços do Safari e escolha adicionar este site.
 
-browser.copy.declinediphone = permissão recusada. só os sites que o Safari já permite estão ativados. para adicionar um site, abra-o, abra o solstone pelo menu de página do Safari e escolha adicionar este site.
+browser.copy.declinediphone = permissão recusada. só os sites que o Safari já permite estão ativados. para adicionar um site, abra-o, abra o solstone pelo menu da página do Safari e escolha adicionar este site.
 
 browser.copy.everysiteexcluded = { $count ->
     [one] todos os sites · { $count } de fora
@@ -809,4 +809,4 @@ browser.copy.step3desktop = { $browser ->
 
 browser.copy.step3ipad = abra um site que você quer compartilhar, abra o solstone pelo botão de extensões na barra de endereços do Safari e escolha adicionar este site. o Safari vai pedir que você permita.
 
-browser.copy.step3iphone = abra um site que você quer compartilhar, abra o solstone pelo menu de página do Safari e escolha adicionar este site. o Safari vai pedir que você permita.
+browser.copy.step3iphone = abra um site que você quer compartilhar, abra o solstone pelo menu da página do Safari e escolha adicionar este site. o Safari vai pedir que você permita.

@@ -794,9 +794,9 @@ browser.copy.declinedipad = permiso denegado. solo están activados los sitios q
 browser.copy.declinediphone = permiso denegado. solo están activados los sitios que Safari ya permite. para agregar un sitio, ábrelo, abre solstone desde el menú de página de Safari y elige agregar este sitio.
 
 browser.copy.everysiteexcluded = { $count ->
-    [one] cada sitio · { $count } dejado fuera
-    [many] cada sitio · { $count } dejados fuera
-   *[other] cada sitio · { $count } dejados fuera
+    [one] todos los sitios · { $count } dejado fuera
+    [many] todos los sitios · { $count } dejados fuera
+   *[other] todos los sitios · { $count } dejados fuera
     }
 
 browser.copy.step3desktop = { $browser ->

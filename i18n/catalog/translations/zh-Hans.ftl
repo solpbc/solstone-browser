@@ -764,7 +764,7 @@ browser.status.waitedweekheadline = 有些页面已等待超过一周
 browser.copy.declineddesktop = { $browser ->
     [firefox] 已拒绝权限。目前仅开启了 Firefox 已允许的网站。要添加网站，先打开它，从浏览器工具栏或扩展菜单打开 solstone，然后选择“添加此网站”。
     [edge] 已拒绝权限。目前仅开启了 Edge 已允许的网站。要添加网站，先打开它，从浏览器工具栏或扩展菜单打开 solstone，然后选择“添加此网站”。
-    [chrome] 已拒绝权限。目前仅开启了 Chrome 已允许的网站。要添加网站，先打开它，从浏览器工具栏或扩展菜单打开 solstone，然后选择“添加此网站”。
+    [chrome] 已拒绝权限。目前仅开启了 Chrome 已允许的网站。要添加网站，先打开它，从浏览器工具栏或扩展程序菜单打开 solstone，然后选择“添加此网站”。
     [safari] 已拒绝权限。目前仅开启了 Safari 已允许的网站。要添加网站，先打开它，从浏览器工具栏或扩展菜单打开 solstone，然后选择“添加此网站”。
    *[other] 已拒绝权限。目前仅开启了你的浏览器已允许的网站。要添加网站，先打开它，从浏览器工具栏或扩展菜单打开 solstone，然后选择“添加此网站”。
     }
@@ -780,7 +780,7 @@ browser.copy.everysiteexcluded = { $count ->
 browser.copy.step3desktop = { $browser ->
     [firefox] 打开你想分享的网站，从浏览器工具栏或扩展菜单打开 solstone，然后选择“添加此网站”。Firefox 会要求你允许它。
     [edge] 打开你想分享的网站，从浏览器工具栏或扩展菜单打开 solstone，然后选择“添加此网站”。Edge 会要求你允许它。
-    [chrome] 打开你想分享的网站，从浏览器工具栏或扩展菜单打开 solstone，然后选择“添加此网站”。Chrome 会要求你允许它。
+    [chrome] 打开你想分享的网站，从浏览器工具栏或扩展程序菜单打开 solstone，然后选择“添加此网站”。Chrome 会要求你允许它。
     [safari] 打开你想分享的网站，从浏览器工具栏或扩展菜单打开 solstone，然后选择“添加此网站”。Safari 会要求你允许它。
    *[other] 打开你想分享的网站，从浏览器工具栏或扩展菜单打开 solstone，然后选择“添加此网站”。你的浏览器会要求你允许它。
     }

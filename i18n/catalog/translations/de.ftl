@@ -789,13 +789,13 @@ browser.copy.everysiteexcluded = { $count ->
     }
 
 browser.copy.step3desktop = { $browser ->
-    [firefox] öffne eine Website, die du teilen möchtest, öffne solstone über die Symbolleiste oder das Erweiterungsmenü deines Browsers und wähle "diese Website hinzufügen". Firefox wird dich fragen, es zu erlauben.
-    [edge] öffne eine Website, die du teilen möchtest, öffne solstone über die Symbolleiste oder das Erweiterungsmenü deines Browsers und wähle "diese Website hinzufügen". Edge wird dich fragen, es zu erlauben.
-    [chrome] öffne eine Website, die du teilen möchtest, öffne solstone über die Symbolleiste oder das Erweiterungsmenü deines Browsers und wähle "diese Website hinzufügen". Chrome wird dich fragen, es zu erlauben.
-    [safari] öffne eine Website, die du teilen möchtest, öffne solstone über die Symbolleiste oder das Erweiterungsmenü deines Browsers und wähle "diese Website hinzufügen". Safari wird dich fragen, es zu erlauben.
-   *[other] öffne eine Website, die du teilen möchtest, öffne solstone über die Symbolleiste oder das Erweiterungsmenü deines Browsers und wähle "diese Website hinzufügen". dein Browser wird dich fragen, es zu erlauben.
+    [firefox] öffne eine Website, die du teilen möchtest, öffne solstone über die Symbolleiste oder das Erweiterungsmenü deines Browsers und wähle "diese Website hinzufügen". Firefox wird dich bitten, es zu erlauben.
+    [edge] öffne eine Website, die du teilen möchtest, öffne solstone über die Symbolleiste oder das Erweiterungsmenü deines Browsers und wähle "diese Website hinzufügen". Edge wird dich bitten, es zu erlauben.
+    [chrome] öffne eine Website, die du teilen möchtest, öffne solstone über die Symbolleiste oder das Erweiterungsmenü deines Browsers und wähle "diese Website hinzufügen". Chrome wird dich bitten, es zu erlauben.
+    [safari] öffne eine Website, die du teilen möchtest, öffne solstone über die Symbolleiste oder das Erweiterungsmenü deines Browsers und wähle "diese Website hinzufügen". Safari wird dich bitten, es zu erlauben.
+   *[other] öffne eine Website, die du teilen möchtest, öffne solstone über die Symbolleiste oder das Erweiterungsmenü deines Browsers und wähle "diese Website hinzufügen". dein Browser wird dich bitten, es zu erlauben.
     }
 
-browser.copy.step3ipad = öffne eine Website, die du teilen möchtest, öffne solstone über die Erweiterungstaste in der Adressleiste von Safari und wähle "diese Website hinzufügen". Safari wird dich fragen, es zu erlauben.
+browser.copy.step3ipad = öffne eine Website, die du teilen möchtest, öffne solstone über die Erweiterungstaste in der Adressleiste von Safari und wähle "diese Website hinzufügen". Safari wird dich bitten, es zu erlauben.
 
-browser.copy.step3iphone = öffne eine Website, die du teilen möchtest, öffne solstone über das Seitenmenü von Safari und wähle "diese Website hinzufügen". Safari wird dich fragen, es zu erlauben.
+browser.copy.step3iphone = öffne eine Website, die du teilen möchtest, öffne solstone über das Seitenmenü von Safari und wähle "diese Website hinzufügen". Safari wird dich bitten, es zu erlauben.

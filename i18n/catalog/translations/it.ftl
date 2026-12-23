@@ -172,9 +172,9 @@ browser.copy.desktopactivityon = l'estensione di solstone non prende questo sito
 browser.copy.desktopscreenon = l'estensione di solstone non prende questo sito. il tuo schermo va comunque nel tuo diario.
 
 browser.copy.disclosure = { $place ->
-   *[computer] dove va: da questo browser non esce niente, se non verso l'app di solstone su questo computer. da lì va nel tuo diario attraverso il link che l'app di solstone già usa.
-    [iphone] dove va: da questo browser non esce niente, se non verso l'app di solstone su questo iphone. da lì va nel tuo diario attraverso il link che l'app di solstone già usa. l'estensione di solstone continua a prendere i siti che consenti mentre l'app di solstone è chiusa. ciò che prende aspetta su questo iphone e va nel tuo diario la prossima volta che apri l'app di solstone.
-    [ipad] dove va: da questo browser non esce niente, se non verso l'app di solstone su questo ipad. da lì va nel tuo diario attraverso il link che l'app di solstone già usa. l'estensione di solstone continua a prendere i siti che consenti mentre l'app di solstone è chiusa. ciò che prende aspetta su questo ipad e va nel tuo diario la prossima volta che apri l'app di solstone.
+   *[computer] dove va: da questo browser non esce niente, se non verso l'app di solstone su questo computer. da lì va nel tuo diario attraverso la connessione che l'app di solstone già usa.
+    [iphone] dove va: da questo browser non esce niente, se non verso l'app di solstone su questo iphone. da lì va nel tuo diario attraverso la connessione che l'app di solstone già usa. l'estensione di solstone continua a prendere i siti che consenti mentre l'app di solstone è chiusa. ciò che prende aspetta su questo iphone e va nel tuo diario la prossima volta che apri l'app di solstone.
+    [ipad] dove va: da questo browser non esce niente, se non verso l'app di solstone su questo ipad. da lì va nel tuo diario attraverso la connessione che l'app di solstone già usa. l'estensione di solstone continua a prendere i siti che consenti mentre l'app di solstone è chiusa. ciò che prende aspetta su questo ipad e va nel tuo diario la prossima volta che apri l'app di solstone.
 }
 
 browser.copy.disclosurepause = { $surface ->
@@ -262,9 +262,9 @@ browser.copy.linuxcantreach = { $place ->
     [ipad] avvia l'app di solstone su questo ipad. se è già in esecuzione, { $doctor } dice che cosa non va.
 }
 
-browser.copy.linuxintakeoff = riattivali con { $cmd }.
+browser.copy.linuxintakeoff = riattivale con { $cmd }.
 
-browser.copy.linuxstep1intake = attivali con { $cmd }.
+browser.copy.linuxstep1intake = attivale con { $cmd }.
 
 browser.copy.linuxupdate = { $place ->
    *[computer] questa estensione ha bisogno di una versione più recente dell'app di solstone su questo computer. esegui { $cmd } per averla.
@@ -329,7 +329,7 @@ browser.copy.step1cantreach = { $place ->
     [ipad] l'estensione di solstone funziona con l'app di solstone su questo ipad, e senza di essa non viene preso niente. se l'app di solstone non è ancora su questo ipad, scaricala su { $site }. questa pagina va avanti da sola quando l'app di solstone risponde.
 }
 
-browser.copy.step1intakeoff = attivali in fonti, nelle impostazioni dell'app di solstone. questa pagina va avanti da sola.
+browser.copy.step1intakeoff = attivale in fonti, nelle impostazioni dell'app di solstone. questa pagina va avanti da sola.
 
 browser.copy.step1notpaired = { $place ->
    *[computer] abbina l'app di solstone su questo computer con il tuo diario. questa pagina va avanti da sola quando è abbinata.
@@ -343,7 +343,7 @@ browser.copy.step1openapp = { $place ->
     [ipad] l'estensione di solstone funziona con l'app di solstone su questo ipad, e senza di essa non viene preso niente. l'app di solstone non risponde ora. questa estensione riprova da sola, e questa pagina va avanti da sola quando risponde.
 }
 
-browser.copy.step2pending = accetterai questo quando il passo sopra è fatto.
+browser.copy.step2pending = lo accetterai una volta completato il passaggio qui sopra.
 
 browser.copy.stepextensionsleft = in Estensioni, a sinistra, scegli solstone.
 
@@ -396,7 +396,7 @@ browser.extension.extensiontakesnothingfrom = questa estensione non prende nient
 
 browser.extension.extensiontakesonlysites = questa estensione prende solo i siti che hai aggiunto, e tutto va nel tuo diario.
 
-browser.extension.onlysitesallowopen = solo i siti che consenti. apri un sito, apri solstone dalla barra degli strumenti o dal menu delle estensioni del browser e scegli aggiungi questo sito.
+browser.extension.onlysitesallowopen = solo i siti che consenti. apri un sito, apri solstone dalla barra degli strumenti o dal menu delle estensioni del browser e scegli "aggiungi questo sito".
 
 browser.extension.onlysitessafarialready = sono attivi solo i siti che Safari già consente. per condividere ogni sito:
 
@@ -659,9 +659,9 @@ browser.status.keptwaiting = { $place ->
 
 browser.status.lastpages = le ultime pagine sono arrivate nel tuo diario
 
-browser.status.lostbrowsers = una parte di ciò che hai condiviso dai tuoi browser non è stata tenuta, quindi non va nel tuo diario. l'app di solstone ha i dettagli.
+browser.status.lostbrowsers = non è stato possibile conservare una parte di ciò che hai condiviso dai tuoi browser, quindi non va nel tuo diario. l'app di solstone ha i dettagli.
 
-browser.status.lostthis = una parte di ciò che hai condiviso da questo browser non è stata tenuta, quindi non va nel tuo diario.
+browser.status.lostthis = non è stato possibile conservare una parte di ciò che hai condiviso da questo browser, quindi non va nel tuo diario.
 
 browser.status.noroom = non c'è altro spazio ora
 
@@ -687,7 +687,7 @@ browser.status.notreaching = non arriva nel tuo diario
 
 browser.status.nowordyet = non si sa ancora se arriva nel tuo diario
 
-browser.status.openandadd = apri un sito che vuoi condividere e scegli aggiungi questo sito.
+browser.status.openandadd = apri un sito che vuoi condividere e scegli "aggiungi questo sito".
 
 browser.status.pagesoff = le pagine del browser sono disattivate nell'app di solstone
 

@@ -559,9 +559,9 @@ browser.popup.sitecountallpaused = { $count ->
     }
 
 browser.popup.sitecountmixed = { $count ->
-    [one] { $count } site, dont { $on } en service
-    [many] { $count } de sites, dont { $on } en service
-   *[other] { $count } sites, dont { $on } en service
+    [one] { $count } site · activés : { $on }
+    [many] { $count } de sites · activés : { $on }
+   *[other] { $count } sites · activés : { $on }
     }
 
 browser.popup.sitecountonly = { $count ->
@@ -691,7 +691,7 @@ browser.status.openandadd = ouvre un site que tu veux partager et choisis "ajout
 
 browser.status.pagesoff = les pages web sont désactivées dans l’app solstone
 
-browser.status.pausedhere = pause dans ce navigateur
+browser.status.pausedhere = en pause dans ce navigateur
 
 browser.status.pausedoesnthold = la pause ne retient pas ce qui a déjà été reçu.
 

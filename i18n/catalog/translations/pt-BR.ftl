@@ -543,7 +543,7 @@ browser.popup.included = incluído
 
 browser.popup.leaveoutthis = deixar este site de fora
 
-browser.popup.leftout = deixado de fora
+browser.popup.leftout = de fora
 
 browser.popup.manage = gerenciar ›
 

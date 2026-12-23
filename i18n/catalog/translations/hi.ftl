@@ -13,7 +13,7 @@ browser.about.hoursago = { $count ->
    *[other] { $count } घंटे पहले
 }
 
-browser.about.journalunknown = जर्नल की जानकारी नहीं है
+browser.about.journalunknown = जर्नल का वर्शन मालूम नहीं
 
 browser.about.justnow = अभी-अभी
 

@@ -11,7 +11,7 @@ browser.about.hoursago = { $count ->
     *[other] { $count } ชั่วโมงก่อน
     }
 
-browser.about.journalunknown = ไม่ทราบว่าเป็น journal ใด
+browser.about.journalunknown = ไม่ทราบเวอร์ชันของ journal
 
 browser.about.justnow = เมื่อสักครู่
 

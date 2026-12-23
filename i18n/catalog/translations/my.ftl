@@ -11,7 +11,7 @@ browser.about.hoursago = { $count ->
    *[other] လွန်ခဲ့သည့် { $count } နာရီက
 }
 
-browser.about.journalunknown = ဂျာနယ်ကို မသိရသေးပါ
+browser.about.journalunknown = ဂျာနယ် ဗားရှင်း မသိရသေးပါ
 
 browser.about.justnow = ခုနက
 

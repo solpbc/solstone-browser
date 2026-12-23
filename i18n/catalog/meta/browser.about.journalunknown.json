@@ -1,6 +1,6 @@
 {
-  "description": "Browser extension copy. journal unknown",
-  "context": "the solstone extension, speaking to the owner, in the popup. This wording is also compared by decode(). Branch on an id. The owner's sentence can change without breaking the branch.",
+  "description": "Browser extension popup. The journal line when the journal's version isn't known yet.",
+  "context": "the solstone extension, speaking to the owner, in the popup. It means the version of the owner's journal isn't known yet, not that the journal itself is unknown, so translate it as \"journal version unknown\". Code compares a fixed English value it receives, never this text, so the translation can change freely.",
   "surfaces": [
     "about"
   ],

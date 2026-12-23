@@ -11,7 +11,7 @@ browser.about.hoursago = { $count ->
         *[other] { $count } 小时前
     }
 
-browser.about.journalunknown = journal 未知
+browser.about.journalunknown = journal 版本未知
 
 browser.about.justnow = 刚刚
 

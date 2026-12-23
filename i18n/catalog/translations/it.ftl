@@ -15,7 +15,7 @@ browser.about.hoursago = { $count ->
    *[other] { $count } ore fa
 }
 
-browser.about.journalunknown = diario sconosciuto
+browser.about.journalunknown = versione del diario sconosciuta
 
 browser.about.justnow = proprio ora
 

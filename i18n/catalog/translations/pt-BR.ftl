@@ -780,3 +780,33 @@ browser.status.waitedweek = { $place ->
 }
 
 browser.status.waitedweekheadline = algumas páginas esperam há mais de uma semana
+
+browser.copy.declineddesktop = { $browser ->
+    [firefox] permissão recusada. só os sites que o Firefox já permite estão ativados. para adicionar um site, abra-o, abra o solstone pela barra de ferramentas ou pelo menu de extensões do seu navegador e escolha adicionar este site.
+    [edge] permissão recusada. só os sites que o Edge já permite estão ativados. para adicionar um site, abra-o, abra o solstone pela barra de ferramentas ou pelo menu de extensões do seu navegador e escolha adicionar este site.
+    [chrome] permissão recusada. só os sites que o Chrome já permite estão ativados. para adicionar um site, abra-o, abra o solstone pela barra de ferramentas ou pelo menu de extensões do seu navegador e escolha adicionar este site.
+    [safari] permissão recusada. só os sites que o Safari já permite estão ativados. para adicionar um site, abra-o, abra o solstone pela barra de ferramentas ou pelo menu de extensões do seu navegador e escolha adicionar este site.
+   *[other] permissão recusada. só os sites que o seu navegador já permite estão ativados. para adicionar um site, abra-o, abra o solstone pela barra de ferramentas ou pelo menu de extensões do seu navegador e escolha adicionar este site.
+    }
+
+browser.copy.declinedipad = permissão recusada. só os sites que o Safari já permite estão ativados. para adicionar um site, abra-o, abra o solstone pelo botão de extensões na barra de endereços do Safari e escolha adicionar este site.
+
+browser.copy.declinediphone = permissão recusada. só os sites que o Safari já permite estão ativados. para adicionar um site, abra-o, abra o solstone pelo menu de página do Safari e escolha adicionar este site.
+
+browser.copy.everysiteexcluded = { $count ->
+    [one] todos os sites · { $count } de fora
+    [many] todos os sites · { $count } de fora
+   *[other] todos os sites · { $count } de fora
+    }
+
+browser.copy.step3desktop = { $browser ->
+    [firefox] abra um site que você quer compartilhar, abra o solstone pela barra de ferramentas ou pelo menu de extensões do seu navegador e escolha adicionar este site. o Firefox vai pedir que você permita.
+    [edge] abra um site que você quer compartilhar, abra o solstone pela barra de ferramentas ou pelo menu de extensões do seu navegador e escolha adicionar este site. o Edge vai pedir que você permita.
+    [chrome] abra um site que você quer compartilhar, abra o solstone pela barra de ferramentas ou pelo menu de extensões do seu navegador e escolha adicionar este site. o Chrome vai pedir que você permita.
+    [safari] abra um site que você quer compartilhar, abra o solstone pela barra de ferramentas ou pelo menu de extensões do seu navegador e escolha adicionar este site. o Safari vai pedir que você permita.
+   *[other] abra um site que você quer compartilhar, abra o solstone pela barra de ferramentas ou pelo menu de extensões do seu navegador e escolha adicionar este site. o seu navegador vai pedir que você permita.
+    }
+
+browser.copy.step3ipad = abra um site que você quer compartilhar, abra o solstone pelo botão de extensões na barra de endereços do Safari e escolha adicionar este site. o Safari vai pedir que você permita.
+
+browser.copy.step3iphone = abra um site que você quer compartilhar, abra o solstone pelo menu de página do Safari e escolha adicionar este site. o Safari vai pedir que você permita.

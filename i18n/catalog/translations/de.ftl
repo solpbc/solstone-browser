@@ -770,3 +770,32 @@ browser.status.waitedweek = { $place ->
 }
 
 browser.status.waitedweekheadline = einige Seiten warten seit mehr als einer Woche
+
+browser.copy.declineddesktop = { $browser ->
+    [firefox] Berechtigung abgelehnt. nur die Websites, die Firefox bereits erlaubt, sind an. um eine Website hinzuzufügen, öffne sie, öffne solstone über die Symbolleiste oder das Erweiterungsmenü deines Browsers und wähle "diese Website hinzufügen".
+    [edge] Berechtigung abgelehnt. nur die Websites, die Edge bereits erlaubt, sind an. um eine Website hinzuzufügen, öffne sie, öffne solstone über die Symbolleiste oder das Erweiterungsmenü deines Browsers und wähle "diese Website hinzufügen".
+    [chrome] Berechtigung abgelehnt. nur die Websites, die Chrome bereits erlaubt, sind an. um eine Website hinzuzufügen, öffne sie, öffne solstone über die Symbolleiste oder das Erweiterungsmenü deines Browsers und wähle "diese Website hinzufügen".
+    [safari] Berechtigung abgelehnt. nur die Websites, die Safari bereits erlaubt, sind an. um eine Website hinzuzufügen, öffne sie, öffne solstone über die Symbolleiste oder das Erweiterungsmenü deines Browsers und wähle "diese Website hinzufügen".
+   *[other] Berechtigung abgelehnt. nur die Websites, die dein Browser bereits erlaubt, sind an. um eine Website hinzuzufügen, öffne sie, öffne solstone über die Symbolleiste oder das Erweiterungsmenü deines Browsers und wähle "diese Website hinzufügen".
+    }
+
+browser.copy.declinedipad = Berechtigung abgelehnt. nur die Websites, die Safari bereits erlaubt, sind an. um eine Website hinzuzufügen, öffne sie, öffne solstone über die Erweiterungstaste in der Adressleiste von Safari und wähle "diese Website hinzufügen".
+
+browser.copy.declinediphone = Berechtigung abgelehnt. nur die Websites, die Safari bereits erlaubt, sind an. um eine Website hinzuzufügen, öffne sie, öffne solstone über das Seitenmenü von Safari und wähle "diese Website hinzufügen".
+
+browser.copy.everysiteexcluded = { $count ->
+    [one] jede Website · { $count } ausgelassen
+   *[other] jede Website · { $count } ausgelassen
+    }
+
+browser.copy.step3desktop = { $browser ->
+    [firefox] öffne eine Website, die du teilen möchtest, öffne solstone über die Symbolleiste oder das Erweiterungsmenü deines Browsers und wähle "diese Website hinzufügen". Firefox wird dich fragen, es zu erlauben.
+    [edge] öffne eine Website, die du teilen möchtest, öffne solstone über die Symbolleiste oder das Erweiterungsmenü deines Browsers und wähle "diese Website hinzufügen". Edge wird dich fragen, es zu erlauben.
+    [chrome] öffne eine Website, die du teilen möchtest, öffne solstone über die Symbolleiste oder das Erweiterungsmenü deines Browsers und wähle "diese Website hinzufügen". Chrome wird dich fragen, es zu erlauben.
+    [safari] öffne eine Website, die du teilen möchtest, öffne solstone über die Symbolleiste oder das Erweiterungsmenü deines Browsers und wähle "diese Website hinzufügen". Safari wird dich fragen, es zu erlauben.
+   *[other] öffne eine Website, die du teilen möchtest, öffne solstone über die Symbolleiste oder das Erweiterungsmenü deines Browsers und wähle "diese Website hinzufügen". dein Browser wird dich fragen, es zu erlauben.
+    }
+
+browser.copy.step3ipad = öffne eine Website, die du teilen möchtest, öffne solstone über die Erweiterungstaste in der Adressleiste von Safari und wähle "diese Website hinzufügen". Safari wird dich fragen, es zu erlauben.
+
+browser.copy.step3iphone = öffne eine Website, die du teilen möchtest, öffne solstone über das Seitenmenü von Safari und wähle "diese Website hinzufügen". Safari wird dich fragen, es zu erlauben.

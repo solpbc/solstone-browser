@@ -386,9 +386,9 @@ browser.extension.clearedextensionsstorage2 = hai cancellato i dati di questa es
 
 browser.extension.enterwebsiteaddresslike = inserisci un indirizzo, come bank.com.
 
-browser.extension.everysiteoffexcept = ogni sito è disattivo, tranne i siti che hai aggiunto uno alla volta.
+browser.extension.everysiteoffexcept = ogni sito è disattivato, tranne i siti che hai aggiunto uno alla volta.
 
-browser.extension.everysiteoffincluding = ogni sito è disattivo, compresi i siti che hai aggiunto uno alla volta. aggiungi un sito per condividerlo di nuovo.
+browser.extension.everysiteoffincluding = ogni sito è disattivato, compresi i siti che hai aggiunto uno alla volta. aggiungi un sito per condividerlo di nuovo.
 
 browser.extension.everywebsiteincludingones = ogni sito, compresi quelli che visiti dopo, quando il browser lo consente. puoi lasciare fuori dei siti.
 
@@ -412,7 +412,7 @@ browser.extension.sharethemtoo = condividi anche questi
 
 browser.extension.sharingeverysiteincludes = condividere ogni sito include i messaggi sui siti di posta e di chat, e parole che hai scritto ma non hai inviato, e tutto va nel tuo diario.
 
-browser.extension.sitesetdenythere = un sito negato resta disattivo.
+browser.extension.sitesetdenythere = un sito impostato lì su Deny resta disattivato.
 
 browser.extension.solstoneextensionleavesout = l'estensione di solstone lo lascia fuori. senza Accessibilità l'app di solstone non può lasciare fuori siti.
 
@@ -468,7 +468,7 @@ browser.options.pause = pausa
 
 browser.options.pauseheading = pausa con l'app di solstone
 
-browser.options.pausehelp = attivo: quando l'app di solstone su questo computer va in pausa, va in pausa anche questa estensione. disattivo: quando metti in pausa l'app di solstone, questa estensione continua a prendere i siti che condividi, e tutto va nel tuo diario.
+browser.options.pausehelp = attivo: quando l'app di solstone su questo computer va in pausa, va in pausa anche questa estensione. disattivato: quando metti in pausa l'app di solstone, questa estensione continua a prendere i siti che condividi, e tutto va nel tuo diario.
 
 browser.options.pauselabel = metti in pausa questa estensione quando l'app di solstone va in pausa
 

@@ -438,7 +438,7 @@
       "folder": null,
       "inputs": {},
       "locale": "de",
-      "logical_expected": "verwerfen",
+      "logical_expected": "schließen",
       "message_id": "browser.chrome.dismiss",
       "own_reader": "fluent-js",
       "own_reader_call": "render(\"de\", \"browser.chrome.dismiss\", [])",

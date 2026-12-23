@@ -31,7 +31,7 @@ browser.brand.name = solstone
 
 browser.chrome.addthissite = diese Website hinzufügen
 
-browser.chrome.dismiss = verwerfen
+browser.chrome.dismiss = schließen
 
 browser.chrome.inyourbrowser = in deinem Browser
 

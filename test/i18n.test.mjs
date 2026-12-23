@@ -144,7 +144,13 @@ test('resolveLocale matches Simplified Chinese variants without capturing Tradit
   [['es-GQ'],'en-US',packaged],
   [['es-Cyrl-MX'],'en-US',packaged],
   [['en-GB','fr'],'en-US',packaged],
-  [['pt-PT'],'en-US',new Set(['en-US','pt-BR'])],
+  [['pt'],'pt-BR',new Set(['en-US','pt-BR'])],
+  [['pt-BR'],'pt-BR',new Set(['en-US','pt-BR'])],
+  [['pt-PT','en-US'],'pt-BR',new Set(['en-US','pt-BR'])],
+  [['pt-AO'],'pt-BR',new Set(['en-US','pt-BR'])],
+  [['pt-MZ'],'pt-BR',new Set(['en-US','pt-BR'])],
+  [['pt-Cyrl'],'en-US',new Set(['en-US','pt-BR'])],
+  [['pt-PT'],'en-US',new Set(['en-US'])],
  ]){
   assert.equal(resolveList(langs,avail),expected,langs.join(','));
  }

@@ -6,6 +6,10 @@ Notable changes to the extension. The version is `manifest.json`'s `version`;
 
 ## [Unreleased]
 
+### Added
+
+- the solstone extension now comes in Brazilian Portuguese.
+
 ### Changed
 
 - in Spanish, German and Italian, wording in the popup, settings and setup is corrected and reads more naturally. two lines in French are corrected too.

@@ -64164,7 +64164,7 @@
       "folder": null,
       "inputs": {},
       "locale": "te",
-      "logical_expected": "మళ్ళీ సరిచూడండి",
+      "logical_expected": "మళ్ళీ తనిఖీ చేయండి",
       "message_id": "browser.copy.checkagain",
       "own_reader": "fluent-js",
       "own_reader_call": "render(\"te\", \"browser.copy.checkagain\", [])",
@@ -64202,7 +64202,7 @@
         "browser": "other"
       },
       "locale": "te",
-      "logical_expected": "మీ బ్రౌజర్‌ను సరిచూస్తోంది…",
+      "logical_expected": "మీ బ్రౌజర్‌ను తనిఖీ చేస్తోంది…",
       "message_id": "browser.copy.checking",
       "own_reader": "fluent-js",
       "own_reader_call": "render(\"te\", \"browser.copy.checking\", [[\"browser\", \"other\"]])",
@@ -64240,7 +64240,7 @@
         "browser": "other"
       },
       "locale": "te",
-      "logical_expected": "మీ బ్రౌజర్ ఏమి అనుమతిస్తుందో సరిచూడలేకపోయింది. మళ్ళీ ప్రయత్నించండి.",
+      "logical_expected": "మీ బ్రౌజర్ ఏమి అనుమతిస్తుందో తనిఖీ చేయలేకపోయింది. మళ్ళీ ప్రయత్నించండి.",
       "message_id": "browser.copy.couldntcheck",
       "own_reader": "fluent-js",
       "own_reader_call": "render(\"te\", \"browser.copy.couldntcheck\", [[\"browser\", \"other\"]])",
@@ -65860,7 +65860,7 @@
       "folder": null,
       "inputs": {},
       "locale": "te",
-      "logical_expected": "మీరు దీనికి తిరిగి వచ్చినప్పుడు ఈ పేజీ మళ్ళీ సరిచూస్తుంది.",
+      "logical_expected": "మీరు దీనికి తిరిగి వచ్చినప్పుడు ఈ పేజీ మళ్ళీ తనిఖీ చేస్తుంది.",
       "message_id": "browser.copy.returnnote",
       "own_reader": "fluent-js",
       "own_reader_call": "render(\"te\", \"browser.copy.returnnote\", [])",
@@ -66600,7 +66600,7 @@
         "value1": "sample"
       },
       "locale": "te",
-      "logical_expected": "solstone ఎక్స్‌టెన్షన్ దీన్ని మినహాయిస్తుంది. solstone యాప్ మీ స్క్రీన్‌పై ⁨sample⁩ విండోలను సరిచూడదు.",
+      "logical_expected": "solstone ఎక్స్‌టెన్షన్ దీన్ని మినహాయిస్తుంది. solstone యాప్ మీ స్క్రీన్‌పై ⁨sample⁩ విండోలను తనిఖీ చేయదు.",
       "message_id": "browser.copy.thesolstoneextensionleavesit",
       "own_reader": "fluent-js",
       "own_reader_call": "render(\"te\", \"browser.copy.thesolstoneextensionleavesit\", [[\"value1\", \"sample\"]])",
@@ -71344,7 +71344,7 @@
         "place": "computer"
       },
       "locale": "te",
-      "logical_expected": "ఈ కంప్యూటర్‌లోని solstone యాప్‌కు ఈ ఎక్స్‌టెన్షన్ కొత్త వెర్షన్ కావాలి. ⁨sample⁩ ఇప్పుడు దాని కోసం సరిచూస్తోంది.",
+      "logical_expected": "ఈ కంప్యూటర్‌లోని solstone యాప్‌కు ఈ ఎక్స్‌టెన్షన్ కొత్త వెర్షన్ కావాలి. ⁨sample⁩ ఇప్పుడు దాని కోసం తనిఖీ చేస్తోంది.",
       "message_id": "browser.status.updatechecking",
       "own_reader": "fluent-js",
       "own_reader_call": "render(\"te\", \"browser.status.updatechecking\", [[\"browser\", \"sample\"], [\"place\", \"computer\"]])",
@@ -71456,7 +71456,7 @@
         "place": "computer"
       },
       "locale": "te",
-      "logical_expected": "ఈ కంప్యూటర్‌లోని solstone యాప్‌కు ఈ ఎక్స్‌టెన్షన్ కొత్త వెర్షన్ కావాలి. ⁨sample⁩ ఇంకా దాన్ని కనుగొనలేదు. అది దానంతట అదే మళ్ళీ సరిచూస్తుంది.",
+      "logical_expected": "ఈ కంప్యూటర్‌లోని solstone యాప్‌కు ఈ ఎక్స్‌టెన్షన్ కొత్త వెర్షన్ కావాలి. ⁨sample⁩ ఇంకా దాన్ని కనుగొనలేదు. అది దానంతట అదే మళ్ళీ తనిఖీ చేస్తుంది.",
       "message_id": "browser.status.updatepending",
       "own_reader": "fluent-js",
       "own_reader_call": "render(\"te\", \"browser.status.updatepending\", [[\"browser\", \"sample\"], [\"place\", \"computer\"]])",

@@ -125,22 +125,22 @@ browser.copy.browsername = { $brand ->
    *[other] మీ బ్రౌజర్
 }
 
-browser.copy.checkagain = మళ్ళీ సరిచూడండి
+browser.copy.checkagain = మళ్ళీ తనిఖీ చేయండి
 
 browser.copy.checking = { $browser ->
-    [firefox] Firefox‌ను సరిచూస్తోంది…
-    [edge] Edge‌ను సరిచూస్తోంది…
-    [chrome] Chrome‌ను సరిచూస్తోంది…
-    [safari] Safari‌ను సరిచూస్తోంది…
-   *[other] మీ బ్రౌజర్‌ను సరిచూస్తోంది…
+    [firefox] Firefox‌ను తనిఖీ చేస్తోంది…
+    [edge] Edge‌ను తనిఖీ చేస్తోంది…
+    [chrome] Chrome‌ను తనిఖీ చేస్తోంది…
+    [safari] Safari‌ను తనిఖీ చేస్తోంది…
+   *[other] మీ బ్రౌజర్‌ను తనిఖీ చేస్తోంది…
 }
 
 browser.copy.couldntcheck = { $browser ->
-    [firefox] Firefox ఏమి అనుమతిస్తుందో సరిచూడలేకపోయింది. మళ్ళీ ప్రయత్నించండి.
-    [edge] Edge ఏమి అనుమతిస్తుందో సరిచూడలేకపోయింది. మళ్ళీ ప్రయత్నించండి.
-    [chrome] Chrome ఏమి అనుమతిస్తుందో సరిచూడలేకపోయింది. మళ్ళీ ప్రయత్నించండి.
-    [safari] Safari ఏమి అనుమతిస్తుందో సరిచూడలేకపోయింది. మళ్ళీ ప్రయత్నించండి.
-   *[other] మీ బ్రౌజర్ ఏమి అనుమతిస్తుందో సరిచూడలేకపోయింది. మళ్ళీ ప్రయత్నించండి.
+    [firefox] Firefox ఏమి అనుమతిస్తుందో తనిఖీ చేయలేకపోయింది. మళ్ళీ ప్రయత్నించండి.
+    [edge] Edge ఏమి అనుమతిస్తుందో తనిఖీ చేయలేకపోయింది. మళ్ళీ ప్రయత్నించండి.
+    [chrome] Chrome ఏమి అనుమతిస్తుందో తనిఖీ చేయలేకపోయింది. మళ్ళీ ప్రయత్నించండి.
+    [safari] Safari ఏమి అనుమతిస్తుందో తనిఖీ చేయలేకపోయింది. మళ్ళీ ప్రయత్నించండి.
+   *[other] మీ బ్రౌజర్ ఏమి అనుమతిస్తుందో తనిఖీ చేయలేకపోయింది. మళ్ళీ ప్రయత్నించండి.
 }
 
 browser.copy.couldntstart = మీ సైట్‌లలో మొదలవలేదు
@@ -304,7 +304,7 @@ browser.copy.restricted = { $browser ->
    *[other] ఈ పేజీలో మీ బ్రౌజర్ ఎక్స్‌టెన్షన్‌లను పని చేయనివ్వదు
 }
 
-browser.copy.returnnote = మీరు దీనికి తిరిగి వచ్చినప్పుడు ఈ పేజీ మళ్ళీ సరిచూస్తుంది.
+browser.copy.returnnote = మీరు దీనికి తిరిగి వచ్చినప్పుడు ఈ పేజీ మళ్ళీ తనిఖీ చేస్తుంది.
 
 browser.copy.sharegoesin = { $arg1 } మీరు అక్కడ ఇప్పుడు పంచుకున్నది మీ జర్నల్‌లోకి వెళ్తుంది.
 
@@ -370,7 +370,7 @@ browser.copy.stillallowseverywebsite = { $value1 } ఇంకా ప్రతి 
 
 browser.copy.stillisntallowingevery = { $value1 } ఇంకా ప్రతి వెబ్‌సైట్‌ను అనుమతించడం లేదు.
 
-browser.copy.thesolstoneextensionleavesit = solstone ఎక్స్‌టెన్షన్ దీన్ని మినహాయిస్తుంది. solstone యాప్ మీ స్క్రీన్‌పై { $value1 } విండోలను సరిచూడదు.
+browser.copy.thesolstoneextensionleavesit = solstone ఎక్స్‌టెన్షన్ దీన్ని మినహాయిస్తుంది. solstone యాప్ మీ స్క్రీన్‌పై { $value1 } విండోలను తనిఖీ చేయదు.
 
 browser.copy.truncation = ఈ సైట్‌లో మీరు పంచుకున్నదాంట్లో కొంత భాగం ఉంచుకోవడానికి చాలా పొడవుగా ఉంది
 
@@ -756,9 +756,9 @@ browser.status.updateapp = { $place ->
 browser.status.updateappheadline = solstone యాప్‌ను అప్‌డేట్ చేయండి
 
 browser.status.updatechecking = { $place ->
-   *[computer] ఈ కంప్యూటర్‌లోని solstone యాప్‌కు ఈ ఎక్స్‌టెన్షన్ కొత్త వెర్షన్ కావాలి. { $browser } ఇప్పుడు దాని కోసం సరిచూస్తోంది.
-    [iphone] ఈ iphone‌లోని solstone యాప్‌కు ఈ ఎక్స్‌టెన్షన్ కొత్త వెర్షన్ కావాలి. { $browser } ఇప్పుడు దాని కోసం సరిచూస్తోంది.
-    [ipad] ఈ ipad‌లోని solstone యాప్‌కు ఈ ఎక్స్‌టెన్షన్ కొత్త వెర్షన్ కావాలి. { $browser } ఇప్పుడు దాని కోసం సరిచూస్తోంది.
+   *[computer] ఈ కంప్యూటర్‌లోని solstone యాప్‌కు ఈ ఎక్స్‌టెన్షన్ కొత్త వెర్షన్ కావాలి. { $browser } ఇప్పుడు దాని కోసం తనిఖీ చేస్తోంది.
+    [iphone] ఈ iphone‌లోని solstone యాప్‌కు ఈ ఎక్స్‌టెన్షన్ కొత్త వెర్షన్ కావాలి. { $browser } ఇప్పుడు దాని కోసం తనిఖీ చేస్తోంది.
+    [ipad] ఈ ipad‌లోని solstone యాప్‌కు ఈ ఎక్స్‌టెన్షన్ కొత్త వెర్షన్ కావాలి. { $browser } ఇప్పుడు దాని కోసం తనిఖీ చేస్తోంది.
 }
 
 browser.status.updateextension = solstone ఎక్స్‌టెన్షన్‌ను అప్‌డేట్ చేయండి
@@ -770,9 +770,9 @@ browser.status.updatefirefoxmanual = { $place ->
 }
 
 browser.status.updatepending = { $place ->
-   *[computer] ఈ కంప్యూటర్‌లోని solstone యాప్‌కు ఈ ఎక్స్‌టెన్షన్ కొత్త వెర్షన్ కావాలి. { $browser } ఇంకా దాన్ని కనుగొనలేదు. అది దానంతట అదే మళ్ళీ సరిచూస్తుంది.
-    [iphone] ఈ iphone‌లోని solstone యాప్‌కు ఈ ఎక్స్‌టెన్షన్ కొత్త వెర్షన్ కావాలి. { $browser } ఇంకా దాన్ని కనుగొనలేదు. అది దానంతట అదే మళ్ళీ సరిచూస్తుంది.
-    [ipad] ఈ ipad‌లోని solstone యాప్‌కు ఈ ఎక్స్‌టెన్షన్ కొత్త వెర్షన్ కావాలి. { $browser } ఇంకా దాన్ని కనుగొనలేదు. అది దానంతట అదే మళ్ళీ సరిచూస్తుంది.
+   *[computer] ఈ కంప్యూటర్‌లోని solstone యాప్‌కు ఈ ఎక్స్‌టెన్షన్ కొత్త వెర్షన్ కావాలి. { $browser } ఇంకా దాన్ని కనుగొనలేదు. అది దానంతట అదే మళ్ళీ తనిఖీ చేస్తుంది.
+    [iphone] ఈ iphone‌లోని solstone యాప్‌కు ఈ ఎక్స్‌టెన్షన్ కొత్త వెర్షన్ కావాలి. { $browser } ఇంకా దాన్ని కనుగొనలేదు. అది దానంతట అదే మళ్ళీ తనిఖీ చేస్తుంది.
+    [ipad] ఈ ipad‌లోని solstone యాప్‌కు ఈ ఎక్స్‌టెన్షన్ కొత్త వెర్షన్ కావాలి. { $browser } ఇంకా దాన్ని కనుగొనలేదు. అది దానంతట అదే మళ్ళీ తనిఖీ చేస్తుంది.
 }
 
 browser.status.updateready = అప్‌డేట్ సిద్ధంగా ఉంది.

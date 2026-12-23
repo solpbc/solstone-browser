@@ -194,7 +194,7 @@ browser.copy.disclosurerest = os sites que você permite no navegador são os si
     - o endereço de cada página, sem nada depois de ? ou #, o título, quando você estava nela, e os sites para os quais os links apontam
     - se a aba estava na frente, se a janela tinha foco, se áudio ou vídeo estava tocando, o idioma da página, qual é o navegador, e há quanto tempo a aba está aberta
     - num site de e-mail ou de conversa, as suas mensagens
-    - algumas palavras que você digitou e ainda não enviou, e qualquer coisa que um site mostre, mesmo algo que você consideraria secreto, como um código num e-mail{ $blank }nunca pixels. nunca HTML bruto. sites que você deixa de fora não são recebidos, mas outros sites mostrados dentro dessas páginas ainda são.{ $blank }sem estatísticas de uso. sem telemetria. sem contato com o fabricante. ninguém foi contado.
+    - algumas palavras que você digitou e ainda não enviou, e qualquer coisa que um site mostre, mesmo algo que você consideraria secreto, como um código num e-mail{ $blank }nunca pixels. nunca HTML bruto. sites que você deixa de fora não são recebidos, mas outros sites mostrados dentro dessas páginas ainda são.{ $blank }sem estatísticas de uso. sem telemetria. sem contato com o fabricante. ninguém é contado.
 
 browser.copy.everysiteleftout = todos os sites · { $value1 } de fora
 
@@ -386,7 +386,7 @@ browser.copy.unknownnote = { $surface ->
     [safari-mobile] se estiver definido como Negar em Ajustes, em Apps, Safari, Extensões, solstone, não é recebido.
 }
 
-browser.copy.unknownstate = esta extensão não acessa esta página
+browser.copy.unknownstate = esta extensão não consegue acessar esta página
 
 browser.copy.warm1 = boas-vindas ao solstone.
 
@@ -408,7 +408,7 @@ browser.extension.everysiteoffincluding = todos os sites estão desativados, inc
 
 browser.extension.everywebsiteincludingones = todos os sites, inclusive os que você visitar depois, quando o seu navegador permitir. você pode deixar sites de fora.
 
-browser.extension.extensionsbuttonsafaris = o botão de extensões na barra de endereço do Safari
+browser.extension.extensionsbuttonsafaris = o botão de extensões na barra de endereços do Safari
 
 browser.extension.extensiontakesnothingfrom = esta extensão não recebe nada de janelas privadas.
 
@@ -672,9 +672,9 @@ browser.status.keptfornowreason = { $place ->
 }
 
 browser.status.keptwaiting = { $place ->
-   *[computer] guardado neste computador, aguardando ir para o seu diário
-    [iphone] guardado neste iphone, aguardando ir para o seu diário
-    [ipad] guardado neste ipad, aguardando ir para o seu diário
+   *[computer] guardado neste computador, aguardando envio ao seu diário
+    [iphone] guardado neste iphone, aguardando envio ao seu diário
+    [ipad] guardado neste ipad, aguardando envio ao seu diário
 }
 
 browser.status.lastpages = as últimas páginas chegaram ao seu diário

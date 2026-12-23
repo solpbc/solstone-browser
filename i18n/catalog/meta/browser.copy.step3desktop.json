@@ -1,0 +1,33 @@
+{
+  "description": "Set-up step for sharing a first site, in settings. Browsers on a computer.",
+  "context": "the solstone extension, speaking to the owner, in settings. each branch is a whole sentence with the browser's name written in it. the other branch is for a browser the extension doesn't recognize, so it says 'your browser' in ordinary words. 'add this site' is the popup button browser.chrome.addthissite: use that message's wording.",
+  "surfaces": [
+    "extension"
+  ],
+  "bundles": [
+    "browser"
+  ],
+  "arguments": [
+    {
+      "name": "browser",
+      "type": "string"
+    }
+  ],
+  "format_intent": "enum",
+  "max_length": 304,
+  "source_revision": "710599a536f6329b25580e3f3824f431ee1b6926e0adce4b3c7060b6406cb51d",
+  "risk": "routine",
+  "auto_merge": true,
+  "selector": {
+    "name": "browser",
+    "type": "string",
+    "enum_values": [
+      "firefox",
+      "edge",
+      "chrome",
+      "safari",
+      "other"
+    ],
+    "enum_default": "other"
+  }
+}

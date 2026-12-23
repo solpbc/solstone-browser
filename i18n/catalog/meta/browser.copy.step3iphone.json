@@ -1,0 +1,16 @@
+{
+  "description": "Set-up step for sharing a first site, in settings. Safari on iPhone.",
+  "context": "the solstone extension, speaking to the owner, in settings. 'Safari's page menu' is the menu where Safari on iPhone lists extensions. 'add this site' is the popup button browser.chrome.addthissite: use that message's wording.",
+  "surfaces": [
+    "extension"
+  ],
+  "bundles": [
+    "browser"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 304,
+  "source_revision": "897ea58be7c4e1e5c696e07917c42bcc97c192215f7673fac0c6ae65e95c562e",
+  "risk": "routine",
+  "auto_merge": true
+}

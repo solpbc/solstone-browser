@@ -118,8 +118,6 @@ browser.copy.appleftoutunreadable = la extensión de solstone lo deja fuera. la 
 
 browser.copy.apponlyleftout = fuera en la app de solstone
 
-browser.copy.browsermenu = la barra de herramientas o el menú de extensiones de tu navegador
-
 browser.copy.browsername = { $brand ->
     [firefox] Firefox
     [edge] Edge
@@ -195,8 +193,6 @@ browser.copy.disclosurerest = la extensión de solstone recibe los sitios que pe
     - si la pestaña estaba al frente, si su ventana tenía el foco, si se reproducía audio o video, el idioma, el navegador y cuánto tiempo lleva abierta
     - tus mensajes en sitios de correo o chat
     - algunas palabras que escribiste sin enviar y todo lo que muestra el sitio, incluso algo secreto como un código de correo{ $blank }nunca píxeles ni HTML sin procesar. los sitios que dejas fuera no se reciben, pero sí otros sitios que aparecen dentro de sus páginas.{ $blank }sin analítica, telemetría ni contacto automático con el proveedor. no se lleva un recuento de personas.
-
-browser.copy.everysiteleftout = cada sitio · { $value1 } fuera
 
 browser.copy.extensionleftout = la extensión de solstone lo deja fuera.
 
@@ -280,8 +276,6 @@ browser.copy.nowallowseverywebsiteevery = { $value1 } ahora permite cada sitio w
 
 browser.copy.onlythesitesalreadyallows = solo están activados los sitios que { $value1 } ya permite.
 
-browser.copy.permissiondeclinedonlythesites = permiso rechazado. solo están activados los sitios que { $value1 } ya permite. para agregar un sitio, ábrelo, abre solstone desde { $value2 } y elige agregar este sitio.
-
 browser.copy.permissionschanged = { $browser ->
     [firefox] Los permisos de Firefox cambiaron al guardar. vuelve a intentarlo.
     [edge] Los permisos de Edge cambiaron al guardar. vuelve a intentarlo.
@@ -322,8 +316,6 @@ browser.copy.sharingallcount = { $count ->
 
 browser.copy.sharingevery = cada sitio
 
-browser.copy.sharingexcluded = cada sitio · { $count } fuera
-
 browser.copy.sheettitle = { $scope ->
    *[exact] ¿agregar { $host }?
     [whole] ¿agregar todos los sitios y páginas de { $host }?
@@ -352,14 +344,6 @@ browser.copy.step1openapp = { $place ->
 }
 
 browser.copy.step2pending = vas a aceptar esto cuando el paso de arriba esté listo.
-
-browser.copy.step3body = { $browser ->
-    [firefox] Firefox te pedirá que lo permitas.
-    [edge] Edge te pedirá que lo permitas.
-    [chrome] Chrome te pedirá que lo permitas.
-    [safari] Safari te pedirá que lo permitas.
-   *[other] tu navegador te pedirá que lo permitas.
-}
 
 browser.copy.stepextensionsleft = en Extensiones, a la izquierda, elige solstone.
 
@@ -408,8 +392,6 @@ browser.extension.everysiteoffincluding = cada sitio está desactivado, incluido
 
 browser.extension.everywebsiteincludingones = cada sitio web, incluidos los que visites después, una vez que tu navegador lo permita. puedes dejar sitios fuera.
 
-browser.extension.extensionsbuttonsafaris = el botón de extensiones en la barra de direcciones de Safari
-
 browser.extension.extensiontakesnothingfrom = esta extensión no recibe nada de las ventanas privadas.
 
 browser.extension.extensiontakesonlysites = esta extensión recibe solo los sitios que agregaste, y todo va a tu diario.
@@ -417,8 +399,6 @@ browser.extension.extensiontakesonlysites = esta extensión recibe solo los siti
 browser.extension.onlysitesallowopen = solo los sitios que permites. abre un sitio, abre solstone desde la barra de herramientas o el menú de extensiones de tu navegador, y elige agregar este sitio.
 
 browser.extension.onlysitessafarialready = solo están activados los sitios que Safari ya permite. para compartir cada sitio:
-
-browser.extension.safarispagemenu = Menú de página de Safari
 
 browser.extension.safaristillisnt = Safari todavía no está permitiendo cada sitio web. pon "Todos los sitios web" (u "Otros sitios web") en Permitir.
 

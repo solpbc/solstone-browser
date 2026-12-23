@@ -115,8 +115,6 @@ browser.copy.appleftoutunreadable = solstone एक्सटेंशन इस�
 
 browser.copy.apponlyleftout = solstone ऐप में शामिल नहीं है
 
-browser.copy.browsermenu = ब्राउज़र का टूलबार या एक्सटेंशन मेनू
-
 browser.copy.browsername = { $brand ->
         [firefox] Firefox
         [edge] Edge
@@ -192,8 +190,6 @@ browser.copy.disclosurerest = आपके ब्राउज़र में �
     - टैब सामने था या नहीं, उसकी विंडो सक्रिय थी या नहीं, ऑडियो या वीडियो चल रहा था या नहीं, पेज की भाषा, ब्राउज़र का नाम और टैब कितनी देर से खुला था
     - मेल या चैट साइट पर आपके संदेश
     - आपके लिखे हुए लेकिन अभी तक न भेजे गए कुछ शब्द, और साइट पर दिखने वाली कोई भी चीज़, भले ही आप उसे गुप्त मानते हों, जैसे ईमेल में कोई कोड{ $blank }पिक्सेल कभी नहीं लिए जाते। मूल HTML कभी नहीं लिया जाता। जिन साइटों को आप शामिल नहीं करते, उनसे सामग्री नहीं ली जाती, लेकिन उनके पेजों के अंदर दिखाई गई दूसरी साइटों से ली जाती है।{ $blank }कोई ऐनालिटिक्स नहीं। कोई टेलीमेट्री नहीं। एक्सटेंशन अपने सर्वर से संपर्क नहीं करता। किसी व्यक्ति की गिनती नहीं होती।
-
-browser.copy.everysiteleftout = हर साइट · { $value1 } शामिल नहीं
 
 browser.copy.extensionleftout = solstone एक्सटेंशन इसे शामिल नहीं करता।
 
@@ -276,8 +272,6 @@ browser.copy.nowallowseverywebsiteevery = { $value1 } अब हर वेबस
 
 browser.copy.onlythesitesalreadyallows = सिर्फ़ वे साइटें चालू हैं जिनकी { $value1 } पहले से अनुमति देता है।
 
-browser.copy.permissiondeclinedonlythesites = अनुमति नहीं मिली। सिर्फ़ वे साइटें चालू हैं जिनकी { $value1 } पहले से अनुमति देता है। कोई साइट जोड़ने के लिए उसे खोलें, फिर { $value2 } से solstone खोलें और "यह साइट जोड़ें" चुनें।
-
 browser.copy.permissionschanged = { $browser ->
     [firefox] सहेजते समय Firefox की अनुमतियाँ बदल गईं। फिर कोशिश करें।
     [edge] सहेजते समय Edge की अनुमतियाँ बदल गईं। फिर कोशिश करें।
@@ -317,8 +311,6 @@ browser.copy.sharingallcount = { $count ->
 
 browser.copy.sharingevery = हर साइट
 
-browser.copy.sharingexcluded = हर साइट · { $count } शामिल नहीं
-
 browser.copy.sheettitle = { $scope ->
    *[exact] क्या { $host } जोड़ें?
     [whole] क्या { $host } की सभी साइटें और पेज जोड़ें?
@@ -347,14 +339,6 @@ browser.copy.step1openapp = { $place ->
 }
 
 browser.copy.step2pending = ऊपर का चरण पूरा होने के बाद इस पर सहमति दे सकेंगे।
-
-browser.copy.step3body = { $browser ->
-    [firefox] Firefox आपसे इसकी अनुमति माँगेगा।
-    [edge] Edge आपसे इसकी अनुमति माँगेगा।
-    [chrome] Chrome आपसे इसकी अनुमति माँगेगा।
-    [safari] Safari आपसे इसकी अनुमति माँगेगा।
-   *[other] आपका ब्राउज़र आपसे इसकी अनुमति माँगेगा।
-}
 
 browser.copy.stepextensionsleft = बाईं ओर "Extensions" में solstone चुनें।
 
@@ -403,8 +387,6 @@ browser.extension.everysiteoffincluding = हर साइट बंद है, 
 
 browser.extension.everywebsiteincludingones = आपके ब्राउज़र की अनुमति मिलने पर हर वेबसाइट, वे भी जिन्हें आप बाद में खोलेंगे। आप साइटें शामिल न कर सकते हैं।
 
-browser.extension.extensionsbuttonsafaris = Safari के पता बार में एक्सटेंशन बटन
-
 browser.extension.extensiontakesnothingfrom = यह एक्सटेंशन निजी विंडो से कुछ नहीं लेता।
 
 browser.extension.extensiontakesonlysites = यह एक्सटेंशन सिर्फ़ आपकी जोड़ी हुई साइटों से सामग्री लेता है। यह सब आपके जर्नल में जाता है।
@@ -412,8 +394,6 @@ browser.extension.extensiontakesonlysites = यह एक्सटेंशन �
 browser.extension.onlysitesallowopen = सिर्फ़ वे साइटें जिनकी आप अनुमति देते हैं। कोई साइट खोलें, ब्राउज़र के टूलबार या एक्सटेंशन मेनू से solstone खोलें और "यह साइट जोड़ें" चुनें।
 
 browser.extension.onlysitessafarialready = सिर्फ़ वे साइटें चालू हैं जिनकी Safari पहले से अनुमति देता है। हर साइट साझा करने के लिए:
-
-browser.extension.safarispagemenu = Safari का पेज मेनू
 
 browser.extension.safaristillisnt = Safari अब भी हर वेबसाइट की अनुमति नहीं देता। "All Websites" या "Other Websites" के लिए "Allow" चुनें।
 

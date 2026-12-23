@@ -115,8 +115,6 @@ browser.copy.appleftoutunreadable = die solstone-Erweiterung lässt es aus. die 
 
 browser.copy.apponlyleftout = ausgelassen in der solstone-App
 
-browser.copy.browsermenu = Symbolleiste oder Erweiterungsmenü deines Browsers
-
 browser.copy.browsername = { $brand ->
         [firefox] Firefox
         [edge] Edge
@@ -192,8 +190,6 @@ browser.copy.disclosurerest = die solstone-Erweiterung nimmt die Websites entgeg
     - ob der Tab vorne war, sein Fenster den Fokus hatte und Audio oder Video lief, Seitensprache, Browser und wie lange der Tab offen war
     - deine Nachrichten auf Mail- oder Chat-Websites
     - manche getippten, noch nicht gesendeten Wörter und alles, was eine Website anzeigt, auch Vertrauliches wie einen Code in einer E-Mail{ $blank }nie Pixel. nie rohes HTML. ausgelassene Websites werden nicht entgegengenommen, andere darin angezeigte Websites schon.{ $blank }keine Analysen. keine Telemetrie. keine automatische Rückmeldung an den Anbieter. niemand wird gezählt.
-
-browser.copy.everysiteleftout = jede Website · { $value1 } ausgelassen
 
 browser.copy.extensionleftout = die solstone-Erweiterung lässt es aus.
 
@@ -276,8 +272,6 @@ browser.copy.nowallowseverywebsiteevery = { $value1 } erlaubt jetzt jede Website
 
 browser.copy.onlythesitesalreadyallows = nur die Websites, die { $value1 } bereits erlaubt, sind an.
 
-browser.copy.permissiondeclinedonlythesites = Berechtigung abgelehnt. nur die Websites, die { $value1 } bereits erlaubt, sind an. um eine Website hinzuzufügen, öffne sie, öffne solstone über { $value2 } und wähle diese Website hinzufügen.
-
 browser.copy.permissionschanged = { $browser ->
     [firefox] Die Berechtigungen von Firefox haben sich beim Speichern geändert. versuch es noch einmal.
     [edge] Die Berechtigungen von Edge haben sich beim Speichern geändert. versuch es noch einmal.
@@ -317,8 +311,6 @@ browser.copy.sharingallcount = { $count ->
 
 browser.copy.sharingevery = jede Website
 
-browser.copy.sharingexcluded = jede Website · { $count } ausgelassen
-
 browser.copy.sheettitle = { $scope ->
    *[exact] { $host } hinzufügen?
     [whole] alle Websites und Seiten von { $host } hinzufügen?
@@ -347,14 +339,6 @@ browser.copy.step1openapp = { $place ->
 }
 
 browser.copy.step2pending = du stimmst dem zu, sobald der Schritt oben erledigt ist.
-
-browser.copy.step3body = { $browser ->
-    [firefox] Firefox wird dich fragen, es zu erlauben.
-    [edge] Edge wird dich fragen, es zu erlauben.
-    [chrome] Chrome wird dich fragen, es zu erlauben.
-    [safari] Safari wird dich fragen, es zu erlauben.
-   *[other] dein Browser wird dich fragen, es zu erlauben.
-}
 
 browser.copy.stepextensionsleft = unter Erweiterungen links solstone wählen.
 
@@ -403,8 +387,6 @@ browser.extension.everysiteoffincluding = jede Website ist aus, einschließlich 
 
 browser.extension.everywebsiteincludingones = jede Website, einschließlich solcher, die du später besuchst, sobald dein Browser es erlaubt. du kannst Websites auslassen.
 
-browser.extension.extensionsbuttonsafaris = die Schaltfläche Erweiterungen in der Adressleiste von Safari
-
 browser.extension.extensiontakesnothingfrom = diese Erweiterung nimmt nichts aus privaten Fenstern entgegen.
 
 browser.extension.extensiontakesonlysites = diese Erweiterung nimmt nur die Websites entgegen, die du hinzugefügt hast, und alles davon geht in dein Journal.
@@ -412,8 +394,6 @@ browser.extension.extensiontakesonlysites = diese Erweiterung nimmt nur die Webs
 browser.extension.onlysitesallowopen = nur die Websites, die du erlaubst. öffne eine Website, öffne solstone über die Symbolleiste oder das Erweiterungsmenü deines Browsers und wähle diese Website hinzufügen.
 
 browser.extension.onlysitessafarialready = nur die Websites, die Safari bereits erlaubt, sind an. um jede Website zu teilen:
-
-browser.extension.safarispagemenu = Seitenmenü von Safari
 
 browser.extension.safaristillisnt = Safari erlaubt noch nicht jede Website. Stelle Alle Websites (oder Andere Websites) auf Erlauben.
 

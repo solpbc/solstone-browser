@@ -1,0 +1,16 @@
+{
+  "description": "Set-up step for sharing a first site, in settings. Safari on iPad.",
+  "context": "the solstone extension, speaking to the owner, in settings. on iPad, Safari has a button for extensions in its address bar. 'add this site' is the popup button browser.chrome.addthissite: use that message's wording.",
+  "surfaces": [
+    "extension"
+  ],
+  "bundles": [
+    "browser"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 304,
+  "source_revision": "6261af284c06d3ee447d3c9d1a1ef766531b2d9fb9d6d84058e4d8f1d7b2a649",
+  "risk": "routine",
+  "auto_merge": true
+}

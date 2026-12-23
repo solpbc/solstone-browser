@@ -118,8 +118,6 @@ browser.copy.appleftoutunreadable = l’extension solstone l’exclut. l’app s
 
 browser.copy.apponlyleftout = exclu dans l’app solstone
 
-browser.copy.browsermenu = la barre d’outils ou le menu des extensions de ton navigateur
-
 browser.copy.browsername = { $brand ->
     [firefox] Firefox
     [edge] Edge
@@ -195,8 +193,6 @@ browser.copy.disclosurerest = l’extension solstone reçoit le contenu des site
     - si l’onglet était au premier plan, si sa fenêtre était active, si du son ou une vidéo était en cours de lecture, la langue de la page, le navigateur utilisé et depuis combien de temps l’onglet est ouvert
     - tes messages sur les sites de messagerie ou de discussion
     - certains mots que tu as saisis sans les envoyer, et tout ce qu’un site affiche, même ce que tu considères comme secret, par exemple un code dans un e-mail{ $blank }jamais de pixels. jamais de HTML brut. l’extension ne reçoit rien des sites que tu exclus, mais reçoit toujours les autres sites affichés dans leurs pages.{ $blank }aucune analyse d’usage. aucune télémétrie. aucun retour de données. personne n’a compté.
-
-browser.copy.everysiteleftout = tous les sites · exclus : { $value1 }
 
 browser.copy.extensionleftout = l’extension solstone l’exclut.
 
@@ -280,8 +276,6 @@ browser.copy.nowallowseverywebsiteevery = { $value1 } autorise désormais tous l
 
 browser.copy.onlythesitesalreadyallows = seuls les sites déjà autorisés par { $value1 } sont activés.
 
-browser.copy.permissiondeclinedonlythesites = autorisation refusée. seuls les sites déjà autorisés par { $value1 } sont activés. pour ajouter un site, ouvre-le, ouvre solstone depuis { $value2 }, puis choisis "ajouter ce site".
-
 browser.copy.permissionschanged = { $browser ->
     [firefox] les autorisations de Firefox ont changé pendant l’enregistrement. réessaie.
     [edge] les autorisations d’Edge ont changé pendant l’enregistrement. réessaie.
@@ -322,8 +316,6 @@ browser.copy.sharingallcount = { $count ->
 
 browser.copy.sharingevery = tous les sites
 
-browser.copy.sharingexcluded = tous les sites · exclus : { $count }
-
 browser.copy.sheettitle = { $scope ->
    *[exact] ajouter { $host } ?
     [whole] ajouter tous les sites et pages de { $host } ?
@@ -352,14 +344,6 @@ browser.copy.step1openapp = { $place ->
     }
 
 browser.copy.step2pending = tu donneras ton accord après l’étape ci-dessus.
-
-browser.copy.step3body = { $browser ->
-    [firefox] Firefox te demandera de l’autoriser.
-    [edge] Edge te demandera de l’autoriser.
-    [chrome] Chrome te demandera de l’autoriser.
-    [safari] Safari te demandera de l’autoriser.
-   *[other] ton navigateur te demandera de l’autoriser.
-    }
 
 browser.copy.stepextensionsleft = sous "Extensions" à gauche, choisis solstone.
 
@@ -408,8 +392,6 @@ browser.extension.everysiteoffincluding = tous les sites sont désactivés, y co
 
 browser.extension.everywebsiteincludingones = tous les sites, même ceux que tu consulteras plus tard, dès que ton navigateur les autorise. tu peux en exclure.
 
-browser.extension.extensionsbuttonsafaris = le bouton des extensions dans la barre d’adresse de Safari
-
 browser.extension.extensiontakesnothingfrom = cette extension ne reçoit rien des fenêtres privées.
 
 browser.extension.extensiontakesonlysites = cette extension ne reçoit que le contenu des sites que tu as ajoutés, et tout va dans ton journal.
@@ -417,8 +399,6 @@ browser.extension.extensiontakesonlysites = cette extension ne reçoit que le co
 browser.extension.onlysitesallowopen = uniquement les sites que tu autorises. ouvre un site, ouvre solstone depuis la barre d’outils ou le menu des extensions du navigateur, puis choisis "ajouter ce site".
 
 browser.extension.onlysitessafarialready = seuls les sites déjà autorisés par Safari sont activés. pour partager tous les sites :
-
-browser.extension.safarispagemenu = le menu de page de Safari
 
 browser.extension.safaristillisnt = Safari n’autorise toujours pas tous les sites web. règle "Tous les sites web" (ou "Autres sites web") sur "Autoriser".
 

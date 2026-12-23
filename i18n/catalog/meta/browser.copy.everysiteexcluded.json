@@ -1,0 +1,27 @@
+{
+  "description": "How many sites the owner has left out while every other site is shared. The words for 'left out' agree with 'sites'.",
+  "context": "the solstone extension, speaking to the owner, in the popup: one short line saying what is shared. count is the number of sites left out, and is 1 or more.",
+  "surfaces": [
+    "extension"
+  ],
+  "bundles": [
+    "browser"
+  ],
+  "arguments": [
+    {
+      "name": "count",
+      "type": "cardinal",
+      "numeric_style": "ungrouped",
+      "min": 0
+    }
+  ],
+  "format_intent": "cardinal",
+  "max_length": 128,
+  "source_revision": "3c710970ef05fb0b98b28afb4c53cba7575c812574c87ae44f426250d2a52675",
+  "risk": "routine",
+  "auto_merge": true,
+  "selector": {
+    "name": "count",
+    "type": "cardinal"
+  }
+}

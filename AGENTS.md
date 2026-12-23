@@ -39,7 +39,7 @@ For permission tests, use the real owner gesture and browser prompt. A fixture m
 
 ## English copy
 
-English copy lives in `i18n/catalog/`. A new or changed string is a catalog message with its `meta/` sidecar, regenerated with the compiler pinned in `i18n/compiler.json`, as `i18n/README.md` describes. Don't add an English literal in extension code. Four catalog messages stay plain English on purpose. `i18n/README.md` names them.
+English copy lives in `i18n/catalog/`. A new or changed string is a catalog message with its `meta/` sidecar, regenerated with the compiler pinned in `i18n/compiler.json`, as `i18n/README.md` describes. Don't add an English literal in extension code. Three catalog messages stay plain English on purpose. `i18n/README.md` names them.
 
 ## Packaging and changes
 

@@ -291,13 +291,17 @@ browser.copy.step1openapp = { $place ->
 
 browser.copy.step2pending = you'll agree to this once the step above is done.
 
-browser.copy.step3body = { $browser ->
-    [firefox] Firefox will ask you to allow it.
-    [edge] Edge will ask you to allow it.
-    [chrome] Chrome will ask you to allow it.
-    [safari] Safari will ask you to allow it.
-   *[other] your browser will ask you to allow it.
+browser.copy.step3desktop = { $browser ->
+    [firefox] open a site you want to share, open solstone from your browser's toolbar or extensions menu, and choose add this site. Firefox will ask you to allow it.
+    [edge] open a site you want to share, open solstone from your browser's toolbar or extensions menu, and choose add this site. Edge will ask you to allow it.
+    [chrome] open a site you want to share, open solstone from your browser's toolbar or extensions menu, and choose add this site. Chrome will ask you to allow it.
+    [safari] open a site you want to share, open solstone from your browser's toolbar or extensions menu, and choose add this site. Safari will ask you to allow it.
+   *[other] open a site you want to share, open solstone from your browser's toolbar or extensions menu, and choose add this site. your browser will ask you to allow it.
 }
+
+browser.copy.step3iphone = open a site you want to share, open solstone from Safari's page menu, and choose add this site. Safari will ask you to allow it.
+
+browser.copy.step3ipad = open a site you want to share, open solstone from the extensions button in Safari's address bar, and choose add this site. Safari will ask you to allow it.
 
 browser.copy.stepextensionsleft = under Extensions on the left, choose solstone.
 
@@ -340,8 +344,6 @@ browser.extension.everysiteoffincluding = every site is off, including sites you
 
 browser.extension.everywebsiteincludingones = every website, including ones you visit later, once your browser allows it. you can leave sites out.
 
-browser.extension.extensionsbuttonsafaris = the extensions button in Safari's address bar
-
 browser.extension.extensiontakesnothingfrom = this extension takes in nothing from private windows.
 
 browser.extension.extensiontakesonlysites = this extension takes in only the sites you added, and all of it goes into your journal.
@@ -349,8 +351,6 @@ browser.extension.extensiontakesonlysites = this extension takes in only the sit
 browser.extension.onlysitesallowopen = only the sites you allow. open a site, open solstone from your browser's toolbar or extensions menu, and choose add this site.
 
 browser.extension.onlysitessafarialready = only the sites Safari already allows are on. to share every site:
-
-browser.extension.safarispagemenu = Safari's page menu
 
 browser.extension.safaristillisnt = Safari still isn't allowing every website. set All Websites (or Other Websites) to Allow.
 
@@ -756,15 +756,26 @@ browser.copy.nowallowseverywebsiteevery = { $value1 } now allows every website. 
 
 browser.copy.stillisntallowingevery = { $value1 } still isn't allowing every website.
 
-browser.copy.permissiondeclinedonlythesites = permission declined. only the sites { $value1 } already allows are on. to add a site, open it, open solstone from { $value2 }, and choose add this site.
+browser.copy.declineddesktop = { $browser ->
+    [firefox] permission declined. only the sites Firefox already allows are on. to add a site, open it, open solstone from your browser's toolbar or extensions menu, and choose add this site.
+    [edge] permission declined. only the sites Edge already allows are on. to add a site, open it, open solstone from your browser's toolbar or extensions menu, and choose add this site.
+    [chrome] permission declined. only the sites Chrome already allows are on. to add a site, open it, open solstone from your browser's toolbar or extensions menu, and choose add this site.
+    [safari] permission declined. only the sites Safari already allows are on. to add a site, open it, open solstone from your browser's toolbar or extensions menu, and choose add this site.
+   *[other] permission declined. only the sites your browser already allows are on. to add a site, open it, open solstone from your browser's toolbar or extensions menu, and choose add this site.
+}
 
-browser.copy.everysiteleftout = every site · { $value1 } left out
+browser.copy.declinediphone = permission declined. only the sites Safari already allows are on. to add a site, open it, open solstone from Safari's page menu, and choose add this site.
+
+browser.copy.declinedipad = permission declined. only the sites Safari already allows are on. to add a site, open it, open solstone from the extensions button in Safari's address bar, and choose add this site.
 
 browser.copy.alreadyallowseverywebsiteso = { $value1 } already allows every website, so agreeing shares every site. to choose sites one at a time instead, change that in { $value2 } first.
 
 browser.copy.sharingevery = every site
 
-browser.copy.sharingexcluded = every site · { $count } left out
+browser.copy.everysiteexcluded = { $count ->
+    [one] every site · { $count } left out
+   *[other] every site · { $count } left out
+}
 
 browser.about.extensionversion = solstone extension { $value1 }
 
@@ -784,8 +795,6 @@ browser.labels.updatenow = update now
 browser.labels.onnow = on now
 
 browser.manifest.safaridescription = on sites you allow, it takes in page text, addresses and rough layout, and all of it goes into your journal.
-
-browser.copy.browsermenu = your browser's toolbar or extensions menu
 
 browser.options.leaveoutplaceholder = bank.com
 

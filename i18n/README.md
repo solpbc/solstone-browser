@@ -35,11 +35,11 @@ isolation enabled, including for future right-to-left languages. Adding another
 language requires registry membership, a reviewed catalog and regenerating the
 bundle; the browser's locale does not select an unshipped language.
 
-Action IDs remain literals. Four portable-profile exceptions also retain their
-existing English source form: `browser.copy.step3body`, `browser.copy.linuxupdate`,
-`browser.copy.linuxintakeoff` and `browser.copy.linuxstep1intake`. The first has
-independent device-menu and browser choices; the others interpolate commands
-that cannot be marked as protected runtime arguments by the current profile.
+Action IDs remain literals. Three portable-profile exceptions also retain their
+existing English source form: `browser.copy.linuxupdate`,
+`browser.copy.linuxintakeoff` and `browser.copy.linuxstep1intake`. They
+interpolate commands that cannot be marked as protected runtime arguments by the
+current profile.
 
 ## Draft locales
 

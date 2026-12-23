@@ -100,6 +100,7 @@ test("on iPhone the words name the phone and say reading continues while the app
   // Safari on iPad lists no extensions in its page menu; they sit behind a button in the address bar.
   assert.match(pad.step3Body("safari"), /the extensions button in Safari's address bar/);
   assert.doesNotMatch(pad.step3Body("safari"), /page menu/);
+  assert.notEqual(phone.accessCopy("safari").declined, pad.accessCopy("safari").declined);
   // Settings calls the row All Websites until a site has its own row, then Other Websites.
   for (const words of [phone, pad]) {
     assert.match(words.safariStopLine(), /All Websites \(or Other Websites\) to Ask/);

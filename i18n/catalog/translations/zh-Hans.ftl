@@ -112,8 +112,6 @@ browser.copy.appleftoutunreadable = solstone 扩展会排除它。solstone 应�
 
 browser.copy.apponlyleftout = 在 solstone 应用中已排除
 
-browser.copy.browsermenu = 你的浏览器的工具栏或扩展程序菜单
-
 browser.copy.browsername = { $brand ->
         [firefox] Firefox
         [edge] Edge
@@ -189,8 +187,6 @@ browser.copy.disclosurerest = 你在浏览器中允许的网站，就是 solston
     - 标签页是否在前台、所在窗口是否获得焦点、是否正在播放音频或视频、页面语言、是哪个浏览器，以及标签页打开了多久
     - 在邮件或聊天网站上，你的消息
     - 一些你已经输入但还没有发送的文字，以及网站显示的任何内容，哪怕是你认为要保密的，例如邮件里的一串代码{ $blank }绝不收下像素。绝不收下原始 HTML。你排除的网站不会被收下，但这些页面中显示的其他网站仍会被收下。{ $blank }没有使用情况统计。没有遥测。不会主动向服务方回传数据。没人做过统计。
-
-browser.copy.everysiteleftout = 所有网站 · 已排除 { $value1 }
 
 browser.copy.extensionleftout = solstone 扩展会排除它。
 
@@ -272,8 +268,6 @@ browser.copy.nowallowseverywebsiteevery = { $value1 } 现在允许每一个网�
 
 browser.copy.onlythesitesalreadyallows = 只有 { $value1 } 已经允许的网站是开启的。
 
-browser.copy.permissiondeclinedonlythesites = 权限被拒绝。只有 { $value1 } 已经允许的网站是开启的。要添加网站，打开它，从 { $value2 } 打开 solstone，然后选择“添加此网站”。
-
 browser.copy.permissionschanged = { $browser ->
         [firefox] 保存时，Firefox 的权限变了。重试。
         [edge] 保存时，Edge 的权限变了。重试。
@@ -312,8 +306,6 @@ browser.copy.sharingallcount = { $count ->
 
 browser.copy.sharingevery = 所有网站
 
-browser.copy.sharingexcluded = 所有网站 · 已排除 { $count }
-
 browser.copy.sheettitle = { $scope ->
        *[exact] 添加 { $host }？
         [whole] 添加全部 { $host } 网站和页面？
@@ -342,14 +334,6 @@ browser.copy.step1openapp = { $place ->
     }
 
 browser.copy.step2pending = 完成上一步后，就可以在这里选择是否同意。
-
-browser.copy.step3body = { $browser ->
-        [firefox] Firefox 会要求你允许它。
-        [edge] Edge 会要求你允许它。
-        [chrome] Chrome 会要求你允许它。
-        [safari] Safari 会要求你允许它。
-       *[other] 你的浏览器会要求你允许它。
-    }
 
 browser.copy.stepextensionsleft = 在左侧的“扩展”下，选择 solstone。
 
@@ -398,8 +382,6 @@ browser.extension.everysiteoffincluding = 每一个网站都已关闭，包括�
 
 browser.extension.everywebsiteincludingones = 每一个网站，包括你之后访问的，只要你的浏览器允许。你可以排除网站。
 
-browser.extension.extensionsbuttonsafaris = Safari 地址栏里的扩展按钮
-
 browser.extension.extensiontakesnothingfrom = 此扩展不会从隐私窗口收下任何内容。
 
 browser.extension.extensiontakesonlysites = 此扩展只收下你添加的网站，并且全部进入你的 journal。
@@ -407,8 +389,6 @@ browser.extension.extensiontakesonlysites = 此扩展只收下你添加的网站
 browser.extension.onlysitesallowopen = 只有你允许的网站。打开一个网站，从你的浏览器的工具栏或扩展程序菜单打开 solstone，然后选择“添加此网站”。
 
 browser.extension.onlysitessafarialready = 只有 Safari 已经允许的网站是开启的。要分享每一个网站：
-
-browser.extension.safarispagemenu = Safari 的页面菜单
 
 browser.extension.safaristillisnt = Safari 仍然没有允许每一个网站。将“所有网站”（或“其他网站”）设为“允许”。
 

@@ -45,7 +45,7 @@
   })();
   const MOBILE = PLACE !== "this computer";
   // Safari on iPad opens extensions from a button in its address bar; its page menu lists none.
-  const SAFARI_MENU = PLACE === "this ipad" ? t("browser.extension.extensionsbuttonsafaris") : t("browser.extension.safarispagemenu");
+  const IPAD = PLACE === "this ipad";
 
   const disclosure = (place) => {
     const surface = place === "computer" ? "desktop" : "mobile";
@@ -295,7 +295,9 @@
       stillMissing: safari
         ? (MOBILE ? t("browser.extension.safaristillisnt") : t("browser.extension.safaristillisnt2"))
         : t("browser.copy.stillisntallowingevery", {value1: String(bName)}),
-      declined: t("browser.copy.permissiondeclinedonlythesites", {value1: String(bName), value2: String(safari && MOBILE ? SAFARI_MENU : t("browser.copy.browsermenu"))}),
+      declined: safari && MOBILE
+        ? t(IPAD ? "browser.copy.declinedipad" : "browser.copy.declinediphone")
+        : t("browser.copy.declineddesktop", { browser: bKey }),
       failedTitle: t("browser.copy.couldntstart"),
       failedBody: t("browser.copy.failedbody", { browser: bKey }),
       retryLabel: t("browser.copy.tryagain"),
@@ -323,15 +325,14 @@
   }
 
   function sharingSummary(isEverySite, siteCount, excludedCount = 0) {
-    if (isEverySite) return excludedCount > 0 ? t("browser.copy.sharingexcluded", {count:String(excludedCount)}) : t("browser.copy.sharingevery");
+    if (isEverySite) return excludedCount > 0 ? t("browser.copy.everysiteexcluded", {count:excludedCount}) : t("browser.copy.sharingevery");
     if (siteCount === 0) return t("browser.status.nosites");
     return t("browser.popup.sitecountonly", {count:siteCount});
   }
 
   function step3Body(brand) {
-    return MOBILE
-      ? `open a site you want to share, open solstone from ${SAFARI_MENU}, and choose add this site. ${browserName(brand)} will ask you to allow it.`
-      : `open a site you want to share, open solstone from your browser's toolbar or extensions menu, and choose add this site. ${browserName(brand)} will ask you to allow it.`;
+    if (MOBILE) return t(IPAD ? "browser.copy.step3ipad" : "browser.copy.step3iphone");
+    return t("browser.copy.step3desktop", { browser: brandKey(brand) });
   }
 
   // Linux reasons. Only the can't-reach one is called: the others wait on

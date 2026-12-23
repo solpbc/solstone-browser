@@ -112,8 +112,6 @@ browser.copy.appleftoutunreadable = ส่วนขยาย solstone เว้�
 
 browser.copy.apponlyleftout = เว้นไว้ในแอป solstone
 
-browser.copy.browsermenu = แถบเครื่องมือหรือเมนูส่วนขยายของเบราว์เซอร์
-
 browser.copy.browsername = { $brand ->
     [firefox] Firefox
     [edge] Edge
@@ -189,8 +187,6 @@ browser.copy.disclosurerest = ส่วนขยาย solstone รับข้�
     - แท็บอยู่เบื้องหน้าหรือไม่ หน้าต่างได้รับโฟกัสหรือไม่ มีเสียงหรือวิดีโอกำลังเล่นหรือไม่ ภาษาของหน้า เบราว์เซอร์ที่ใช้ และระยะเวลาที่เปิดแท็บ
     - ข้อความของคุณบนเว็บไซต์อีเมลหรือแชต
     - คำบางส่วนที่พิมพ์แต่ยังไม่ได้ส่ง และสิ่งใดก็ตามที่เว็บไซต์แสดง รวมถึงสิ่งที่คุณอาจถือว่าเป็นความลับ เช่น รหัสในอีเมล{ $blank }ไม่รับพิกเซลหรือ HTML ดิบ ไม่รับข้อมูลจากเว็บไซต์ที่คุณเว้นไว้ แต่ยังรับจากเว็บไซต์อื่นที่แสดงอยู่ภายในหน้าเหล่านั้น{ $blank }ไม่มีการวิเคราะห์ข้อมูล ไม่มีการส่งข้อมูลวัดการทำงาน ไม่มีการส่งข้อมูลกลับ ไม่มีใครนับ
-
-browser.copy.everysiteleftout = ทุกเว็บไซต์ · เว้นไว้ { $value1 } เว็บไซต์
 
 browser.copy.extensionleftout = ส่วนขยาย solstone เว้นไว้
 
@@ -272,8 +268,6 @@ browser.copy.nowallowseverywebsiteevery = ตอนนี้ { $value1 } อน�
 
 browser.copy.onlythesitesalreadyallows = เปิดเฉพาะเว็บไซต์ที่ { $value1 } อนุญาตอยู่แล้ว
 
-browser.copy.permissiondeclinedonlythesites = ไม่ได้รับสิทธิ์ เปิดเฉพาะเว็บไซต์ที่ { $value1 } อนุญาตอยู่แล้ว หากต้องการเพิ่มเว็บไซต์ ให้เปิดเว็บไซต์นั้น เปิด solstone จาก { $value2 } แล้วเลือก "เพิ่มเว็บไซต์นี้"
-
 browser.copy.permissionschanged = { $browser ->
     [firefox] สิทธิ์ของ Firefox เปลี่ยนระหว่างบันทึก ลองอีกครั้ง
     [edge] สิทธิ์ของ Edge เปลี่ยนระหว่างบันทึก ลองอีกครั้ง
@@ -312,8 +306,6 @@ browser.copy.sharingallcount = { $count ->
 
 browser.copy.sharingevery = ทุกเว็บไซต์
 
-browser.copy.sharingexcluded = ทุกเว็บไซต์ · เว้นไว้ { $count } เว็บไซต์
-
 browser.copy.sheettitle = { $scope ->
    *[exact] เพิ่ม { $host } ไหม?
     [whole] เพิ่มเว็บไซต์และหน้าทั้งหมดภายใต้ { $host } ไหม?
@@ -342,14 +334,6 @@ browser.copy.step1openapp = { $place ->
 }
 
 browser.copy.step2pending = คุณจะยอมรับข้อตกลงนี้เมื่อทำขั้นตอนด้านบนเสร็จ
-
-browser.copy.step3body = { $browser ->
-    [firefox] Firefox จะขอให้คุณอนุญาต
-    [edge] Edge จะขอให้คุณอนุญาต
-    [chrome] Chrome จะขอให้คุณอนุญาต
-    [safari] Safari จะขอให้คุณอนุญาต
-   *[other] เบราว์เซอร์ของคุณจะขอให้คุณอนุญาต
-}
 
 browser.copy.stepextensionsleft = ใน "ส่วนขยาย" ทางซ้าย เลือก solstone
 
@@ -398,8 +382,6 @@ browser.extension.everysiteoffincluding = ปิดทุกเว็บไซ�
 
 browser.extension.everywebsiteincludingones = ทุกเว็บไซต์ รวมถึงเว็บไซต์ที่คุณจะเข้าชมภายหลัง เมื่อเบราว์เซอร์อนุญาต คุณเลือกเว้นเว็บไซต์ได้
 
-browser.extension.extensionsbuttonsafaris = ปุ่มส่วนขยายในแถบที่อยู่ของ Safari
-
 browser.extension.extensiontakesnothingfrom = ส่วนขยายนี้ไม่รับข้อมูลจากหน้าต่างส่วนตัว
 
 browser.extension.extensiontakesonlysites = ส่วนขยายนี้รับข้อมูลเฉพาะเว็บไซต์ที่คุณเพิ่ม และทั้งหมดจะไปยัง journal ของคุณ
@@ -407,8 +389,6 @@ browser.extension.extensiontakesonlysites = ส่วนขยายนี้ร
 browser.extension.onlysitesallowopen = เฉพาะเว็บไซต์ที่คุณอนุญาต เปิดเว็บไซต์ เปิด solstone จากแถบเครื่องมือหรือเมนูส่วนขยายของเบราว์เซอร์ แล้วเลือก "เพิ่มเว็บไซต์นี้"
 
 browser.extension.onlysitessafarialready = เปิดเฉพาะเว็บไซต์ที่ Safari อนุญาตอยู่แล้ว หากต้องการแชร์ทุกเว็บไซต์:
-
-browser.extension.safarispagemenu = เมนูหน้าของ Safari
 
 browser.extension.safaristillisnt = Safari ยังไม่อนุญาตทุกเว็บไซต์ ตั้ง "เว็บไซต์ทั้งหมด" (หรือ "เว็บไซต์อื่น") เป็น "อนุญาต"
 

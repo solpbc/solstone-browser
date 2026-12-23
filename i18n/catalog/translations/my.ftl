@@ -112,8 +112,6 @@ browser.copy.appleftoutunreadable = solstone အက်ပ်တိုးချ�
 
 browser.copy.apponlyleftout = solstone အက်ပ်တွင် ချန်ထားသည်
 
-browser.copy.browsermenu = ဘရောက်ဇာ၏ ကိရိယာဘား သို့မဟုတ် အက်ပ်တိုးချဲ့ချက်များ မီနူး
-
 browser.copy.browsername = { $brand ->
     [firefox] Firefox
     [edge] Edge
@@ -189,8 +187,6 @@ browser.copy.disclosurerest = ဘရောက်ဇာတွင် ခွင့�
     - တဘ်က ရှေ့တွင် ရှိမရှိ၊ ဝင်းဒိုးကို အသုံးပြုနေခြင်း ရှိမရှိ၊ အသံ သို့မဟုတ် ဗီဒီယို ဖွင့်ထားခြင်း ရှိမရှိ၊ စာမျက်နှာ၏ ဘာသာစကား၊ မည်သည့်ဘရောက်ဇာဖြစ်သည်နှင့် တဘ်ဖွင့်ထားသည့် ကြာချိန်
     - မေးလ် သို့မဟုတ် စကားပြော ဝဘ်ဆိုက်တွင် ရှိသည့် သင့်စာများ
     - ရိုက်ထည့်ထားပြီး မပို့ရသေးသော စကားလုံးအချို့နှင့် ဝဘ်ဆိုက်က ပြသမျှ၊ အီးမေးလ်ထဲရှိ ကုဒ်ကဲ့သို့ လျှို့ဝှက်သည်ဟု ယူဆသည့် အရာအပါအဝင်{ $blank }ပစ်ဇယ်များကို လုံးဝ လက်မခံပါ။ မူရင်း HTML ကိုလည်း လုံးဝ လက်မခံပါ။ ချန်ထားသည့် ဝဘ်ဆိုက်များကို လက်မခံသော်လည်း ထိုစာမျက်နှာများအတွင်း ပြသထားသည့် အခြားဝဘ်ဆိုက်များကို လက်ခံဆဲဖြစ်သည်။{ $blank }အသုံးပြုမှု ခွဲခြမ်းစိတ်ဖြာခြင်း မရှိပါ။ စနစ်တိုင်းတာချက်များ မပို့ပါ။ ထုတ်လုပ်သူထံ အလိုအလျောက် သတင်းပို့ခြင်း မရှိပါ။ မည်သူမျှ မရေတွက်ခဲ့ပါ။
-
-browser.copy.everysiteleftout = ဝဘ်ဆိုက်အားလုံး · { $value1 } ခု ချန်ထားသည်
 
 browser.copy.extensionleftout = solstone အက်ပ်တိုးချဲ့ချက်က ချန်ထားသည်။
 
@@ -272,8 +268,6 @@ browser.copy.nowallowseverywebsiteevery = ယခု { $value1 } က ဝဘ်ဆ
 
 browser.copy.onlythesitesalreadyallows = { $value1 } က ခွင့်ပြုထားပြီးသား ဝဘ်ဆိုက်များသာ ဖွင့်ထားသည်။
 
-browser.copy.permissiondeclinedonlythesites = ခွင့်မပြုခဲ့ပါ။ { $value1 } က ခွင့်ပြုထားပြီးသား ဝဘ်ဆိုက်များသာ ဖွင့်ထားသည်။ ဝဘ်ဆိုက်ထည့်ရန် ထိုဝဘ်ဆိုက်ကို ဖွင့်ပါ။ { $value2 } မှ solstone ကို ဖွင့်ပြီး "ဤဝဘ်ဆိုက် ထည့်" ကို ရွေးပါ။
-
 browser.copy.permissionschanged = { $browser ->
     [firefox] သိမ်းနေစဉ် Firefox ၏ ခွင့်ပြုချက်များ ပြောင်းသွားသည်။ ထပ်စမ်းပါ။
     [edge] သိမ်းနေစဉ် Edge ၏ ခွင့်ပြုချက်များ ပြောင်းသွားသည်။ ထပ်စမ်းပါ။
@@ -312,8 +306,6 @@ browser.copy.sharingallcount = { $count ->
 
 browser.copy.sharingevery = ဝဘ်ဆိုက်အားလုံး
 
-browser.copy.sharingexcluded = ဝဘ်ဆိုက်အားလုံး · { $count } ခု ချန်ထားသည်
-
 browser.copy.sheettitle = { $scope ->
     *[exact] { $host } ကို ထည့်မည်လား။
     [whole] { $host } ဝဘ်ဆိုက်နှင့် စာမျက်နှာအားလုံးကို ထည့်မည်လား။
@@ -342,14 +334,6 @@ browser.copy.step1openapp = { $place ->
 }
 
 browser.copy.step2pending = အထက်ပါ အဆင့်ပြီးလျှင် ယင်းကို သဘောတူရမည်။
-
-browser.copy.step3body = { $browser ->
-    [firefox] ခွင့်ပြုရန် Firefox က မေးမည်။
-    [edge] ခွင့်ပြုရန် Edge က မေးမည်။
-    [chrome] ခွင့်ပြုရန် Chrome က မေးမည်။
-    [safari] ခွင့်ပြုရန် Safari က မေးမည်။
-    *[other] ခွင့်ပြုရန် ဘရောက်ဇာက မေးမည်။
-}
 
 browser.copy.stepextensionsleft = ဘယ်ဘက်ရှိ Extensions အောက်တွင် solstone ကို ရွေးပါ။
 
@@ -398,8 +382,6 @@ browser.extension.everysiteoffincluding = တစ်ခုချင်း ထည�
 
 browser.extension.everywebsiteincludingones = ဘရောက်ဇာက ခွင့်ပြုပြီးလျှင် နောက်မှ ကြည့်မည့် ဝဘ်ဆိုက်များအပါအဝင် ဝဘ်ဆိုက်အားလုံး။ ဝဘ်ဆိုက်များကို ချန်ထားနိုင်သည်။
 
-browser.extension.extensionsbuttonsafaris = Safari ၏ လိပ်စာဘားရှိ အက်ပ်တိုးချဲ့ချက်များ ခလုတ်
-
 browser.extension.extensiontakesnothingfrom = ဤအက်ပ်တိုးချဲ့ချက်က သီးသန့်ဝင်းဒိုးများမှ ဘာကိုမျှ လက်မခံပါ။
 
 browser.extension.extensiontakesonlysites = ဤအက်ပ်တိုးချဲ့ချက်က ထည့်ထားသည့် ဝဘ်ဆိုက်များကိုသာ လက်ခံပြီး အားလုံး ဂျာနယ်ထဲ ဝင်သည်။
@@ -407,8 +389,6 @@ browser.extension.extensiontakesonlysites = ဤအက်ပ်တိုးချ
 browser.extension.onlysitesallowopen = ခွင့်ပြုထားသည့် ဝဘ်ဆိုက်များသာ။ ဝဘ်ဆိုက်တစ်ခုကို ဖွင့်ပါ။ ဘရောက်ဇာ၏ ကိရိယာဘား သို့မဟုတ် အက်ပ်တိုးချဲ့ချက်များ မီနူးမှ solstone ကို ဖွင့်ပြီး "ဤဝဘ်ဆိုက် ထည့်" ကို ရွေးပါ။
 
 browser.extension.onlysitessafarialready = Safari က ခွင့်ပြုထားပြီးသား ဝဘ်ဆိုက်များသာ ဖွင့်ထားသည်။ ဝဘ်ဆိုက်အားလုံး မျှဝေရန်—
-
-browser.extension.safarispagemenu = Safari ၏ စာမျက်နှာ မီနူး
 
 browser.extension.safaristillisnt = Safari က ဝဘ်ဆိုက်အားလုံးကို ခွင့်မပြုသေးပါ။ All Websites (သို့မဟုတ် Other Websites) ကို Allow သို့ သတ်မှတ်ပါ။
 

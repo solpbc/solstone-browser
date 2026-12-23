@@ -20,6 +20,8 @@ Notable changes to the extension. The version is `manifest.json`'s `version`;
 - in settings, when starting on every site fails, the status card now shows `try again`, and the sites section no longer says every site is on.
 - when the extension can't read its status, settings now shows `status unavailable` instead of `looking for the solstone app on this computer…`, and the popup shows `status unavailable` instead of telling you to get the solstone app.
 - in settings in Safari, `check again` now checks for both `http` and `https` access before reporting every site is allowed.
+- in languages other than English, the set-up step for your first site is no longer in English, and the line you see after declining a permission no longer has a menu's name dropped into it.
+- in languages other than English, the popup's `every site · 1 left out` can now read right when you leave out one site.
 
 ## [0.5.11] (2026-12-13)
 

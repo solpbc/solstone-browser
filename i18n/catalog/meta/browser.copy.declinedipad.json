@@ -1,0 +1,16 @@
+{
+  "description": "Shown after the owner says no when the browser asks to allow every website. Safari on iPad.",
+  "context": "the solstone extension, speaking to the owner, in the popup and settings. on iPad, Safari has a button for extensions in its address bar. 'add this site' is the popup button browser.chrome.addthissite: use that message's wording.",
+  "surfaces": [
+    "extension"
+  ],
+  "bundles": [
+    "browser"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 304,
+  "source_revision": "2567c53b99ec2e7bc4d1d47877d3aa1865e2bf08aee32b2806a5fb0902326e96",
+  "risk": "routine",
+  "auto_merge": true
+}

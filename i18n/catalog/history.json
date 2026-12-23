@@ -846,8 +846,8 @@
       "resource": "m62726f777365722e636f70792e62726f777365726d656e75",
       "namespace": "browser.copy",
       "owner": "browser",
-      "tombstone": false,
-      "replacement": null,
+      "tombstone": true,
+      "replacement": "browser.copy.declineddesktop",
       "format_intent": "text",
       "arguments": [],
       "protected_slots": [],
@@ -961,6 +961,61 @@
     {
       "id": "browser.copy.couldntstart",
       "resource": "m62726f777365722e636f70792e636f756c646e747374617274",
+      "namespace": "browser.copy",
+      "owner": "browser",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "browser.copy.declineddesktop",
+      "resource": "m62726f777365722e636f70792e6465636c696e65646465736b746f70",
+      "namespace": "browser.copy",
+      "owner": "browser",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "enum",
+      "arguments": [
+        {
+          "name": "browser",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "browser",
+        "type": "string",
+        "enum_values": [
+          "firefox",
+          "edge",
+          "chrome",
+          "safari",
+          "other"
+        ],
+        "enum_default": "other"
+      }
+    },
+    {
+      "id": "browser.copy.declinedipad",
+      "resource": "m62726f777365722e636f70792e6465636c696e656469706164",
+      "namespace": "browser.copy",
+      "owner": "browser",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "browser.copy.declinediphone",
+      "resource": "m62726f777365722e636f70792e6465636c696e65646970686f6e65",
       "namespace": "browser.copy",
       "owner": "browser",
       "tombstone": false,
@@ -1188,12 +1243,37 @@
       "selector": null
     },
     {
-      "id": "browser.copy.everysiteleftout",
-      "resource": "m62726f777365722e636f70792e6576657279736974656c6566746f7574",
+      "id": "browser.copy.everysiteexcluded",
+      "resource": "m62726f777365722e636f70792e6576657279736974656578636c75646564",
       "namespace": "browser.copy",
       "owner": "browser",
       "tombstone": false,
       "replacement": null,
+      "format_intent": "cardinal",
+      "arguments": [
+        {
+          "name": "count",
+          "type": "cardinal",
+          "numeric_style": "ungrouped",
+          "min": 0.0,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "count",
+        "type": "cardinal",
+        "enum_values": [],
+        "enum_default": null
+      }
+    },
+    {
+      "id": "browser.copy.everysiteleftout",
+      "resource": "m62726f777365722e636f70792e6576657279736974656c6566746f7574",
+      "namespace": "browser.copy",
+      "owner": "browser",
+      "tombstone": true,
+      "replacement": "browser.copy.everysiteexcluded",
       "format_intent": "text",
       "arguments": [
         {
@@ -1757,8 +1837,8 @@
       "resource": "m62726f777365722e636f70792e7065726d697373696f6e6465636c696e65646f6e6c797468657369746573",
       "namespace": "browser.copy",
       "owner": "browser",
-      "tombstone": false,
-      "replacement": null,
+      "tombstone": true,
+      "replacement": "browser.copy.declineddesktop",
       "format_intent": "text",
       "arguments": [
         {
@@ -1991,8 +2071,8 @@
       "resource": "m62726f777365722e636f70792e73686172696e676578636c75646564",
       "namespace": "browser.copy",
       "owner": "browser",
-      "tombstone": false,
-      "replacement": null,
+      "tombstone": true,
+      "replacement": "browser.copy.everysiteexcluded",
       "format_intent": "text",
       "arguments": [
         {
@@ -2183,6 +2263,37 @@
       "resource": "m62726f777365722e636f70792e7374657033626f6479",
       "namespace": "browser.copy",
       "owner": "browser",
+      "tombstone": true,
+      "replacement": "browser.copy.step3desktop",
+      "format_intent": "enum",
+      "arguments": [
+        {
+          "name": "browser",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "browser",
+        "type": "string",
+        "enum_values": [
+          "firefox",
+          "edge",
+          "chrome",
+          "safari",
+          "other"
+        ],
+        "enum_default": "other"
+      }
+    },
+    {
+      "id": "browser.copy.step3desktop",
+      "resource": "m62726f777365722e636f70792e73746570336465736b746f70",
+      "namespace": "browser.copy",
+      "owner": "browser",
       "tombstone": false,
       "replacement": null,
       "format_intent": "enum",
@@ -2208,6 +2319,30 @@
         ],
         "enum_default": "other"
       }
+    },
+    {
+      "id": "browser.copy.step3ipad",
+      "resource": "m62726f777365722e636f70792e737465703369706164",
+      "namespace": "browser.copy",
+      "owner": "browser",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
+    },
+    {
+      "id": "browser.copy.step3iphone",
+      "resource": "m62726f777365722e636f70792e73746570336970686f6e65",
+      "namespace": "browser.copy",
+      "owner": "browser",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "text",
+      "arguments": [],
+      "protected_slots": [],
+      "selector": null
     },
     {
       "id": "browser.copy.stepextensionsleft",
@@ -2518,8 +2653,8 @@
       "resource": "m62726f777365722e657874656e73696f6e2e657874656e73696f6e73627574746f6e73616661726973",
       "namespace": "browser.extension",
       "owner": "browser",
-      "tombstone": false,
-      "replacement": null,
+      "tombstone": true,
+      "replacement": "browser.copy.declinedipad",
       "format_intent": "text",
       "arguments": [],
       "protected_slots": [],
@@ -2578,8 +2713,8 @@
       "resource": "m62726f777365722e657874656e73696f6e2e73616661726973706167656d656e75",
       "namespace": "browser.extension",
       "owner": "browser",
-      "tombstone": false,
-      "replacement": null,
+      "tombstone": true,
+      "replacement": "browser.copy.declinediphone",
       "format_intent": "text",
       "arguments": [],
       "protected_slots": [],

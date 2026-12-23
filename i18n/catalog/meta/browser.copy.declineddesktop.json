@@ -1,0 +1,33 @@
+{
+  "description": "Shown after the owner says no when the browser asks to allow every website. Browsers on a computer.",
+  "context": "the solstone extension, speaking to the owner, in the popup and settings. each branch is a whole sentence with the browser's name written in it. the other branch is for a browser the extension doesn't recognize, so it says 'your browser' in ordinary words. 'add this site' is the popup button browser.chrome.addthissite: use that message's wording.",
+  "surfaces": [
+    "extension"
+  ],
+  "bundles": [
+    "browser"
+  ],
+  "arguments": [
+    {
+      "name": "browser",
+      "type": "string"
+    }
+  ],
+  "format_intent": "enum",
+  "max_length": 304,
+  "source_revision": "a2663a4c0271f1e01399fd36de29b4eeffd55a5f704904fabd4fdf27c30e99f1",
+  "risk": "routine",
+  "auto_merge": true,
+  "selector": {
+    "name": "browser",
+    "type": "string",
+    "enum_values": [
+      "firefox",
+      "edge",
+      "chrome",
+      "safari",
+      "other"
+    ],
+    "enum_default": "other"
+  }
+}

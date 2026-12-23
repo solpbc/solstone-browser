@@ -115,8 +115,6 @@ browser.copy.appleftoutunreadable = solstone ఎక్స్‌టెన్ష�
 
 browser.copy.apponlyleftout = solstone యాప్‌లో మినహాయించబడింది
 
-browser.copy.browsermenu = మీ బ్రౌజర్ టూల్‌బార్ లేదా ఎక్స్‌టెన్షన్‌ల మెనూ
-
 browser.copy.browsername = { $brand ->
     [firefox] Firefox
     [edge] Edge
@@ -192,8 +190,6 @@ browser.copy.disclosurerest = మీ బ్రౌజర్‌లో మీరు
     - ట్యాబ్ ముందుందా, దాని విండోపై ఫోకస్ ఉందా, ఆడియో లేదా వీడియో ప్లే అయిందా, పేజీ భాష, బ్రౌజర్, ట్యాబ్ తెరిచి ఉన్న వ్యవధి
     - ఈమెయిల్ లేదా చాట్ సైట్‌లో మీ సందేశాలు
     - మీరు టైప్ చేసి పంపని కొన్ని పదాలు, సైట్ చూపించిన ఏదైనా, ఈమెయిల్‌లోని కోడ్‌లా మీరు రహస్యంగా భావించేది కూడా{ $blank }పిక్సెల్‌లు, ముడి HTML ఎప్పుడూ స్వీకరించదు. మీరు మినహాయించిన సైట్‌లను స్వీకరించదు, కానీ వాటి పేజీల్లో కనిపించే ఇతర సైట్‌లను స్వీకరిస్తుంది.{ $blank }అనలిటిక్స్ లేదు. టెలిమెట్రీ లేదు. తయారీదారుతో ఆటోమేటిక్ సంప్రదింపులు లేవు. ఎవరినీ లెక్కించదు.
-
-browser.copy.everysiteleftout = ప్రతి సైట్ · { $value1 } మినహాయించబడింది
 
 browser.copy.extensionleftout = solstone ఎక్స్‌టెన్షన్ దీన్ని మినహాయిస్తుంది.
 
@@ -276,8 +272,6 @@ browser.copy.nowallowseverywebsiteevery = { $value1 } ఇప్పుడు ప�
 
 browser.copy.onlythesitesalreadyallows = { $value1 } ఇప్పటికే అనుమతించే సైట్‌లు మాత్రమే ఆన్ అయి ఉన్నాయి.
 
-browser.copy.permissiondeclinedonlythesites = అనుమతి ఇవ్వలేదు. { $value1 } ఇప్పటికే అనుమతించిన సైట్‌లు మాత్రమే ఆన్‌లో ఉన్నాయి. సైట్‌ను చేర్చాలంటే దాన్ని తెరవండి. { $value2 } నుంచి solstone తెరిచి "ఈ సైట్‌ను చేర్చండి" ఎంచుకోండి.
-
 browser.copy.permissionschanged = { $browser ->
     [firefox] సేవ్ చేస్తుండగా Firefox అనుమతులు మారాయి. మళ్ళీ ప్రయత్నించండి.
     [edge] సేవ్ చేస్తుండగా Edge అనుమతులు మారాయి. మళ్ళీ ప్రయత్నించండి.
@@ -317,8 +311,6 @@ browser.copy.sharingallcount = { $count ->
 
 browser.copy.sharingevery = ప్రతి సైట్
 
-browser.copy.sharingexcluded = ప్రతి సైట్ · { $count } మినహాయించబడింది
-
 browser.copy.sheettitle = { $scope ->
    *[exact] { $host } చేర్చాలా?
     [whole] { $host } సైట్‌లు మరియు పేజీలన్నీ చేర్చాలా?
@@ -347,14 +339,6 @@ browser.copy.step1openapp = { $place ->
 }
 
 browser.copy.step2pending = పై అడుగు పూర్తయిన తర్వాత మీరు దీన్ని అంగీకరిస్తారు.
-
-browser.copy.step3body = { $browser ->
-    [firefox] Firefox దీన్ని అనుమతించమని మిమ్మల్ని అడుగుతుంది.
-    [edge] Edge దీన్ని అనుమతించమని మిమ్మల్ని అడుగుతుంది.
-    [chrome] Chrome దీన్ని అనుమతించమని మిమ్మల్ని అడుగుతుంది.
-    [safari] Safari దీన్ని అనుమతించమని మిమ్మల్ని అడుగుతుంది.
-   *[other] మీ బ్రౌజర్ దీన్ని అనుమతించమని మిమ్మల్ని అడుగుతుంది.
-}
 
 browser.copy.stepextensionsleft = ఎడమవైపు ఎక్స్‌టెన్షన్‌లలో solstone ఎంచుకోండి.
 
@@ -403,8 +387,6 @@ browser.extension.everysiteoffincluding = మీరు ఒక్కొక్క�
 
 browser.extension.everywebsiteincludingones = మీ బ్రౌజర్ అనుమతించాక, మీరు తర్వాత వెళ్లేవాటితో సహా, ప్రతి వెబ్‌సైట్. సైట్‌లను మినహాయించవచ్చు.
 
-browser.extension.extensionsbuttonsafaris = Safari చిరునామా బార్‌లో ఎక్స్‌టెన్షన్‌ల బటన్
-
 browser.extension.extensiontakesnothingfrom = ఈ ఎక్స్‌టెన్షన్ అంతరంగిక విండోల నుంచి ఏదీ స్వీకరించదు.
 
 browser.extension.extensiontakesonlysites = ఈ ఎక్స్‌టెన్షన్ మీరు చేర్చిన సైట్‌లను మాత్రమే స్వీకరిస్తుంది, అంతా మీ జర్నల్‌లోకి వెళ్తుంది.
@@ -412,8 +394,6 @@ browser.extension.extensiontakesonlysites = ఈ ఎక్స్‌టెన్�
 browser.extension.onlysitesallowopen = మీరు అనుమతించే సైట్‌లు మాత్రమే. ఒక సైట్‌ను తెరవండి, మీ బ్రౌజర్ టూల్‌బార్ లేదా ఎక్స్‌టెన్షన్‌ల మెనూ నుండి solstone తెరవండి, ఈ సైట్‌ను చేర్చండి ఎంచుకోండి.
 
 browser.extension.onlysitessafarialready = Safari ఇప్పటికే అనుమతించే సైట్‌లు మాత్రమే ఆన్ అయి ఉన్నాయి. ప్రతి సైట్‌ను పంచుకోవడానికి:
-
-browser.extension.safarispagemenu = Safari పేజీ మెన్యూ
 
 browser.extension.safaristillisnt = Safari ఇంకా అన్ని సైట్‌లను అనుమతించదు. "అన్ని వెబ్‌సైట్‌లు" లేదా "ఇతర వెబ్‌సైట్‌లు"లో "అనుమతించండి" ఎంచుకోండి.
 

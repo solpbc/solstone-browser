@@ -1,0 +1,16 @@
+{
+  "description": "Shown after the owner says no when the browser asks to allow every website. Safari on iPhone.",
+  "context": "the solstone extension, speaking to the owner, in the popup and settings. 'Safari's page menu' is the menu where Safari on iPhone lists extensions. 'add this site' is the popup button browser.chrome.addthissite: use that message's wording.",
+  "surfaces": [
+    "extension"
+  ],
+  "bundles": [
+    "browser"
+  ],
+  "arguments": [],
+  "format_intent": "text",
+  "max_length": 304,
+  "source_revision": "196755c902190ae11f452bdb7faf51a21b882e26e35594b69bf9ad31bc78c26a",
+  "risk": "routine",
+  "auto_merge": true
+}

@@ -12,6 +12,7 @@ Notable changes to the extension. The version is `manifest.json`'s `version`;
 
 ### Fixed
 
+- in German, the text about what the extension takes in now says it includes text you'd see by scrolling, and it all goes into your journal. before, it read as text taken in only while you scroll.
 - in Safari on a mac, the toolbar icon no longer stays on connecting after you turn the extension on.
 - on iphone and ipad, when Safari pages have waited more than a week, the popup asks you to open the solstone app to check on them instead of saying they go into your journal.
 - on iphone and ipad, when storage is full and nothing new is being taken in, the popup no longer shows `no room for more right now` twice.
@@ -26,7 +27,6 @@ Notable changes to the extension. The version is `manifest.json`'s `version`;
 - in settings in Safari, `check again` now checks for both `http` and `https` access before reporting every site is allowed.
 - in languages other than English, the set-up step for your first site is no longer in English, and the line you see after declining a permission now reads as one natural sentence.
 - in languages other than English, the popup's `every site · 1 left out` now reads right when you leave out one site.
-- in German, the text about what the extension takes in now says it includes text you'd see by scrolling, and it all goes into your journal. before, it read as text taken in only while you scroll.
 - on a computer, in German, the help for adding a site no longer reads as if you're sharing pages with that site. they go into your journal.
 
 ## [0.5.11] (2026-12-13)

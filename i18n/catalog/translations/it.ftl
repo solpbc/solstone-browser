@@ -791,7 +791,7 @@ browser.copy.declineddesktop = { $browser ->
 
 browser.copy.declinedipad = permesso rifiutato. sono attivi solo i siti che Safari già consente. per aggiungere un sito, aprilo, apri solstone dal pulsante delle estensioni nella barra degli indirizzi di Safari e scegli aggiungi questo sito.
 
-browser.copy.declinediphone = permesso rifiutato. sono attivi solo i siti che Safari già consente. per aggiungere un sito, aprilo, apri solstone dal menu pagina di Safari e scegli aggiungi questo sito.
+browser.copy.declinediphone = permesso rifiutato. sono attivi solo i siti che Safari già consente. per aggiungere un sito, aprilo, apri solstone dal menu della pagina di Safari e scegli aggiungi questo sito.
 
 browser.copy.everysiteexcluded = { $count ->
     [one] ogni sito · { $count } lasciato fuori
@@ -809,4 +809,4 @@ browser.copy.step3desktop = { $browser ->
 
 browser.copy.step3ipad = apri un sito che vuoi condividere, apri solstone dal pulsante delle estensioni nella barra degli indirizzi di Safari e scegli aggiungi questo sito. Safari ti chiederà di consentirlo.
 
-browser.copy.step3iphone = apri un sito che vuoi condividere, apri solstone dal menu pagina di Safari e scegli aggiungi questo sito. Safari ti chiederà di consentirlo.
+browser.copy.step3iphone = apri un sito che vuoi condividere, apri solstone dal menu della pagina di Safari e scegli aggiungi questo sito. Safari ti chiederà di consentirlo.

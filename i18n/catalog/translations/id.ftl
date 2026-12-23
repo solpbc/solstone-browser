@@ -35,18 +35,18 @@ browser.chrome.inyourbrowser = di browser Anda
 browser.chrome.itgoesto = masuk ke
 
 browser.copy.accessdeniedhelp = { $surface ->
-   *[safari-desktop] untuk menyertakannya, atur ke Allow di pengaturan situs web Safari untuk solstone.
-    [safari-mobile] untuk menyertakannya, atur ke Allow di Pengaturan, di bawah Apps, Safari, Extensions, solstone.
+   *[safari-desktop] untuk menyertakannya, atur ke Izinkan di pengaturan situs web Safari untuk solstone.
+    [safari-mobile] untuk menyertakannya, atur ke Izinkan di Pengaturan, di bawah App, Safari, Ekstensi, solstone.
 }
 
 browser.copy.accessgrantedjoin = { $granted }
 
 browser.copy.accessgrantednote = { $surface ->
-   *[safari-desktop] situs yang diatur ke Deny di pengaturan situs web Safari tetap nonaktif.
-    [safari-mobile] di Pengaturan, di bawah Apps, Safari, Extensions, solstone, situs yang diatur ke Deny tetap nonaktif.
+   *[safari-desktop] situs yang diatur ke Tolak di pengaturan situs web Safari tetap nonaktif.
+    [safari-mobile] di Pengaturan, di bawah App, Safari, Ekstensi, solstone, situs yang diatur ke Tolak tetap nonaktif.
 }
 
-browser.copy.addblockedbelow = Safari tidak akan menanyakan tentang { $arg1 } selama masih mengizinkan { $under }. untuk menambahkan { $arg3 }, atur ke Allow di pengaturan situs web Safari.
+browser.copy.addblockedbelow = Safari tidak akan menanyakan tentang { $arg1 } selama masih mengizinkan { $under }. untuk menambahkan { $arg3 }, atur ke Izinkan di pengaturan situs web Safari.
 
 browser.copy.adddenied = izin ditolak. tidak ada yang ditambahkan.
 
@@ -102,7 +102,7 @@ browser.copy.allowsthesolstoneextensionon2 = { $value1 } mengizinkan ekstensi so
 
 browser.copy.allsitesandpagesare = semua situs dan halaman { $value1 } tidak lagi dikecualikan.
 
-browser.copy.alreadyallowseverywebsiteso = { $value1 } sudah mengizinkan setiap situs web, jadi menyetujui berarti membagikan setiap situs. untuk memilih situs satu per satu, ubah terlebih dahulu di { $value2 }.
+browser.copy.alreadyallowseverywebsiteso = { $value1 } sudah mengizinkan setiap situs web, jadi menyetujui berarti membagikan setiap situs. untuk memilih situs satu per satu, ubah hal itu terlebih dahulu di { $value2 }.
 
 browser.copy.appleftoutaway = aplikasi solstone juga mengecualikannya.
 
@@ -153,8 +153,8 @@ browser.copy.declinedipad = izin ditolak. hanya situs yang sudah diizinkan Safar
 browser.copy.declinediphone = izin ditolak. hanya situs yang sudah diizinkan Safari yang aktif. untuk menambahkan situs, buka situsnya, buka solstone dari menu halaman Safari, lalu pilih tambahkan situs ini.
 
 browser.copy.deniednote = { $surface ->
-   *[safari-desktop] untuk menyertakannya, atur ke Allow di pengaturan situs web Safari.
-    [safari-mobile] untuk menyertakannya, atur ke Allow di Pengaturan, di bawah Apps, Safari, Extensions, solstone.
+   *[safari-desktop] untuk menyertakannya, atur ke Izinkan di pengaturan situs web Safari.
+    [safari-mobile] untuk menyertakannya, atur ke Izinkan di Pengaturan, di bawah App, Safari, Ekstensi, solstone.
 }
 
 browser.copy.deniedtitle = { $browser ->
@@ -178,9 +178,9 @@ browser.copy.desktopactivityon = ekstensi solstone tidak menerima situs ini. akt
 browser.copy.desktopscreenon = ekstensi solstone tidak menerima situs ini. layar Anda tetap masuk ke jurnal Anda.
 
 browser.copy.disclosure = { $place ->
-   *[computer] tujuannya: tidak ada yang keluar dari browser ini kecuali ke aplikasi solstone di komputer ini. dari sana semuanya masuk ke jurnal Anda melalui koneksi yang sudah digunakan aplikasi solstone.
-    [iphone] tujuannya: tidak ada yang keluar dari browser ini kecuali ke aplikasi solstone di iPhone ini. dari sana semuanya masuk ke jurnal Anda melalui koneksi yang sudah digunakan aplikasi solstone. ekstensi solstone tetap menerima situs yang Anda izinkan saat aplikasi solstone ditutup. apa yang diterima menunggu di iPhone ini dan masuk ke jurnal Anda saat Anda membuka aplikasi solstone berikutnya.
-    [ipad] tujuannya: tidak ada yang keluar dari browser ini kecuali ke aplikasi solstone di iPad ini. dari sana semuanya masuk ke jurnal Anda melalui koneksi yang sudah digunakan aplikasi solstone. ekstensi solstone tetap menerima situs yang Anda izinkan saat aplikasi solstone ditutup. apa yang diterima menunggu di iPad ini dan masuk ke jurnal Anda saat Anda membuka aplikasi solstone berikutnya.
+   *[computer] ke mana perginya: tidak ada yang keluar dari browser ini kecuali ke aplikasi solstone di komputer ini. dari sana semuanya masuk ke jurnal Anda melalui koneksi yang sudah digunakan aplikasi solstone.
+    [iphone] ke mana perginya: tidak ada yang keluar dari browser ini kecuali ke aplikasi solstone di iPhone ini. dari sana semuanya masuk ke jurnal Anda melalui koneksi yang sudah digunakan aplikasi solstone. ekstensi solstone tetap menerima situs yang Anda izinkan saat aplikasi solstone ditutup. apa yang diterima menunggu di iPhone ini dan masuk ke jurnal Anda saat Anda membuka aplikasi solstone berikutnya.
+    [ipad] ke mana perginya: tidak ada yang keluar dari browser ini kecuali ke aplikasi solstone di iPad ini. dari sana semuanya masuk ke jurnal Anda melalui koneksi yang sudah digunakan aplikasi solstone. ekstensi solstone tetap menerima situs yang Anda izinkan saat aplikasi solstone ditutup. apa yang diterima menunggu di iPad ini dan masuk ke jurnal Anda saat Anda membuka aplikasi solstone berikutnya.
 }
 
 browser.copy.disclosurepause = { $surface ->
@@ -193,12 +193,12 @@ browser.copy.disclosureprivate = { $surface ->
     [mobile] ekstensi solstone tidak menerima apa pun dari penjelajahan pribadi, bahkan saat Safari mengizinkannya berjalan di sana. hal itu hanya berlaku untuk ekstensi ini.
 }
 
-browser.copy.disclosurerest = situs yang Anda izinkan di browser Anda adalah situs yang diterima ekstensi solstone, dan itu dapat berupa setiap situs. di situs tersebut, ekstensi menerima teks halaman dan tata letak kasarnya setiap kali tab terbuka, dan semuanya masuk ke jurnal Anda:
+browser.copy.disclosurerest = situs yang Anda izinkan di browser Anda adalah situs yang diterima ekstensi solstone, dan itu dapat mencakup setiap situs. di situs tersebut, ekstensi menerima teks halaman dan tata letak kasarnya setiap kali tab terbuka, dan semuanya masuk ke jurnal Anda:
     - teks yang dapat dilihat, teks yang terlihat saat menggulir, teks di tab latar belakang, beberapa label yang disediakan halaman untuk pembaca layar dan tooltip, serta teks yang dimiliki halaman tetapi tidak ditampilkan
-    - alamat setiap halaman, tanpa apa pun setelah ? atau #, judulnya, waktu Anda membukanya, dan situs tujuan tautan di dalamnya
-    - apakah tab berada di depan, apakah jendelanya fokus, apakah audio atau video sedang diputar, bahasa halaman, browser yang digunakan, dan berapa lama tab sudah terbuka
+    - alamat setiap halaman, tanpa apa pun setelah ? atau #, judulnya, kapan Anda berada di halaman itu, dan situs tujuan tautan di dalamnya
+    - apakah tab berada di depan, apakah jendelanya mendapat fokus, apakah audio atau video sedang diputar, bahasa halaman, browser yang digunakan, dan berapa lama tab sudah terbuka
     - di situs email atau obrolan, pesan Anda
-    - beberapa kata yang sudah Anda ketik tetapi belum dikirim, dan apa pun yang ditampilkan situs, bahkan sesuatu yang Anda anggap rahasia, seperti kode dalam email{ $blank }tidak pernah piksel. tidak pernah HTML mentah. situs yang Anda kecualikan tidak diterima, tetapi situs lain yang ditampilkan di dalam halaman tersebut tetap diterima.{ $blank }tanpa analitik. tanpa telemetri. tidak menghubungi pembuatnya. tidak ada yang dihitung.
+    - beberapa kata yang sudah Anda ketik tetapi belum dikirim, dan apa pun yang ditampilkan situs, bahkan sesuatu yang Anda anggap rahasia, seperti kode dalam email{ $blank }piksel tidak pernah diterima. HTML mentah tidak pernah diterima. situs yang Anda kecualikan tidak diterima, tetapi situs lain yang ditampilkan di dalam halaman tersebut tetap diterima.{ $blank }tanpa analitik. tanpa telemetri. tidak menghubungi pembuatnya. tidak ada orang yang dihitung.
 
 browser.copy.everysiteexcluded = { $count ->
    *[other] setiap situs · { $count } dikecualikan
@@ -224,9 +224,9 @@ browser.copy.failpage = halaman dari situs ini tidak dapat disimpan
 
 browser.copy.failpageretry = halaman dari situs ini tidak dapat disimpan. ekstensi mencoba lagi saat halaman berubah.
 
-browser.copy.failrestartsite = tidak dapat mulai di situs ini. keluarkan lalu tambahkan lagi.
+browser.copy.failrestartsite = tidak dapat mulai di situs ini. keluarkan situs ini lalu tambahkan lagi.
 
-browser.copy.failsave = tidak dapat menyimpan. coba lagi.
+browser.copy.failsave = tidak dapat menyimpannya. coba lagi.
 
 browser.copy.failsetupfirst = selesaikan penyiapan terlebih dahulu.
 
@@ -248,7 +248,7 @@ browser.copy.isntallowingeverywebsite = { $value1 } tidak mengizinkan setiap sit
 
 browser.copy.leaveouthelp = mengecualikan bank.com akan mengecualikan semua situs dan halaman bank.com, seperti www.bank.com dan login.bank.com, bahkan di dalam halaman lain. situs lain yang ditampilkan di dalam halamannya tetap dibagikan, kecuali Anda mengecualikannya juga.
 
-browser.copy.leaveoutneedsaccess = untuk mengecualikan situs, izinkan Accessibility di pengaturan aplikasi solstone.
+browser.copy.leaveoutneedsaccess = untuk mengecualikan situs, izinkan Aksesibilitas di pengaturan aplikasi solstone.
 
 browser.copy.leaveoutnote = { $scope ->
    *[exact] mengecualikannya mencakup { $host }. situs lain yang ditampilkan di dalam halamannya tetap dibagikan.
@@ -363,15 +363,15 @@ browser.copy.step3ipad = buka situs yang ingin dibagikan, buka solstone dari tom
 
 browser.copy.step3iphone = buka situs yang ingin dibagikan, buka solstone dari menu halaman Safari, lalu pilih tambahkan situs ini. Safari akan meminta izin Anda.
 
-browser.copy.stepextensionsleft = di bawah Extensions di sebelah kiri, pilih solstone.
+browser.copy.stepextensionsleft = di bawah Ekstensi di sebelah kiri, pilih solstone.
 
-browser.copy.stepforother = atur For other websites ke Allow.
+browser.copy.stepforother = atur Untuk situs web lainnya ke Izinkan.
 
-browser.copy.stepotherwebsites = atur For other websites ke Allow.
+browser.copy.stepotherwebsites = atur Untuk situs web lainnya ke Izinkan.
 
-browser.copy.stepsafariwebsites = di Safari, pilih Safari › Pengaturan, lalu Websites.
+browser.copy.stepsafariwebsites = di Safari, pilih Safari › Pengaturan, lalu Situs Web.
 
-browser.copy.stepsettingsapps = di Pengaturan, buka Apps, lalu Safari, lalu Extensions, lalu solstone.
+browser.copy.stepsettingsapps = di Pengaturan, buka App, lalu Safari, lalu Ekstensi, lalu solstone.
 
 browser.copy.stillallowseverywebsite = { $value1 } masih mengizinkan setiap situs web.
 
@@ -384,23 +384,23 @@ browser.copy.truncation = sebagian dari apa yang Anda bagikan di situs ini terla
 browser.copy.tryagain = coba lagi
 
 browser.copy.unknownnote = { $surface ->
-   *[safari-desktop] jika diatur ke Deny di pengaturan situs web Safari, situs tidak diterima.
-    [safari-mobile] jika diatur ke Deny di Pengaturan, di bawah Apps, Safari, Extensions, solstone, situs tidak diterima.
+   *[safari-desktop] jika diatur ke Tolak di pengaturan situs web Safari, situs tidak diterima.
+    [safari-mobile] jika diatur ke Tolak di Pengaturan, di bawah App, Safari, Ekstensi, solstone, situs tidak diterima.
 }
 
 browser.copy.unknownstate = ekstensi ini tidak dapat menjangkau halaman ini
 
 browser.copy.warm1 = selamat datang di solstone.
 
-browser.copy.warm2 = aplikasi solstone menerima apa yang Anda bagikan, dan semuanya masuk ke jurnal Anda.
+browser.copy.warm2 = aplikasi solstone menerima apa yang Anda bagikan dengannya, dan semuanya masuk ke jurnal Anda.
 
 browser.copy.warm3 = jurnal Anda selalu pribadi, hanya milik Anda.
 
 browser.extension.addingsitecoversevery = menambahkan situs mencakup semua situs dan halaman di bawahnya.
 
-browser.extension.clearedextensionsstorage = Anda menghapus penyimpanan ekstensi ini, sehingga dijeda, dan situs yang sebelumnya dikecualikan tidak lagi dikecualikan. saat Anda melanjutkan, setiap situs yang diizinkan Safari masuk ke jurnal Anda.
+browser.extension.clearedextensionsstorage = Anda menghapus penyimpanan ekstensi ini, sehingga ekstensi dijeda, dan situs yang sebelumnya dikecualikan tidak lagi dikecualikan. saat Anda melanjutkannya, setiap situs yang diizinkan Safari masuk ke jurnal Anda.
 
-browser.extension.clearedextensionsstorage2 = Anda menghapus penyimpanan ekstensi ini, sehingga dijeda. saat Anda melanjutkan, setiap situs yang diizinkan Safari masuk ke jurnal Anda, kecuali yang Anda kecualikan di aplikasi solstone.
+browser.extension.clearedextensionsstorage2 = Anda menghapus penyimpanan ekstensi ini, sehingga ekstensi dijeda. saat Anda melanjutkannya, setiap situs yang diizinkan Safari masuk ke jurnal Anda, kecuali yang Anda kecualikan di aplikasi solstone.
 
 browser.extension.enterwebsiteaddresslike = masukkan alamat situs web, seperti bank.com.
 
@@ -418,11 +418,11 @@ browser.extension.onlysitesallowopen = hanya situs yang Anda izinkan. buka situs
 
 browser.extension.onlysitessafarialready = hanya situs yang sudah diizinkan Safari yang aktif. untuk membagikan setiap situs:
 
-browser.extension.safaristillisnt = Safari masih belum mengizinkan setiap situs web. atur All Websites (atau Other Websites) ke Allow.
+browser.extension.safaristillisnt = Safari masih belum mengizinkan setiap situs web. atur Semua Situs Web (atau Situs Web Lainnya) ke Izinkan.
 
-browser.extension.safaristillisnt2 = Safari masih belum mengizinkan setiap situs web. atur For other websites ke Allow.
+browser.extension.safaristillisnt2 = Safari masih belum mengizinkan setiap situs web. atur Untuk situs web lainnya ke Izinkan.
 
-browser.extension.setallwebsitesother = atur All Websites (atau Other Websites) ke Allow.
+browser.extension.setallwebsitesother = atur Semua Situs Web (atau Situs Web Lainnya) ke Izinkan.
 
 browser.extension.shareall = bagikan semuanya
 
@@ -430,15 +430,15 @@ browser.extension.sharethemtoo = bagikan juga
 
 browser.extension.sharingeverysiteincludes = membagikan setiap situs menyertakan pesan di situs email dan obrolan, serta kata yang sudah Anda ketik tetapi belum dikirim, dan semuanya masuk ke jurnal Anda.
 
-browser.extension.sitesetdenythere = situs yang diatur ke Deny di sana tetap nonaktif.
+browser.extension.sitesetdenythere = situs yang diatur ke Tolak di sana tetap nonaktif.
 
-browser.extension.solstoneextensionleavesout = ekstensi solstone mengecualikannya. aplikasi solstone tidak dapat mengecualikan situs web sebelum diberi izin Accessibility.
+browser.extension.solstoneextensionleavesout = ekstensi solstone mengecualikannya. aplikasi solstone tidak dapat mengecualikan situs web sebelum diberi izin Aksesibilitas.
 
 browser.extension.stopsharingeverysite = berhenti membagikan setiap situs
 
-browser.extension.stopsharingeverysite2 = untuk berhenti membagikan setiap situs, atur All Websites (atau Other Websites) ke Ask di Pengaturan, di bawah Apps, Safari, Extensions, solstone.
+browser.extension.stopsharingeverysite2 = untuk berhenti membagikan setiap situs, atur Semua Situs Web (atau Situs Web Lainnya) ke Tanya di Pengaturan, di bawah App, Safari, Ekstensi, solstone.
 
-browser.extension.stopsharingeverysite3 = untuk berhenti membagikan setiap situs, atur For other websites ke Ask di pengaturan situs web Safari.
+browser.extension.stopsharingeverysite3 = untuk berhenti membagikan setiap situs, atur Untuk situs web lainnya ke Tanya di pengaturan situs web Safari.
 
 browser.failure.raw = terjadi kesalahan: { $raw }
 
@@ -656,9 +656,9 @@ browser.status.keptfornow = { $place ->
 }
 
 browser.status.keptfornowreason = { $place ->
-   *[computer] apa yang Anda bagikan dari browser ini disimpan sementara di komputer ini. aplikasi solstone memiliki detailnya.
-    [iphone] apa yang Anda bagikan dari browser ini disimpan sementara di iPhone ini. aplikasi solstone memiliki detailnya.
-    [ipad] apa yang Anda bagikan dari browser ini disimpan sementara di iPad ini. aplikasi solstone memiliki detailnya.
+   *[computer] apa yang Anda bagikan dari browser ini disimpan sementara di komputer ini. detailnya ada di aplikasi solstone.
+    [iphone] apa yang Anda bagikan dari browser ini disimpan sementara di iPhone ini. detailnya ada di aplikasi solstone.
+    [ipad] apa yang Anda bagikan dari browser ini disimpan sementara di iPad ini. detailnya ada di aplikasi solstone.
 }
 
 browser.status.keptwaiting = { $place ->
@@ -667,9 +667,9 @@ browser.status.keptwaiting = { $place ->
     [ipad] disimpan di iPad ini, menunggu masuk ke jurnal Anda
 }
 
-browser.status.lastpages = halaman terakhir sudah mencapai jurnal Anda
+browser.status.lastpages = halaman terakhir sudah sampai di jurnal Anda
 
-browser.status.lostbrowsers = sebagian dari apa yang Anda bagikan dari browser Anda tidak dapat disimpan, sehingga tidak akan masuk ke jurnal Anda. aplikasi solstone memiliki detailnya.
+browser.status.lostbrowsers = sebagian dari apa yang Anda bagikan dari browser Anda tidak dapat disimpan, sehingga tidak akan masuk ke jurnal Anda. detailnya ada di aplikasi solstone.
 
 browser.status.lostthis = sebagian dari apa yang Anda bagikan dari browser ini tidak dapat disimpan, sehingga tidak akan masuk ke jurnal Anda.
 
@@ -687,15 +687,15 @@ browser.status.nothingwaiting = tidak ada yang menunggu masuk ke jurnal Anda
 
 browser.status.notpaired = { $place ->
    *[computer] pasangkan aplikasi solstone di komputer ini dengan jurnal Anda, lalu kembali ke sini.
-    [iphone] pasangkan aplikasi solstone di iPhone ini dengan jurnal Anda lalu konfirmasi tanda jurnal Anda, lalu kembali ke sini.
-    [ipad] pasangkan aplikasi solstone di iPad ini dengan jurnal Anda lalu konfirmasi tanda jurnal Anda, lalu kembali ke sini.
+    [iphone] pasangkan aplikasi solstone di iPhone ini dengan jurnal Anda dan konfirmasi tanda jurnal Anda, lalu kembali ke sini.
+    [ipad] pasangkan aplikasi solstone di iPad ini dengan jurnal Anda dan konfirmasi tanda jurnal Anda, lalu kembali ke sini.
 }
 
 browser.status.notpairedheadline = aplikasi solstone belum dipasangkan
 
 browser.status.notreaching = tidak terhubung ke jurnal Anda
 
-browser.status.nowordyet = belum ada kabar apakah sudah mencapai jurnal Anda
+browser.status.nowordyet = belum ada kabar apakah sudah sampai di jurnal Anda
 
 browser.status.openandadd = buka situs yang ingin dibagikan lalu pilih tambahkan situs ini.
 
@@ -720,7 +720,7 @@ browser.status.somecouldnt = beberapa halaman tidak dapat disimpan
 browser.status.stopleavinghostout = batalkan pengecualian { $value1 }
 
 browser.status.storefull = { $place ->
-   *[computer] ruang di komputer ini untuk halaman yang Anda bagikan dari browser sudah penuh. halaman baru diterima lagi setelah ada ruang. aplikasi solstone memiliki detailnya.
+   *[computer] ruang di komputer ini untuk halaman yang Anda bagikan dari browser sudah penuh. halaman baru diterima lagi setelah ada ruang. detailnya ada di aplikasi solstone.
     [iphone] ruang di iPhone ini untuk halaman Safari sudah penuh. buka aplikasi solstone untuk mengosongkan ruang.
     [ipad] ruang di iPad ini untuk halaman Safari sudah penuh. buka aplikasi solstone untuk mengosongkan ruang.
 }
@@ -762,9 +762,9 @@ browser.status.updatechecking = { $place ->
 browser.status.updateextension = perbarui ekstensi solstone
 
 browser.status.updatefirefoxmanual = { $place ->
-   *[computer] aplikasi solstone di komputer ini memerlukan versi ekstensi ini yang lebih baru. di Firefox, buka Add-ons and themes, lalu pilih Check for Updates dari menu roda gigi.
-    [iphone] aplikasi solstone di iPhone ini memerlukan versi ekstensi ini yang lebih baru. di Firefox, buka Add-ons and themes, lalu pilih Check for Updates dari menu roda gigi.
-    [ipad] aplikasi solstone di iPad ini memerlukan versi ekstensi ini yang lebih baru. di Firefox, buka Add-ons and themes, lalu pilih Check for Updates dari menu roda gigi.
+   *[computer] aplikasi solstone di komputer ini memerlukan versi ekstensi ini yang lebih baru. di Firefox, buka Pengaya dan tema, lalu pilih Periksa pembaruan dari menu roda gigi.
+    [iphone] aplikasi solstone di iPhone ini memerlukan versi ekstensi ini yang lebih baru. di Firefox, buka Pengaya dan tema, lalu pilih Periksa pembaruan dari menu roda gigi.
+    [ipad] aplikasi solstone di iPad ini memerlukan versi ekstensi ini yang lebih baru. di Firefox, buka Pengaya dan tema, lalu pilih Periksa pembaruan dari menu roda gigi.
 }
 
 browser.status.updatepending = { $place ->
@@ -776,13 +776,13 @@ browser.status.updatepending = { $place ->
 browser.status.updateready = pembaruan sudah siap.
 
 browser.status.updatesafarimanual = { $place ->
-   *[computer] aplikasi solstone di komputer ini memerlukan versi ekstensi ini yang lebih baru. di Safari, ekstensi ini menyertai aplikasi solstone, jadi perbarui aplikasi solstone.
-    [iphone] aplikasi solstone di iPhone ini memerlukan versi ekstensi ini yang lebih baru. di Safari, ekstensi ini menyertai aplikasi solstone, jadi perbarui aplikasi solstone.
-    [ipad] aplikasi solstone di iPad ini memerlukan versi ekstensi ini yang lebih baru. di Safari, ekstensi ini menyertai aplikasi solstone, jadi perbarui aplikasi solstone.
+   *[computer] aplikasi solstone di komputer ini memerlukan versi ekstensi ini yang lebih baru. di Safari, ekstensi ini disertakan dalam aplikasi solstone, jadi perbarui aplikasi solstone.
+    [iphone] aplikasi solstone di iPhone ini memerlukan versi ekstensi ini yang lebih baru. di Safari, ekstensi ini disertakan dalam aplikasi solstone, jadi perbarui aplikasi solstone.
+    [ipad] aplikasi solstone di iPad ini memerlukan versi ekstensi ini yang lebih baru. di Safari, ekstensi ini disertakan dalam aplikasi solstone, jadi perbarui aplikasi solstone.
 }
 
 browser.status.waitedweek = { $place ->
-   *[computer] beberapa halaman dari browser Anda sudah menunggu lebih dari seminggu untuk masuk ke jurnal Anda. halaman tersebut masih disimpan di komputer ini. aplikasi solstone memiliki detailnya.
+   *[computer] beberapa halaman dari browser Anda sudah menunggu lebih dari seminggu untuk masuk ke jurnal Anda. halaman tersebut masih disimpan di komputer ini. detailnya ada di aplikasi solstone.
     [iphone] beberapa halaman dari Safari sudah menunggu lebih dari seminggu untuk masuk ke jurnal Anda. halaman tersebut masih disimpan di iPhone ini. buka aplikasi solstone untuk memeriksanya.
     [ipad] beberapa halaman dari Safari sudah menunggu lebih dari seminggu untuk masuk ke jurnal Anda. halaman tersebut masih disimpan di iPad ini. buka aplikasi solstone untuk memeriksanya.
 }

@@ -754,9 +754,9 @@ browser.status.updatechecking = { $place ->
 browser.status.updateextension = atualize a extensão solstone
 
 browser.status.updatefirefoxmanual = { $place ->
-   *[computer] o app solstone neste computador precisa de uma versão mais nova desta extensão. no Firefox, abra Extensões e temas e escolha Verificar atualizações no menu de engrenagem.
-    [iphone] o app solstone neste iphone precisa de uma versão mais nova desta extensão. no Firefox, abra Extensões e temas e escolha Verificar atualizações no menu de engrenagem.
-    [ipad] o app solstone neste ipad precisa de uma versão mais nova desta extensão. no Firefox, abra Extensões e temas e escolha Verificar atualizações no menu de engrenagem.
+   *[computer] o app solstone neste computador precisa de uma versão mais nova desta extensão. no Firefox, abra "Extensões e temas" e escolha "Verificar se há atualizações" no menu de engrenagem.
+    [iphone] o app solstone neste iphone precisa de uma versão mais nova desta extensão. no Firefox, abra "Extensões e temas" e escolha "Verificar se há atualizações" no menu de engrenagem.
+    [ipad] o app solstone neste ipad precisa de uma versão mais nova desta extensão. no Firefox, abra "Extensões e temas" e escolha "Verificar se há atualizações" no menu de engrenagem.
 }
 
 browser.status.updatepending = { $place ->

@@ -32,6 +32,7 @@ Notable changes to the extension. The version is `manifest.json`'s `version`;
 - in languages other than English, the set-up step for your first site is no longer in English, and the line you see after declining a permission now reads as one natural sentence.
 - in languages other than English, the popup's `every site · 1 left out` now reads right when you leave out one site.
 - on a computer, in German, the help for adding a site no longer reads as if you're sharing pages with that site. they go into your journal.
+- in Firefox, the steps for updating the extension yourself now name the menu item `Extensions and Themes`, as Firefox does. in Thai, Hindi and Burmese, both steps now use the names Firefox shows in those languages.
 
 ## [0.5.11] (2026-12-13)
 

@@ -745,9 +745,9 @@ browser.status.updateextension = solstone एक्सटेंशन अपड�
 
 browser.status.updatefirefoxmanual =
     { $place ->
-   *[computer] इस कंप्यूटर पर solstone ऐप को इस एक्सटेंशन का नया वर्शन चाहिए। Firefox में "Add-ons and themes" खोलें और गियर मेनू में "Check for Updates" चुनें।
-    [iphone] इस iPhone पर solstone ऐप को इस एक्सटेंशन का नया वर्शन चाहिए। Firefox में "Add-ons and themes" खोलें और गियर मेनू में "Check for Updates" चुनें।
-    [ipad] इस iPad पर solstone ऐप को इस एक्सटेंशन का नया वर्शन चाहिए। Firefox में "Add-ons and themes" खोलें और गियर मेनू में "Check for Updates" चुनें।
+   *[computer] इस कंप्यूटर पर solstone ऐप को इस एक्सटेंशन का नया वर्शन चाहिए। Firefox में "Extensions and Themes" खोलें और गियर मेनू में "अद्यतन की जाँच करें" चुनें।
+    [iphone] इस iPhone पर solstone ऐप को इस एक्सटेंशन का नया वर्शन चाहिए। Firefox में "Extensions and Themes" खोलें और गियर मेनू में "अद्यतन की जाँच करें" चुनें।
+    [ipad] इस iPad पर solstone ऐप को इस एक्सटेंशन का नया वर्शन चाहिए। Firefox में "Extensions and Themes" खोलें और गियर मेनू में "अद्यतन की जाँच करें" चुनें।
     }
 
 browser.status.updatepending = { $place ->

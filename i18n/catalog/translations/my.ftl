@@ -734,9 +734,9 @@ browser.status.updatechecking = { $place ->
 browser.status.updateextension = solstone အက်ပ်တိုးချဲ့ချက် အပ်ဒိတ်လုပ်
 
 browser.status.updatefirefoxmanual = { $place ->
-    *[computer] ဤကွန်ပျူတာရှိ solstone အက်ပ်အတွက် ဤအက်ပ်တိုးချဲ့ချက် ဗားရှင်းအသစ် လိုသည်။ Firefox တွင် Add-ons and themes ကို ဖွင့်ပြီး ဂီယာမီနူးမှ Check for Updates ကို ရွေးပါ။
-    [iphone] ဤ iphone ရှိ solstone အက်ပ်အတွက် ဤအက်ပ်တိုးချဲ့ချက် ဗားရှင်းအသစ် လိုသည်။ Firefox တွင် Add-ons and themes ကို ဖွင့်ပြီး ဂီယာမီနူးမှ Check for Updates ကို ရွေးပါ။
-    [ipad] ဤ ipad ရှိ solstone အက်ပ်အတွက် ဤအက်ပ်တိုးချဲ့ချက် ဗားရှင်းအသစ် လိုသည်။ Firefox တွင် Add-ons and themes ကို ဖွင့်ပြီး ဂီယာမီနူးမှ Check for Updates ကို ရွေးပါ။
+    *[computer] ဤကွန်ပျူတာရှိ solstone အက်ပ်အတွက် ဤအက်ပ်တိုးချဲ့ချက် ဗားရှင်းအသစ် လိုသည်။ Firefox တွင် "Extensions and Themes" ကို ဖွင့်ပြီး ဂီယာမီနူးမှ "အဆင့်မြှင့်တင်ရန်လိုအပ်နေလားစစ်ကြည့်မည်" ကို ရွေးပါ။
+    [iphone] ဤ iphone ရှိ solstone အက်ပ်အတွက် ဤအက်ပ်တိုးချဲ့ချက် ဗားရှင်းအသစ် လိုသည်။ Firefox တွင် "Extensions and Themes" ကို ဖွင့်ပြီး ဂီယာမီနူးမှ "အဆင့်မြှင့်တင်ရန်လိုအပ်နေလားစစ်ကြည့်မည်" ကို ရွေးပါ။
+    [ipad] ဤ ipad ရှိ solstone အက်ပ်အတွက် ဤအက်ပ်တိုးချဲ့ချက် ဗားရှင်းအသစ် လိုသည်။ Firefox တွင် "Extensions and Themes" ကို ဖွင့်ပြီး ဂီယာမီနူးမှ "အဆင့်မြှင့်တင်ရန်လိုအပ်နေလားစစ်ကြည့်မည်" ကို ရွေးပါ။
 }
 
 browser.status.updatepending = { $place ->

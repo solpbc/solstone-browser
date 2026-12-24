@@ -17684,7 +17684,7 @@
         "place": "computer"
       },
       "locale": "en-US",
-      "logical_expected": "the solstone app on this computer needs a newer version of this extension. in Firefox, open Add-ons and themes, then choose Check for Updates from the gear menu.",
+      "logical_expected": "the solstone app on this computer needs a newer version of this extension. in Firefox, open Extensions and Themes, then choose Check for Updates from the gear menu.",
       "message_id": "browser.status.updatefirefoxmanual",
       "own_reader": "fluent-js",
       "own_reader_call": "render(\"en-US\", \"browser.status.updatefirefoxmanual\", [[\"place\", \"computer\"]])",
@@ -44492,7 +44492,7 @@
         "place": "computer"
       },
       "locale": "hi",
-      "logical_expected": "इस कंप्यूटर पर solstone ऐप को इस एक्सटेंशन का नया वर्शन चाहिए। Firefox में \"Add-ons and themes\" खोलें और गियर मेनू में \"Check for Updates\" चुनें।",
+      "logical_expected": "इस कंप्यूटर पर solstone ऐप को इस एक्सटेंशन का नया वर्शन चाहिए। Firefox में \"Extensions and Themes\" खोलें और गियर मेनू में \"अद्यतन की जाँच करें\" चुनें।",
       "message_id": "browser.status.updatefirefoxmanual",
       "own_reader": "fluent-js",
       "own_reader_call": "render(\"hi\", \"browser.status.updatefirefoxmanual\", [[\"place\", \"computer\"]])",
@@ -62364,7 +62364,7 @@
         "place": "computer"
       },
       "locale": "my",
-      "logical_expected": "ဤကွန်ပျူတာရှိ solstone အက်ပ်အတွက် ဤအက်ပ်တိုးချဲ့ချက် ဗားရှင်းအသစ် လိုသည်။ Firefox တွင် Add-ons and themes ကို ဖွင့်ပြီး ဂီယာမီနူးမှ Check for Updates ကို ရွေးပါ။",
+      "logical_expected": "ဤကွန်ပျူတာရှိ solstone အက်ပ်အတွက် ဤအက်ပ်တိုးချဲ့ချက် ဗားရှင်းအသစ် လိုသည်။ Firefox တွင် \"Extensions and Themes\" ကို ဖွင့်ပြီး ဂီယာမီနူးမှ \"အဆင့်မြှင့်တင်ရန်လိုအပ်နေလားစစ်ကြည့်မည်\" ကို ရွေးပါ။",
       "message_id": "browser.status.updatefirefoxmanual",
       "own_reader": "fluent-js",
       "own_reader_call": "render(\"my\", \"browser.status.updatefirefoxmanual\", [[\"place\", \"computer\"]])",
@@ -71300,7 +71300,7 @@
         "place": "computer"
       },
       "locale": "pt-BR",
-      "logical_expected": "o app solstone neste computador precisa de uma versão mais nova desta extensão. no Firefox, abra Extensões e temas e escolha Verificar atualizações no menu de engrenagem.",
+      "logical_expected": "o app solstone neste computador precisa de uma versão mais nova desta extensão. no Firefox, abra \"Extensões e temas\" e escolha \"Verificar se há atualizações\" no menu de engrenagem.",
       "message_id": "browser.status.updatefirefoxmanual",
       "own_reader": "fluent-js",
       "own_reader_call": "render(\"pt-BR\", \"browser.status.updatefirefoxmanual\", [[\"place\", \"computer\"]])",
@@ -89172,7 +89172,7 @@
         "place": "computer"
       },
       "locale": "th",
-      "logical_expected": "แอป solstone บนเครื่องนี้ต้องใช้ส่วนขยายเวอร์ชันใหม่กว่า ใน Firefox เปิด \"ส่วนเสริมและชุดตกแต่ง\" แล้วเลือก \"ตรวจสอบการอัปเดต\" จากเมนูรูปเฟือง",
+      "logical_expected": "แอป solstone บนเครื่องนี้ต้องใช้ส่วนขยายเวอร์ชันใหม่กว่า ใน Firefox เปิด \"ส่วนขยายและชุดตกแต่ง\" แล้วเลือก \"ตรวจสอบการอัปเดต\" จากเมนูรูปเฟือง",
       "message_id": "browser.status.updatefirefoxmanual",
       "own_reader": "fluent-js",
       "own_reader_call": "render(\"th\", \"browser.status.updatefirefoxmanual\", [[\"place\", \"computer\"]])",

@@ -14,27 +14,26 @@ Notable changes to the extension. The version is `manifest.json`'s `version`;
 
 ### Changed
 
-- in Spanish, German and Italian, wording in the popup, settings and setup is corrected and reads more naturally. two lines in French are corrected too.
+- in Spanish, German and Italian, wording in the popup, settings and setup is corrected and reads more naturally. lines in French are corrected too.
 
 ### Fixed
 
 - in German, the text about what the extension takes in now says it includes text you'd see by scrolling, and it all goes into your journal. before, it read as text taken in only while you scroll.
-- in Safari on a mac, the toolbar icon no longer stays on connecting after you turn the extension on.
-- on iphone and ipad, when Safari pages have waited more than a week, the popup asks you to open the solstone app to check on them instead of saying they go into your journal.
-- on iphone and ipad, when storage is full and nothing new is being taken in, the popup no longer shows `no room for more right now` twice.
-- on iphone and ipad, `what it takes in` in the popup now shows paragraphs and a bulleted list instead of one block of text with dashes.
-- the `resume` button after clearing Safari's storage and `journal unknown` in the popup's `about` section now follow your browser's language, and `on now` keeps its green text in languages other than English.
-- in settings on a computer, the footer now shows the extension version.
-- in settings, the status card no longer repeats the headline when there's no second line, and the status card shows when the solstone app is paused while the extension keeps running.
-- under `your sites` in settings, a notice that part of a page was too long to keep now aligns with its own row and divider.
 - failed actions during setup, in settings, and in the popup (pausing, resuming, changing site sharing, adding a site, and dismissing a notice) now show an error message instead of failing silently or saying the change worked.
+- in Safari on a mac, the toolbar icon no longer gets stuck showing connecting after you turn the extension on.
+- on iphone and ipad, when Safari pages have waited more than a week, the popup asks you to open the solstone app to check on them instead of saying that opening the app puts them in your journal.
+- on iphone and ipad, when the room for Safari pages is full and nothing new is being taken in, the popup no longer shows `no room for more right now` twice.
+- on iphone and ipad, `what it takes in` in the popup now shows paragraphs and a bulleted list instead of one block of text with dashes.
+- `journal unknown` in the popup's `about` section and the `resume` button after the extension's storage is cleared now follow your browser's language. `on now` keeps its green text in languages other than English.
+- in settings on a computer, the footer now shows the extension version.
+- in settings, the status card now says when the solstone app is paused while the extension keeps running.
 - in settings, when starting on every site fails, the status card now shows `try again`, and the sites section no longer says every site is on.
 - when the extension can't read its status, settings now shows `status unavailable` instead of `looking for the solstone app on this computer…`, and the popup shows `status unavailable` instead of telling you to get the solstone app.
-- in settings in Safari, `check again` now checks for both `http` and `https` access before reporting every site is allowed.
-- in languages other than English, the set-up step for your first site is no longer in English, and the line you see after declining a permission now reads as one natural sentence.
+- in settings in Safari, `check again` now checks for both `http` and `https` access.
+- in languages other than English, the line you see after declining a permission now reads naturally.
 - in languages other than English, the popup's `every site · 1 left out` now reads right when you leave out one site.
 - on a computer, in German, the help for adding a site no longer reads as if you're sharing pages with that site. they go into your journal.
-- in Firefox, the steps for updating the extension yourself now name the menu item `Extensions and Themes`, as Firefox does. in Thai, Hindi and Burmese, both steps now use the names Firefox shows in those languages.
+- in Firefox, the steps for updating the extension yourself now name the menu item `Extensions and Themes`, as Firefox does. in Thai, Hindi and Burmese, the steps now use the names Firefox shows in those languages.
 
 ## [0.5.11] (2026-12-13)
 

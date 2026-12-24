@@ -179,8 +179,8 @@ browser.copy.desktopscreenon = ekstensi solstone tidak menerima situs ini. layar
 
 browser.copy.disclosure = { $place ->
    *[computer] ke mana perginya: tidak ada yang keluar dari browser ini kecuali ke aplikasi solstone di komputer ini. dari sana semuanya masuk ke jurnal Anda melalui koneksi yang sudah digunakan aplikasi solstone.
-    [iphone] ke mana perginya: tidak ada yang keluar dari browser ini kecuali ke aplikasi solstone di iPhone ini. dari sana semuanya masuk ke jurnal Anda melalui koneksi yang sudah digunakan aplikasi solstone. ekstensi solstone tetap menerima situs yang Anda izinkan saat aplikasi solstone ditutup. apa yang diterima menunggu di iPhone ini dan masuk ke jurnal Anda saat Anda membuka aplikasi solstone berikutnya.
-    [ipad] ke mana perginya: tidak ada yang keluar dari browser ini kecuali ke aplikasi solstone di iPad ini. dari sana semuanya masuk ke jurnal Anda melalui koneksi yang sudah digunakan aplikasi solstone. ekstensi solstone tetap menerima situs yang Anda izinkan saat aplikasi solstone ditutup. apa yang diterima menunggu di iPad ini dan masuk ke jurnal Anda saat Anda membuka aplikasi solstone berikutnya.
+    [iphone] ke mana perginya: tidak ada yang keluar dari browser ini kecuali ke aplikasi solstone di iphone ini. dari sana semuanya masuk ke jurnal Anda melalui koneksi yang sudah digunakan aplikasi solstone. ekstensi solstone tetap menerima situs yang Anda izinkan saat aplikasi solstone ditutup. apa yang diterima menunggu di iphone ini dan masuk ke jurnal Anda saat Anda membuka aplikasi solstone berikutnya.
+    [ipad] ke mana perginya: tidak ada yang keluar dari browser ini kecuali ke aplikasi solstone di ipad ini. dari sana semuanya masuk ke jurnal Anda melalui koneksi yang sudah digunakan aplikasi solstone. ekstensi solstone tetap menerima situs yang Anda izinkan saat aplikasi solstone ditutup. apa yang diterima menunggu di ipad ini dan masuk ke jurnal Anda saat Anda membuka aplikasi solstone berikutnya.
 }
 
 browser.copy.disclosurepause = { $surface ->
@@ -266,8 +266,8 @@ browser.copy.leftoutsummary = { $count ->
 
 browser.copy.linuxcantreach = { $place ->
    *[computer] jalankan aplikasi solstone di komputer ini. jika sudah berjalan, { $doctor } menunjukkan masalahnya.
-    [iphone] jalankan aplikasi solstone di iPhone ini. jika sudah berjalan, { $doctor } menunjukkan masalahnya.
-    [ipad] jalankan aplikasi solstone di iPad ini. jika sudah berjalan, { $doctor } menunjukkan masalahnya.
+    [iphone] jalankan aplikasi solstone di iphone ini. jika sudah berjalan, { $doctor } menunjukkan masalahnya.
+    [ipad] jalankan aplikasi solstone di ipad ini. jika sudah berjalan, { $doctor } menunjukkan masalahnya.
 }
 
 browser.copy.linuxintakeoff = aktifkan kembali dengan { $cmd }.
@@ -276,8 +276,8 @@ browser.copy.linuxstep1intake = aktifkan dengan { $cmd }.
 
 browser.copy.linuxupdate = { $place ->
    *[computer] ekstensi ini memerlukan versi aplikasi solstone yang lebih baru di komputer ini. jalankan { $cmd } untuk mendapatkannya.
-    [iphone] ekstensi ini memerlukan versi aplikasi solstone yang lebih baru di iPhone ini. jalankan { $cmd } untuk mendapatkannya.
-    [ipad] ekstensi ini memerlukan versi aplikasi solstone yang lebih baru di iPad ini. jalankan { $cmd } untuk mendapatkannya.
+    [iphone] ekstensi ini memerlukan versi aplikasi solstone yang lebih baru di iphone ini. jalankan { $cmd } untuk mendapatkannya.
+    [ipad] ekstensi ini memerlukan versi aplikasi solstone yang lebih baru di ipad ini. jalankan { $cmd } untuk mendapatkannya.
 }
 
 browser.copy.nowallowseverywebsiteevery = { $value1 } sekarang mengizinkan setiap situs web. semua situs aktif, kecuali yang Anda kecualikan.
@@ -331,22 +331,22 @@ browser.copy.sownsettingsdont = pengaturan { $value1 } sendiri tidak menampilkan
 
 browser.copy.step1cantreach = { $place ->
    *[computer] ekstensi solstone bekerja dengan aplikasi solstone di komputer ini, dan tidak ada yang diterima tanpanya. jika aplikasi solstone belum ada di komputer ini, dapatkan di { $site }. halaman ini berlanjut otomatis setelah aplikasi solstone menjawab.
-    [iphone] ekstensi solstone bekerja dengan aplikasi solstone di iPhone ini, dan tidak ada yang diterima tanpanya. jika aplikasi solstone belum ada di iPhone ini, dapatkan di { $site }. halaman ini berlanjut otomatis setelah aplikasi solstone menjawab.
-    [ipad] ekstensi solstone bekerja dengan aplikasi solstone di iPad ini, dan tidak ada yang diterima tanpanya. jika aplikasi solstone belum ada di iPad ini, dapatkan di { $site }. halaman ini berlanjut otomatis setelah aplikasi solstone menjawab.
+    [iphone] ekstensi solstone bekerja dengan aplikasi solstone di iphone ini, dan tidak ada yang diterima tanpanya. jika aplikasi solstone belum ada di iphone ini, dapatkan di { $site }. halaman ini berlanjut otomatis setelah aplikasi solstone menjawab.
+    [ipad] ekstensi solstone bekerja dengan aplikasi solstone di ipad ini, dan tidak ada yang diterima tanpanya. jika aplikasi solstone belum ada di ipad ini, dapatkan di { $site }. halaman ini berlanjut otomatis setelah aplikasi solstone menjawab.
 }
 
 browser.copy.step1intakeoff = aktifkan di bawah sumber pada pengaturan aplikasi solstone. halaman ini berlanjut otomatis.
 
 browser.copy.step1notpaired = { $place ->
    *[computer] pasangkan aplikasi solstone di komputer ini dengan jurnal Anda. halaman ini berlanjut otomatis setelah dipasangkan.
-    [iphone] pasangkan aplikasi solstone di iPhone ini dengan jurnal Anda lalu konfirmasi tanda jurnal Anda. halaman ini berlanjut otomatis setelah selesai.
-    [ipad] pasangkan aplikasi solstone di iPad ini dengan jurnal Anda lalu konfirmasi tanda jurnal Anda. halaman ini berlanjut otomatis setelah selesai.
+    [iphone] pasangkan aplikasi solstone di iphone ini dengan jurnal Anda lalu konfirmasi tanda jurnal Anda. halaman ini berlanjut otomatis setelah selesai.
+    [ipad] pasangkan aplikasi solstone di ipad ini dengan jurnal Anda lalu konfirmasi tanda jurnal Anda. halaman ini berlanjut otomatis setelah selesai.
 }
 
 browser.copy.step1openapp = { $place ->
    *[computer] ekstensi solstone bekerja dengan aplikasi solstone di komputer ini, dan tidak ada yang diterima tanpanya. buka aplikasi solstone untuk melanjutkan. halaman ini berlanjut otomatis setelah aplikasi menjawab.
-    [iphone] ekstensi solstone bekerja dengan aplikasi solstone di iPhone ini, dan tidak ada yang diterima tanpanya. aplikasi solstone tidak menjawab saat ini. ekstensi ini mencoba lagi sendiri, dan halaman ini berlanjut otomatis setelah aplikasi menjawab.
-    [ipad] ekstensi solstone bekerja dengan aplikasi solstone di iPad ini, dan tidak ada yang diterima tanpanya. aplikasi solstone tidak menjawab saat ini. ekstensi ini mencoba lagi sendiri, dan halaman ini berlanjut otomatis setelah aplikasi menjawab.
+    [iphone] ekstensi solstone bekerja dengan aplikasi solstone di iphone ini, dan tidak ada yang diterima tanpanya. aplikasi solstone tidak menjawab saat ini. ekstensi ini mencoba lagi sendiri, dan halaman ini berlanjut otomatis setelah aplikasi menjawab.
+    [ipad] ekstensi solstone bekerja dengan aplikasi solstone di ipad ini, dan tidak ada yang diterima tanpanya. aplikasi solstone tidak menjawab saat ini. ekstensi ini mencoba lagi sendiri, dan halaman ini berlanjut otomatis setelah aplikasi menjawab.
 }
 
 browser.copy.step2pending = Anda akan menyetujui ini setelah langkah di atas selesai.
@@ -476,8 +476,8 @@ browser.options.leaveoutplaceholder = bank.com
 
 browser.options.lookingforapp = { $place ->
    *[computer] mencari aplikasi solstone di komputer ini…
-    [iphone] mencari aplikasi solstone di iPhone ini…
-    [ipad] mencari aplikasi solstone di iPad ini…
+    [iphone] mencari aplikasi solstone di iphone ini…
+    [ipad] mencari aplikasi solstone di ipad ini…
 }
 
 browser.options.mobileplaceholder = eff.org
@@ -503,7 +503,7 @@ browser.options.siterowaria = { $action ->
     [include] sertakan { $host } kembali
 }
 
-browser.options.stopleavingout = batalkan pengecualian
+browser.options.stopleavingout = berhenti mengecualikan
 
 browser.options.takesin = apa yang diterima ekstensi solstone
 
@@ -511,7 +511,7 @@ browser.options.version = v{ $version }
 
 browser.options.whatyoushare = yang Anda bagikan
 
-browser.options.whichsitesdowant = situs mana yang ingin Anda masukkan ke jurnal?
+browser.options.whichsitesdowant = situs mana yang ingin Anda masukkan ke jurnal Anda?
 
 browser.options.yoursites = situs Anda
 
@@ -595,8 +595,8 @@ browser.status.apppausedheadline = { $surface ->
 
 browser.status.apppausednote = { $place ->
    *[computer] aplikasi solstone dijeda di komputer ini
-    [iphone] aplikasi solstone dijeda di iPhone ini
-    [ipad] aplikasi solstone dijeda di iPad ini
+    [iphone] aplikasi solstone dijeda di iphone ini
+    [ipad] aplikasi solstone dijeda di ipad ini
 }
 
 browser.status.apppausedreason = { $surface ->
@@ -608,20 +608,20 @@ browser.status.cantreach = tidak dapat terhubung ke aplikasi solstone
 
 browser.status.cantreachanswering = { $place ->
    *[computer] aplikasi solstone di komputer ini tidak menjawab. buka untuk melanjutkan.
-    [iphone] aplikasi solstone di iPhone ini tidak menjawab saat ini. ekstensi ini mencoba lagi sendiri.
-    [ipad] aplikasi solstone di iPad ini tidak menjawab saat ini. ekstensi ini mencoba lagi sendiri.
+    [iphone] aplikasi solstone di iphone ini tidak menjawab saat ini. ekstensi ini mencoba lagi sendiri.
+    [ipad] aplikasi solstone di ipad ini tidak menjawab saat ini. ekstensi ini mencoba lagi sendiri.
 }
 
 browser.status.cantreachgetapp = { $place ->
    *[computer] ekstensi solstone bekerja dengan aplikasi solstone di komputer ini. jika aplikasi solstone belum ada di komputer ini, dapatkan di { $site }.
-    [iphone] ekstensi solstone bekerja dengan aplikasi solstone di iPhone ini. jika aplikasi solstone belum ada di iPhone ini, dapatkan di { $site }.
-    [ipad] ekstensi solstone bekerja dengan aplikasi solstone di iPad ini. jika aplikasi solstone belum ada di iPad ini, dapatkan di { $site }.
+    [iphone] ekstensi solstone bekerja dengan aplikasi solstone di iphone ini. jika aplikasi solstone belum ada di iphone ini, dapatkan di { $site }.
+    [ipad] ekstensi solstone bekerja dengan aplikasi solstone di ipad ini. jika aplikasi solstone belum ada di ipad ini, dapatkan di { $site }.
 }
 
 browser.status.cantreachreopen = { $place ->
    *[computer] buka aplikasi solstone di komputer ini. jika sudah terbuka, periksa di bawah sumber pada pengaturannya.
-    [iphone] aplikasi solstone di iPhone ini tidak menjawab saat ini. ekstensi ini mencoba lagi sendiri.
-    [ipad] aplikasi solstone di iPad ini tidak menjawab saat ini. ekstensi ini mencoba lagi sendiri.
+    [iphone] aplikasi solstone di iphone ini tidak menjawab saat ini. ekstensi ini mencoba lagi sendiri.
+    [ipad] aplikasi solstone di ipad ini tidak menjawab saat ini. ekstensi ini mencoba lagi sendiri.
 }
 
 browser.status.changingsites = mengubah situs Anda
@@ -645,26 +645,26 @@ browser.status.idlereason = { $mode ->
 
 browser.status.intakeheld = { $place ->
    *[computer] aplikasi solstone di komputer ini tidak menerima halaman baru saat ini.
-    [iphone] aplikasi solstone di iPhone ini tidak menerima halaman baru saat ini.
-    [ipad] aplikasi solstone di iPad ini tidak menerima halaman baru saat ini.
+    [iphone] aplikasi solstone di iphone ini tidak menerima halaman baru saat ini.
+    [ipad] aplikasi solstone di ipad ini tidak menerima halaman baru saat ini.
 }
 
 browser.status.keptfornow = { $place ->
    *[computer] disimpan sementara di komputer ini
-    [iphone] disimpan sementara di iPhone ini
-    [ipad] disimpan sementara di iPad ini
+    [iphone] disimpan sementara di iphone ini
+    [ipad] disimpan sementara di ipad ini
 }
 
 browser.status.keptfornowreason = { $place ->
    *[computer] apa yang Anda bagikan dari browser ini disimpan sementara di komputer ini. detailnya ada di aplikasi solstone.
-    [iphone] apa yang Anda bagikan dari browser ini disimpan sementara di iPhone ini. detailnya ada di aplikasi solstone.
-    [ipad] apa yang Anda bagikan dari browser ini disimpan sementara di iPad ini. detailnya ada di aplikasi solstone.
+    [iphone] apa yang Anda bagikan dari browser ini disimpan sementara di iphone ini. detailnya ada di aplikasi solstone.
+    [ipad] apa yang Anda bagikan dari browser ini disimpan sementara di ipad ini. detailnya ada di aplikasi solstone.
 }
 
 browser.status.keptwaiting = { $place ->
    *[computer] disimpan di komputer ini, menunggu masuk ke jurnal Anda
-    [iphone] disimpan di iPhone ini, menunggu masuk ke jurnal Anda
-    [ipad] disimpan di iPad ini, menunggu masuk ke jurnal Anda
+    [iphone] disimpan di iphone ini, menunggu masuk ke jurnal Anda
+    [ipad] disimpan di ipad ini, menunggu masuk ke jurnal Anda
 }
 
 browser.status.lastpages = halaman terakhir sudah sampai di jurnal Anda
@@ -687,8 +687,8 @@ browser.status.nothingwaiting = tidak ada yang menunggu masuk ke jurnal Anda
 
 browser.status.notpaired = { $place ->
    *[computer] pasangkan aplikasi solstone di komputer ini dengan jurnal Anda, lalu kembali ke sini.
-    [iphone] pasangkan aplikasi solstone di iPhone ini dengan jurnal Anda dan konfirmasi tanda jurnal Anda, lalu kembali ke sini.
-    [ipad] pasangkan aplikasi solstone di iPad ini dengan jurnal Anda dan konfirmasi tanda jurnal Anda, lalu kembali ke sini.
+    [iphone] pasangkan aplikasi solstone di iphone ini dengan jurnal Anda dan konfirmasi tanda jurnal Anda, lalu kembali ke sini.
+    [ipad] pasangkan aplikasi solstone di ipad ini dengan jurnal Anda dan konfirmasi tanda jurnal Anda, lalu kembali ke sini.
 }
 
 browser.status.notpairedheadline = aplikasi solstone belum dipasangkan
@@ -721,8 +721,8 @@ browser.status.stopleavinghostout = batalkan pengecualian { $value1 }
 
 browser.status.storefull = { $place ->
    *[computer] ruang di komputer ini untuk halaman yang Anda bagikan dari browser sudah penuh. halaman baru diterima lagi setelah ada ruang. detailnya ada di aplikasi solstone.
-    [iphone] ruang di iPhone ini untuk halaman Safari sudah penuh. buka aplikasi solstone untuk mengosongkan ruang.
-    [ipad] ruang di iPad ini untuk halaman Safari sudah penuh. buka aplikasi solstone untuk mengosongkan ruang.
+    [iphone] ruang di iphone ini untuk halaman Safari sudah penuh. buka aplikasi solstone untuk mengosongkan ruang.
+    [ipad] ruang di ipad ini untuk halaman Safari sudah penuh. buka aplikasi solstone untuk mengosongkan ruang.
 }
 
 browser.status.turnpageson = aktifkan kembali halaman browser di bawah sumber pada pengaturan aplikasi solstone.
@@ -747,44 +747,44 @@ browser.status.untilyoudo = tidak ada yang diterima sampai Anda menyelesaikannya
 
 browser.status.updateapp = { $place ->
    *[computer] ekstensi ini memerlukan versi aplikasi solstone yang lebih baru di komputer ini. periksa di bawah pembaruan pada pengaturan aplikasi solstone.
-    [iphone] perbarui aplikasi solstone di iPhone ini.
-    [ipad] perbarui aplikasi solstone di iPad ini.
+    [iphone] perbarui aplikasi solstone di iphone ini.
+    [ipad] perbarui aplikasi solstone di ipad ini.
 }
 
 browser.status.updateappheadline = perbarui aplikasi solstone
 
 browser.status.updatechecking = { $place ->
    *[computer] aplikasi solstone di komputer ini memerlukan versi ekstensi ini yang lebih baru. { $browser } sedang memeriksanya sekarang.
-    [iphone] aplikasi solstone di iPhone ini memerlukan versi ekstensi ini yang lebih baru. { $browser } sedang memeriksanya sekarang.
-    [ipad] aplikasi solstone di iPad ini memerlukan versi ekstensi ini yang lebih baru. { $browser } sedang memeriksanya sekarang.
+    [iphone] aplikasi solstone di iphone ini memerlukan versi ekstensi ini yang lebih baru. { $browser } sedang memeriksanya sekarang.
+    [ipad] aplikasi solstone di ipad ini memerlukan versi ekstensi ini yang lebih baru. { $browser } sedang memeriksanya sekarang.
 }
 
 browser.status.updateextension = perbarui ekstensi solstone
 
 browser.status.updatefirefoxmanual = { $place ->
-   *[computer] aplikasi solstone di komputer ini memerlukan versi ekstensi ini yang lebih baru. di Firefox, buka Pengaya dan tema, lalu pilih Periksa pembaruan dari menu roda gigi.
-    [iphone] aplikasi solstone di iPhone ini memerlukan versi ekstensi ini yang lebih baru. di Firefox, buka Pengaya dan tema, lalu pilih Periksa pembaruan dari menu roda gigi.
-    [ipad] aplikasi solstone di iPad ini memerlukan versi ekstensi ini yang lebih baru. di Firefox, buka Pengaya dan tema, lalu pilih Periksa pembaruan dari menu roda gigi.
+   *[computer] aplikasi solstone di komputer ini memerlukan versi ekstensi ini yang lebih baru. di Firefox, buka Ekstensi dan tema, lalu pilih Periksa Versi Baru dari menu roda gigi.
+    [iphone] aplikasi solstone di iphone ini memerlukan versi ekstensi ini yang lebih baru. di Firefox, buka Ekstensi dan tema, lalu pilih Periksa Versi Baru dari menu roda gigi.
+    [ipad] aplikasi solstone di ipad ini memerlukan versi ekstensi ini yang lebih baru. di Firefox, buka Ekstensi dan tema, lalu pilih Periksa Versi Baru dari menu roda gigi.
 }
 
 browser.status.updatepending = { $place ->
    *[computer] aplikasi solstone di komputer ini memerlukan versi ekstensi ini yang lebih baru. { $browser } belum menemukannya; akan memeriksa lagi sendiri.
-    [iphone] aplikasi solstone di iPhone ini memerlukan versi ekstensi ini yang lebih baru. { $browser } belum menemukannya; akan memeriksa lagi sendiri.
-    [ipad] aplikasi solstone di iPad ini memerlukan versi ekstensi ini yang lebih baru. { $browser } belum menemukannya; akan memeriksa lagi sendiri.
+    [iphone] aplikasi solstone di iphone ini memerlukan versi ekstensi ini yang lebih baru. { $browser } belum menemukannya; akan memeriksa lagi sendiri.
+    [ipad] aplikasi solstone di ipad ini memerlukan versi ekstensi ini yang lebih baru. { $browser } belum menemukannya; akan memeriksa lagi sendiri.
 }
 
 browser.status.updateready = pembaruan sudah siap.
 
 browser.status.updatesafarimanual = { $place ->
    *[computer] aplikasi solstone di komputer ini memerlukan versi ekstensi ini yang lebih baru. di Safari, ekstensi ini disertakan dalam aplikasi solstone, jadi perbarui aplikasi solstone.
-    [iphone] aplikasi solstone di iPhone ini memerlukan versi ekstensi ini yang lebih baru. di Safari, ekstensi ini disertakan dalam aplikasi solstone, jadi perbarui aplikasi solstone.
-    [ipad] aplikasi solstone di iPad ini memerlukan versi ekstensi ini yang lebih baru. di Safari, ekstensi ini disertakan dalam aplikasi solstone, jadi perbarui aplikasi solstone.
+    [iphone] aplikasi solstone di iphone ini memerlukan versi ekstensi ini yang lebih baru. di Safari, ekstensi ini disertakan dalam aplikasi solstone, jadi perbarui aplikasi solstone.
+    [ipad] aplikasi solstone di ipad ini memerlukan versi ekstensi ini yang lebih baru. di Safari, ekstensi ini disertakan dalam aplikasi solstone, jadi perbarui aplikasi solstone.
 }
 
 browser.status.waitedweek = { $place ->
    *[computer] beberapa halaman dari browser Anda sudah menunggu lebih dari seminggu untuk masuk ke jurnal Anda. halaman tersebut masih disimpan di komputer ini. detailnya ada di aplikasi solstone.
-    [iphone] beberapa halaman dari Safari sudah menunggu lebih dari seminggu untuk masuk ke jurnal Anda. halaman tersebut masih disimpan di iPhone ini. buka aplikasi solstone untuk memeriksanya.
-    [ipad] beberapa halaman dari Safari sudah menunggu lebih dari seminggu untuk masuk ke jurnal Anda. halaman tersebut masih disimpan di iPad ini. buka aplikasi solstone untuk memeriksanya.
+    [iphone] beberapa halaman dari Safari sudah menunggu lebih dari seminggu untuk masuk ke jurnal Anda. halaman tersebut masih disimpan di iphone ini. buka aplikasi solstone untuk memeriksanya.
+    [ipad] beberapa halaman dari Safari sudah menunggu lebih dari seminggu untuk masuk ke jurnal Anda. halaman tersebut masih disimpan di ipad ini. buka aplikasi solstone untuk memeriksanya.
 }
 
 browser.status.waitedweekheadline = beberapa halaman sudah menunggu lebih dari seminggu

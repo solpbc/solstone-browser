@@ -14,7 +14,7 @@ Notable changes to the extension. The version is `manifest.json`'s `version`;
 
 ### Changed
 
-- in Spanish, German and Italian, wording in the popup, settings and setup is corrected and reads more naturally. lines in French are corrected too.
+- in Spanish, German and Italian, wording in the popup, settings and setup is corrected and reads more naturally. some lines in French are corrected too.
 
 ### Fixed
 

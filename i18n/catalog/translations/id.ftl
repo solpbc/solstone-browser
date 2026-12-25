@@ -436,9 +436,9 @@ browser.extension.solstoneextensionleavesout = ekstensi solstone mengecualikanny
 
 browser.extension.stopsharingeverysite = berhenti membagikan setiap situs
 
-browser.extension.stopsharingeverysite2 = untuk berhenti membagikan setiap situs, atur Semua Situs Web (atau Situs Web Lainnya) ke Tanya di Pengaturan, di bawah App, Safari, Ekstensi, solstone.
+browser.extension.stopsharingeverysite2 = untuk berhenti membagikan setiap situs, atur Semua Situs Web (atau Situs Web Lainnya) ke Minta di Pengaturan, di bawah App, Safari, Ekstensi, solstone.
 
-browser.extension.stopsharingeverysite3 = untuk berhenti membagikan setiap situs, atur Untuk situs web lainnya ke Tanya di pengaturan situs web Safari.
+browser.extension.stopsharingeverysite3 = untuk berhenti membagikan setiap situs, atur Untuk situs web lainnya ke Minta di pengaturan situs web Safari.
 
 browser.failure.raw = terjadi kesalahan: { $raw }
 

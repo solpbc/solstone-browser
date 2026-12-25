@@ -192,7 +192,7 @@ browser.copy.disclosurerest = l’extension solstone reçoit le contenu des site
     - l’adresse de chaque page, sans ce qui suit un ? ou un #, son titre, quand tu l’as consultée et les sites vers lesquels pointent ses liens
     - si l’onglet était au premier plan, si sa fenêtre était active, si du son ou une vidéo était en cours de lecture, la langue de la page, le navigateur utilisé et depuis combien de temps l’onglet est ouvert
     - tes messages sur les sites de messagerie ou de discussion
-    - certains mots que tu as saisis sans les envoyer, et tout ce qu’un site affiche, même ce que tu considères comme secret, par exemple un code dans un e-mail{ $blank }jamais de pixels. jamais de HTML brut. l’extension ne reçoit rien des sites que tu exclus, mais reçoit toujours les autres sites affichés dans leurs pages.{ $blank }aucune analyse d’usage. aucune télémétrie. aucun retour de données. personne n’a compté.
+    - certains mots que tu as saisis sans les envoyer, et tout ce qu’un site affiche, même ce que tu considères comme secret, par exemple un code dans un e-mail{ $blank }jamais de pixels. jamais de HTML brut. l’extension ne reçoit rien des sites que tu exclus, mais reçoit toujours les autres sites affichés dans leurs pages.{ $blank }pas d’analytics. aucune télémétrie. aucun retour de données. personne n’est compté.
 
 browser.copy.extensionleftout = l’extension solstone l’exclut.
 

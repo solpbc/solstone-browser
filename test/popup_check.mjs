@@ -19,13 +19,14 @@ function base() {
     captureEpoch: 1,
     everConnected: true,
     connected: true,
-    handshake: "ready",
+    handshake: "complete",
     brand: "chrome",
     hostCapture: "permitted",
     hostDelivery: "delivered",
     capturePermitted: true,
     addSiteEligible: true,
     consentVersion: 1,
+    consentAccepted: true,
     lease: {freshnessMs: 15000},
     activeSites: [],
     outbox: { entries: 0, lines: 0 },
@@ -73,6 +74,7 @@ function fixture(allowlist) {
   state.activeSites = allowlist.slice();
   state.chosenOrigins = allowlist.map(host => "https://" + host);
   state.grantedOrigins = state.chosenOrigins.slice();
+  state.livePatterns = allowlist.map(host => `*://*.${host}/*`);
   return {
     state,
     tab: { id: 7, url: "https://mail.google.com/inbox" },
@@ -138,11 +140,6 @@ const FIXTURES = {
     value.state.addSiteEligible = false;
     return value;
   })(),
-  "disclosure-remote": (() => {
-    const value = fixture([]);
-    value.disclosure = true;
-    return value;
-  })(),
   "about-new-host": (() => {
     const value = fixture([]);
     value.state.about = {protocol_version: 1, os: "windows", os_version: "11 26100", arch: "arm64",
@@ -201,14 +198,6 @@ try {
       const headline = document.getElementById("verdictHeadline");
       return headline && headline.textContent.length > 0;
     });
-    if (value.disclosure) {
-      await page.locator("#pageSiteAction").click();
-      await page.locator("#disclosure:not([hidden])").waitFor();
-      if (value.focusConfirm) {
-        await page.keyboard.press("Tab");
-        await page.keyboard.press("Shift+Tab");
-      }
-    }
     const height = await page.evaluate(() => Math.ceil(document.body.getBoundingClientRect().height));
     const result = { name, height, clipped: height > 600 };
     results.push(result);

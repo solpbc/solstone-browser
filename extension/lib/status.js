@@ -194,20 +194,22 @@
       }
 
       if (hostCapture === "paused") {
+        const surface = mobile() ? "mobile" : "desktop";
         items.push({
           layer: 3,
           kind: "app-paused",
           mark: "paused",
           badge: "",
-          headline: t("browser.status.apppausedheadline", { surface: "desktop" }),
+          headline: t("browser.status.apppausedheadline", { surface }),
           sub: t("browser.status.nothingnew"),
-          reason: t("browser.status.apppausedreason", { surface: "desktop" }),
+          reason: t("browser.status.apppausedreason", { surface }),
           action: null,
           connecting: null,
         });
       }
 
-      if (hostCapture === "intake_off" && (!hostFailure || hostFailure === "relay_unavailable" || hostFailure === "journal_rejected")) {
+      if (hostCapture === "intake_off" && custody?.full !== true &&
+          (!hostFailure || hostFailure === "relay_unavailable" || hostFailure === "journal_rejected")) {
         const reason = platform === "linux" ? "" : t("browser.status.turnpageson");
         items.push({
           layer: 3,

@@ -229,6 +229,7 @@ test("the popup binder keeps refresh and add-action failure paths honest", async
     },
   };
 
+  await import(new URL("../extension/lib/env.js", import.meta.url));
   await import(new URL("../extension/lib/copy.js", import.meta.url));
   await import(new URL("../extension/lib/about.js", import.meta.url));
   await import(new URL("../extension/lib/hosts.js", import.meta.url));
@@ -640,6 +641,9 @@ const root = new URL("../", import.meta.url);
     "extension/lib/gate.js",
     "extension/lib/left_out.js",
     "extension/lib/native_outbox.js",
+    "extension/lib/env.js",
+    "extension/lib/truncation_notices.js",
+    "extension/lib/site_rules.js",
     "extension/lib/native_port.js",
     "extension/lib/copy.js",
     "extension/lib/about.js",

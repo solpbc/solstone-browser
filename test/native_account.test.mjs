@@ -16,6 +16,9 @@ await import(new URL("../extension/lib/db.js", import.meta.url));
 await import(new URL("../extension/lib/hosts.js", import.meta.url));
 await import(new URL("../extension/lib/gate.js", import.meta.url));
 await import(new URL("../extension/lib/native_outbox.js", import.meta.url));
+await import(new URL("../extension/lib/env.js", import.meta.url));
+await import(new URL("../extension/lib/truncation_notices.js", import.meta.url));
+await import(new URL("../extension/lib/site_rules.js", import.meta.url));
 await import(new URL("../extension/lib/native_port.js", import.meta.url));
 await import(new URL("../extension/lib/router.js", import.meta.url));
 await import(new URL("../extension/adapters.js", import.meta.url));
@@ -402,7 +405,8 @@ test("account: returning to a previous generation promotes the remaining delta b
   assert.equal(wire.records[0].t, "segment_start");
   assert.equal(wire.batch_id, original.batchId);
   assert.deepEqual(remaining.records, original.records);
-  assert.deepEqual(wire.records, original.snapshotRecords);
+  assert.deepEqual(wire.records, original.snapshotRecords.map(record => ({ ...record, snapshot_reason: "delivery_recovery" })));
+  assert.deepEqual(remaining.snapshotRecords, original.snapshotRecords);
   assert.equal(await DB.get("meta", "lossNotice"), undefined);
 });
 
@@ -1143,4 +1147,52 @@ test("account: elapsed age leaves all queued rows and does not promote a delta",
   assert.deepEqual(queued.map(row=>row.records[0].t),["segment_start","delta","delta"]);
   assert.ok(queued.every(row=>row.sendSnapshot===false));
   assert.equal(await DB.get("meta","lossNotice"),undefined);
+});
+
+test("account: when only the original snapshot fits, store it instead of a delta", async () => {
+  await resetDB();
+  const fixture = text => ({
+    inst: "i", ctx: "wire-limit", destinationGeneration: "g", nowMs: 10,
+    site: "example.test", senderUrl: "https://example.test/", title: "t".repeat(256),
+    blocks: [{ id: "b", text }],
+  });
+  const initial = await Outbox.enqueueSkim(fixture("a"));
+  const item = await Outbox.getHead();
+  const maxStamp = { destinationGeneration: "g".repeat(Constants.GENERATION_MAX), queuedAtMs: Constants.TIMESTAMP_MAX };
+  const snapshot = Outbox.buildWireBatch({ ...item, sendSnapshot: true }, maxStamp);
+  assert.deepEqual(snapshot.records, item.records);
+  assert.equal(snapshot.records[0].snapshot_reason, undefined);
+  const limit = Outbox.byteLengthOf(snapshot);
+  await Outbox.removeBatch(initial.batchId);
+  // Scale the wire limit independently of the outbox's storage budget.
+  try {
+    globalThis.SolstoneNativeBrowserConstants = { ...Constants, EXTENSION_TO_HOST_MAX: limit };
+    await Outbox.enqueueSkim(fixture("b"));
+    const stored = await Outbox.getHead();
+    assert.equal(stored.records[0].t, "segment_start");
+    const wire = Outbox.buildWireBatch(stored, maxStamp);
+    assert.equal(Outbox.byteLengthOf(wire), limit);
+    assert.equal(wire.records[0].snapshot_reason, undefined);
+    assert.equal(wire.records[0].blocks[0].text, "b");
+    assert.equal(Outbox.validateWireBatch(wire), true);
+  } finally { globalThis.SolstoneNativeBrowserConstants = Constants; }
+});
+
+test("account: an already promoted legacy batch retries byte-for-byte after a lost receipt", async () => {
+  await resetDB();
+  const item = {
+    batchId: "a".repeat(32), seq: 1, inst: "i", ctx: "c", destinationGeneration: "a", queuedAtMs: 10,
+    records: [{ t: "delta", ts: 10, ctx: "c", op: "add", block: { id: "b", text: "two" } }],
+    snapshotRecords: [{ t: "segment_start", ts: 10, ctx: "c",
+      blocks: [{ id: "a", text: "one" }, { id: "b", text: "two" }] }],
+    sendSnapshot: true,
+  };
+  item.bytes = Outbox.byteLengthOf({ ...item, bytes: 100 });
+  await DB.put("outbox", item);
+  const accepted = JSON.stringify(item.snapshotRecords);
+  await Outbox.promoteHeldForGeneration("b");
+  const replay = Outbox.buildWireBatch(await Outbox.getHead(), { destinationGeneration: "b", queuedAtMs: 20 });
+  assert.equal(replay.batch_id, item.batchId);
+  assert.equal(JSON.stringify(replay.records), accepted);
+  assert.equal(Outbox.validateWireBatch(replay), true);
 });

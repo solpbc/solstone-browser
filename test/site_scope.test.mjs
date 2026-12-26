@@ -11,6 +11,7 @@ import fs from "node:fs";
 import vm from "node:vm";
 import test from "node:test";
 
+await import(new URL("../extension/lib/env.js", import.meta.url));
 await import(new URL("../extension/lib/copy.js", import.meta.url));
 await import(new URL("../extension/lib/hosts.js", import.meta.url));
 await import(new URL("../extension/lib/status.js", import.meta.url));
@@ -23,6 +24,7 @@ const View = globalThis.SolstonePopupView;
 function copyFor(navigator) {
   const context = vm.createContext({ navigator });
   for (const resource of ["catalog", "contracts", "index"]) vm.runInContext(fs.readFileSync(new URL(`../extension/i18n/${resource}.js`, import.meta.url), "utf8"), context);
+  vm.runInContext(fs.readFileSync(new URL("../extension/lib/env.js", import.meta.url), "utf8"), context);
   vm.runInContext(fs.readFileSync(new URL("../extension/lib/copy.js", import.meta.url), "utf8"), context);
   return context.SolstoneCopy;
 }

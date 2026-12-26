@@ -182,7 +182,7 @@ test('resolveLocale matches Simplified Chinese variants without capturing Tradit
 });
 
 test('joinSentences uses no space for ja, zh-Hans, and zh-Hant and ASCII space elsewhere', () => {
-  const copySource = read('extension/lib/copy.js');
+  const copySource = read('extension/lib/env.js') + '\n' + read('extension/lib/copy.js');
   const runForLocale = (locale) => {
     const context = vm.createContext({
       Intl,
@@ -214,7 +214,7 @@ test('real catalog joins multi-sentence notes without ASCII space in zh-Hans and
   const catalogSrc = read('extension/i18n/catalog.js');
   const contractsSrc = read('extension/i18n/contracts.js');
   const indexSrc = read('extension/i18n/index.js');
-  const copySrc = read('extension/lib/copy.js');
+  const copySrc = read('extension/lib/env.js') + '\n' + read('extension/lib/copy.js');
   const hostsSrc = read('extension/lib/hosts.js');
   const statusSrc = read('extension/lib/status.js');
   const failuresSrc = read('extension/lib/failures.js');

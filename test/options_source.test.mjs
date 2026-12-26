@@ -279,6 +279,7 @@ test("the options binder drives Welcome mode, disclosure agreement, and Settings
     },
   };
 
+  await import(new URL("../extension/lib/env.js", import.meta.url));
   await import(new URL("../extension/lib/copy.js", import.meta.url));
   await import(new URL("../extension/lib/hosts.js", import.meta.url));
   await import(new URL("../extension/lib/status.js", import.meta.url));
@@ -949,6 +950,7 @@ test("options: cleared notice precedes welcome, and the share sentences use acce
 
 const root = new URL("../", import.meta.url);
   for (const file of [
+    "extension/lib/env.js",
     "extension/lib/copy.js",
     "extension/lib/hosts.js",
     "extension/lib/status.js",
@@ -967,6 +969,8 @@ const root = new URL("../", import.meta.url);
     "extension/lib/gate.js",
     "extension/lib/left_out.js",
     "extension/lib/native_outbox.js",
+    "extension/lib/truncation_notices.js",
+    "extension/lib/site_rules.js",
     "extension/lib/native_port.js",
   ]) {
     await import(new URL(file, root));

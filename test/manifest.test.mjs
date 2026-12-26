@@ -63,6 +63,19 @@ test("Safari verification enforces literal <=40-char name (ITMS-90849) and brand
     const goodStage = makeStage("good");
     verifySafariArtifact({ root: repoRoot, stagePath: goodStage });
 
+    const catalog = join(goodStage, "_locales/en_US/messages.json");
+    const english = JSON.parse(readFileSync(catalog, "utf8"));
+    const key = safariManifest(manifest).description.slice(6, -2);
+    for (const length of [112, 113, 0]) {
+      english[key].placeholders.safe.content = "x".repeat(length);
+      writeFileSync(catalog, JSON.stringify(english));
+      if (length === 112) verifySafariArtifact({ stagePath: goodStage });
+      else assert.throws(() => verifySafariArtifact({ stagePath: goodStage }), length ? /112-character/ : /empty/);
+    }
+    delete english[key];
+    writeFileSync(catalog, JSON.stringify(english));
+    assert.throws(() => verifySafariArtifact({ stagePath: goodStage }), /missing message/);
+
     // Negative twin 1: 45-char __MSG_ token fails on the name guard BEFORE deepStrictEqual.
     const msg45Stage = makeStage("msg45");
     const msg45 = JSON.parse(readFileSync(join(msg45Stage, "manifest.json"), "utf8"));
@@ -150,5 +163,28 @@ test("Safari verification enforces literal <=40-char name (ITMS-90849) and brand
     }
   } finally {
     rmSync(tmpRoot, { recursive: true, force: true });
+  }
+});
+
+test("Chrome checks the resolved English fields, including safe placeholders and literals", async () => {
+  const { assertCwsManifest } = await import("../scripts/verify-package.mjs");
+  const store = structuredClone(manifest);
+  delete store.key;
+  delete store.update_url;
+  store.browser_specific_settings.gecko.id = "browser@solstone.app";
+  for (const [field, limit] of [["name", 75], ["description", 132]]) {
+    const english = JSON.parse(readFileSync(join(repoRoot, "extension/_locales/en_US/messages.json"), "utf8"));
+    const key = store[field].slice(6, -2);
+    const check = () => assertCwsManifest(store, "store", english);
+    const safe = english[key].placeholders.safe;
+    safe.content = "x".repeat(limit);
+    check();
+    safe.content += "x";
+    assert.throws(check, new RegExp(field + " exceeds .*" + limit + "-character"));
+    assert.throws(() => assertCwsManifest({ ...store, [field]: safe.content }, "store", english), /exceeds/);
+    safe.content = "";
+    assert.throws(check, /empty/);
+    delete english[key];
+    assert.throws(check, /missing message/);
   }
 });

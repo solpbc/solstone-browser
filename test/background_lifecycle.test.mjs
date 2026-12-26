@@ -4294,11 +4294,11 @@ function openShareUi(booted, files, forward, pageUrl = "https://example.com/", n
 }
 
 const POPUP_UI = [
-  "i18n/catalog.js", "i18n/contracts.js", "i18n/index.js", "lib/copy.js", "lib/about.js", "lib/hosts.js", "lib/status.js", "lib/failures.js",
+  "i18n/catalog.js", "i18n/contracts.js", "i18n/index.js", "lib/env.js", "lib/copy.js", "lib/about.js", "lib/hosts.js", "lib/status.js", "lib/failures.js",
   "lib/disclosure.js", "lib/popup_view.js", "lib/actions.js", "popup.js",
 ];
 const OPTIONS_UI = [
-  "i18n/catalog.js", "i18n/contracts.js", "i18n/index.js", "lib/copy.js", "lib/hosts.js", "lib/status.js", "lib/failures.js",
+  "i18n/catalog.js", "i18n/contracts.js", "i18n/index.js", "lib/env.js", "lib/copy.js", "lib/hosts.js", "lib/status.js", "lib/failures.js",
   "lib/disclosure.js", "lib/popup_view.js", "lib/actions.js", "options.js",
 ];
 

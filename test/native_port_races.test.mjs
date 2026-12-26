@@ -20,6 +20,9 @@ for (const p of [
   "lib/segment.js",
   "lib/gate.js",
   "lib/native_outbox.js",
+  "lib/env.js",
+  "lib/truncation_notices.js",
+  "lib/site_rules.js",
   "lib/native_port.js",
 ])
   await import(`${ROOT}/extension/${p}`);

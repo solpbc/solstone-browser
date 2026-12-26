@@ -36,16 +36,10 @@
 
   // Where the solstone app runs. Safari on iPhone and iPad carries it on the same
   // device, and reads while it is closed; everywhere else it is a computer.
-  const PLACE = (() => {
-    const nav = typeof navigator !== "undefined" ? navigator : {};
-    const ua = nav.userAgent || "";
-    if (/iPad/.test(ua) || (nav.platform === "MacIntel" && nav.maxTouchPoints > 1)) return "this ipad";
-    if (/iPhone|iPod/.test(ua)) return "this iphone";
-    return "this computer";
-  })();
-  const MOBILE = PLACE !== "this computer";
-  // Safari on iPad opens extensions from a button in its address bar; its page menu lists none.
-  const IPAD = PLACE === "this ipad";
+  const Env = globalThis.SolstoneEnv;
+  const PLACE = Env.place();
+  const MOBILE = Env.isMobile();
+  const IPAD = Env.isIPad();
 
   const disclosure = (place) => {
     const surface = place === "computer" ? "desktop" : "mobile";

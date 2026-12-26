@@ -5,6 +5,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 
+await import(new URL("../extension/lib/env.js", import.meta.url));
 await import(new URL("../extension/lib/copy.js", import.meta.url));
 await import(new URL("../extension/lib/hosts.js", import.meta.url));
 await import(new URL("../extension/lib/gate.js", import.meta.url));
@@ -516,4 +517,30 @@ test("saved sites need a covering browser grant for healthy status", () => {
   assert.equal(S.derive(mockStatus({ fence, excludedHosts: ["example.com"] })).mark, "healthy");
   const adopted = { ...fence, siteWide: fence.entries };
   assert.equal(S.derive(mockStatus({ fence: adopted, livePatterns: ["*://*/*"] })).kind, "fenced-not-granted");
+});
+
+test("full app storage takes precedence over an intake switch or delivery failure", () => {
+  for (const hostFailure of ["relay_unavailable", "journal_rejected", null]) {
+    const status = mockStatus({ hostCapture: "intake_off", capturePermitted: false, hostFailure,
+      custody: { full: true, stale: false } });
+    const full = S.derive(status);
+    assert.equal(full.kind, "app-store-full");
+    assert.ok(!full.also.some(item => item.kind === "intake-off"));
+    assert.equal(S.derive({ ...status, custody: { full: false } }).kind, "intake-off");
+    assert.equal(S.derive({ ...status, hostFailure: "local_io" }).kind, "intake-held");
+  }
+});
+
+test("app pause selects device-specific guidance", () => {
+  const copy = globalThis.SolstoneCopy;
+  const { t } = globalThis.SolstoneI18n;
+  try {
+    for (const surface of ["mobile", "desktop"]) {
+      globalThis.SolstoneCopy = { ...copy, MOBILE: surface === "mobile" };
+      const result = S.derive(mockStatus({ brand: "safari", hostCapture: "paused", capturePermitted: false }));
+      assert.equal(result.kind, "app-paused");
+      assert.equal(result.headline, t("browser.status.apppausedheadline", { surface }));
+      assert.equal(result.reason, t("browser.status.apppausedreason", { surface }));
+    }
+  } finally { globalThis.SolstoneCopy = copy; }
 });

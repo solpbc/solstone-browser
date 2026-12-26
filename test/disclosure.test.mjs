@@ -4,6 +4,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
+await import(new URL("../extension/lib/env.js", import.meta.url));
 await import(new URL("../extension/lib/copy.js", import.meta.url));
 await import(new URL("../extension/lib/gate.js", import.meta.url));
 

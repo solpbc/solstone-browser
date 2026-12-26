@@ -10,7 +10,7 @@ function rig(sendNativeMessage) {
   let timers = 0;
   const context = vm.createContext({ navigator: { userAgent: "iPhone", platform: "iPhone" }, crypto: webcrypto,
     setInterval() { timers++; return 1; }, setTimeout() { timers++; return 1; } });
-  for (const file of ["safari_port.js", "safari_ios_port.js"]) {
+  for (const file of ["env.js", "safari_port.js", "safari_ios_port.js"]) {
     vm.runInContext(readFileSync(new URL(`../extension/lib/${file}`, import.meta.url), "utf8"), context);
   }
   const port = context.SolstoneSafariPort.connect({ sendNativeMessage }, "app.solstone.browser");
@@ -73,7 +73,7 @@ test("iOS closes once when the native exchange fails or replies to another conne
 
 test("a desktop Safari keeps the dispatch port", () => {
   const context = vm.createContext({ navigator: { userAgent: "Macintosh", platform: "MacIntel", maxTouchPoints: 0 }, crypto: webcrypto });
-  for (const file of ["safari_port.js", "safari_ios_port.js"]) {
+  for (const file of ["env.js", "safari_port.js", "safari_ios_port.js"]) {
     vm.runInContext(readFileSync(new URL(`../extension/lib/${file}`, import.meta.url), "utf8"), context);
   }
   assert.equal(context.SolstoneSafariPort.ios, undefined);
@@ -82,6 +82,7 @@ test("a desktop Safari keeps the dispatch port", () => {
 function copyFor(navigator) {
   const context = vm.createContext({ navigator });
   for (const resource of ["catalog", "contracts", "index"]) vm.runInContext(readFileSync(new URL(`../extension/i18n/${resource}.js`, import.meta.url), "utf8"), context);
+  vm.runInContext(readFileSync(new URL("../extension/lib/env.js", import.meta.url), "utf8"), context);
   vm.runInContext(readFileSync(new URL("../extension/lib/copy.js", import.meta.url), "utf8"), context);
   return context.SolstoneCopy;
 }
@@ -109,4 +110,40 @@ test("a computer keeps its words unchanged", () => {
   assert.equal(mac.PLACE, "this computer");
   assert.match(mac.DISCLOSURE_BODY, /solstone app on this computer\. from there/);
   assert.match(mac.DISCLOSURE_BODY, /unless you turn that off in settings/);
+});
+
+test("iOS finishes async frames before closing and isolates failing listeners", async () => {
+  const seen = [];
+  const r = rig(async (_host, { c }) => ({ v: 1, c, f: ["first", "second"], closed: true }));
+  let release;
+  const blocked = new Promise(resolve => { release = resolve; });
+  r.port.onMessage.addListener(() => { throw Error("listener"); });
+  r.port.onMessage.addListener(() => Promise.reject(Error("rejected")));
+  r.port.onMessage.addListener(async frame => {
+    seen.push(frame);
+    await blocked;
+    seen.push(frame + " done");
+  });
+  r.port.onDisconnect.addListener(() => { throw Error("disconnect"); });
+  r.port.onDisconnect.addListener(() => seen.push("end"));
+  r.tick();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(seen, ["first"]);
+  release();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(seen, ["first", "first done", "second", "second done", "end"]);
+  assert.throws(() => r.port.postMessage({}));
+});
+
+test("synchronous iOS listeners and closure run in the same turn", async () => {
+  const seen = [];
+  const r = rig(async (_host, { c }) => ({ v: 1, c, f: ["a", "b"], closed: true }));
+  r.port.onMessage.addListener(frame => {
+    seen.push(frame);
+    if (frame === "a") queueMicrotask(() => seen.push("after"));
+  });
+  r.port.onDisconnect.addListener(() => seen.push("end"));
+  r.tick();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(seen, ["a", "b", "end", "after"]);
 });

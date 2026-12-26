@@ -253,6 +253,7 @@ test("outbox: snapshot_required receipt sets sendSnapshot in outbox item without
   const wireBatch = Outbox.buildWireBatch(replacedBatch);
   assert.equal(wireBatch.records.length, 1);
   assert.equal(wireBatch.records[0].t, "segment_start");
+  assert.equal(wireBatch.records[0].snapshot_reason, "delivery_recovery");
 });
 
 test("outbox: permanent failure receipt removes item and promotes descendant to snapshot", async () => {
@@ -321,6 +322,7 @@ test("outbox: permanent failure receipt removes item and promotes descendant to 
   assert.equal(wire3.records.length, 1);
   assert.equal(wire3.records[0].t, "segment_start");
   assert.equal(wire3.records[0].blocks.length, 3);
+  assert.equal(wire3.records[0].snapshot_reason, "delivery_recovery");
 });
 
 test("outbox: confirmed generation promotes held rows without deleting them", async () => {

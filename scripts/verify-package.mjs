@@ -32,7 +32,7 @@ import json,sys,zipfile
 with zipfile.ZipFile(sys.argv[1], "r") as archive:
     infos = [entry for entry in archive.infolist() if not entry.is_dir()]
     manifests = [entry for entry in infos if entry.filename == "manifest.json"]
-    files = {entry.filename: archive.read(entry.filename).decode("utf-8", errors="replace") for entry in infos if entry.filename.startswith("native-browser/") or entry.filename == "manifest.json"}
+    files = {entry.filename: archive.read(entry.filename).decode("utf-8", errors="replace") for entry in infos if entry.filename.startswith("native-browser/") or entry.filename in ("manifest.json", "_locales/en_US/messages.json")}
     print(json.dumps({
         "names": [entry.filename for entry in infos],
         "manifest_count": len(manifests),
@@ -197,18 +197,23 @@ function assertChromeVersion(version, label) {
   );
 }
 
-function assertCwsManifest(manifest, label) {
+function manifestText(value, messages, label) {
+  assert.equal(typeof value, "string", label + " must be a string");
+  const match = /^__MSG_(.+)__$/.exec(value);
+  const text = match ? resolveWebExtensionMessage(messages?.[match[1]], label) : value;
+  assert.ok(text.trim(), label + " must not be empty");
+  return text;
+}
+
+export function assertCwsManifest(manifest, label, messages) {
   for (const field of ["manifest_version", "name", "version", "description", "icons"]) {
     assert.ok(Object.hasOwn(manifest, field), `${label} is missing required manifest field ${field}`);
   }
   assert.equal(manifest.manifest_version, 3, `${label} must be Manifest V3`);
-  assert.equal(typeof manifest.name, "string", `${label} name must be a string`);
-  assert.ok(manifest.name.length > 0 && manifest.name.length <= 75, `${label} name exceeds Chrome's 75-character limit`);
-  assert.equal(typeof manifest.description, "string", `${label} description must be a string`);
-  assert.ok(
-    manifest.description.length > 0 && manifest.description.length <= 132,
-    `${label} description exceeds Chrome's 132-character limit`,
-  );
+  const name = manifestText(manifest.name, messages, label + " name");
+  const description = manifestText(manifest.description, messages, label + " description");
+  assert.ok(name.length <= 75, label + " name exceeds Chrome's 75-character limit");
+  assert.ok(description.length <= 132, label + " description exceeds Chrome's 132-character limit");
   assert.ok(manifest.icons && Object.keys(manifest.icons).length > 0, `${label} icons must not be empty`);
   assertChromeVersion(manifest.version, label);
   assert.equal(Object.hasOwn(manifest, "key"), false, `${label} must not contain key`);
@@ -328,9 +333,11 @@ export function verifySafariArtifact({ root = ROOT, stagePath } = {}) {
     .map((entry) => entry.name)
     .sort();
   assert.ok(localeDirs.length > 0, "Safari build: _locales directory has no locale folders");
+  let english;
   for (const locale of localeDirs) {
     const messagesPath = join(localesDir, locale, "messages.json");
     const messages = readJson(messagesPath, `Safari _locales/${locale}/messages.json`);
+    if (locale === "en_US") english = messages;
     const brandName = resolveWebExtensionMessage(
       messages[SAFARI_BRAND_NAME_KEY],
       `Safari _locales/${locale}/messages.json[${SAFARI_BRAND_NAME_KEY}]`,
@@ -342,7 +349,8 @@ export function verifySafariArtifact({ root = ROOT, stagePath } = {}) {
     );
   }
   assert.deepStrictEqual(manifest, safariManifest(sourceManifest), "Safari manifest must be the Safari overlay of the source");
-  assert.ok(manifest.description.length <= 112, "Safari build: description exceeds the App Store's 112-character limit");
+  const description = manifestText(manifest.description, english, "Safari build: description");
+  assert.ok(description.length <= 112, "Safari build: description exceeds the App Store's 112-character limit");
   assertRuntimeFiles(manifest, (file) => existsSync(join(stagePath, file)), "Safari build");
   // Safari reads its generated background page's scripts as Latin-1, so code
   // (outside comments) must spell every non-ASCII character as an escape.
@@ -414,7 +422,9 @@ export function verifyReleaseArtifacts({
     );
   }
 
-  assertCwsManifest(cwsZip.manifest, "Chrome Web Store manifest");
+  const english = cwsZip.filesText["_locales/en_US/messages.json"];
+  assert.ok(english, "Chrome Web Store ZIP is missing _locales/en_US/messages.json");
+  assertCwsManifest(cwsZip.manifest, "Chrome Web Store manifest", JSON.parse(english));
   const stageReferences = assertRuntimeFiles(
     stageManifest,
     (path) => {

@@ -11,6 +11,8 @@ await import(new URL("../extension/native-browser/schemas.js", import.meta.url))
 await import(new URL("../extension/native-browser/schema-validator.js", import.meta.url));
 await import(new URL("../extension/native-browser/codec.js", import.meta.url));
 
+await import(new URL("../extension/lib/native_outbox.js", import.meta.url));
+const Outbox = globalThis.SolstoneNativeOutbox;
 const Live = globalThis.SolstoneNativeBrowser;
 const Constants = globalThis.SolstoneNativeBrowserConstants;
 const fixtureRoot = new URL("./fixtures/native-browser-1.1.0/", import.meta.url);
@@ -100,4 +102,26 @@ test("frozen 1.1.0 codec accepts state_payload_max frame", () => {
   const stateMax = Live.buildRecipe("state_payload_max");
   const decoded = Frozen.decode(stateMax.bytes, "host_to_extension");
   assert.equal(decoded.status, "accept");
+});
+
+test("live and frozen readers accept promoted snapshots without changing the saved skim", () => {
+  const base = batch("g", 100, 10);
+  const item = { inst: base.inst, batchId: base.batch_id, queuedAtMs: 100, destinationGeneration: "g",
+    records: [{ t: "delta" }], snapshotRecords: base.records, sendSnapshot: true, tagRecovery: true };
+  const wire = Outbox.buildWireBatch(item);
+  assert.equal(wire.records[0].snapshot_reason, "delivery_recovery");
+  assert.equal(base.records[0].snapshot_reason, undefined);
+  for (const codec of [Live, Frozen]) {
+    assert.equal(codec.decode(JSON.stringify(wire), "extension_to_host").status, "accept");
+  }
+
+  // An older outbox row can fill the entire wire budget before tagging.
+  delete item.tagRecovery;
+  base.records[0].pad = "";
+  base.records[0].pad = "x".repeat(Constants.EXTENSION_TO_HOST_MAX - Outbox.byteLengthOf(base));
+  const full = Outbox.buildWireBatch(item);
+  assert.equal(Outbox.byteLengthOf(full), Constants.EXTENSION_TO_HOST_MAX);
+  assert.equal(full.batch_id, item.batchId);
+  assert.equal(full.records[0].snapshot_reason, undefined);
+  assert.equal(Outbox.validateWireBatch(full), true);
 });

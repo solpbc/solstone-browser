@@ -20,6 +20,9 @@ await import(new URL("../extension/lib/hosts.js", import.meta.url));
 await import(new URL("../extension/lib/segment.js", import.meta.url));
 await import(new URL("../extension/lib/gate.js", import.meta.url));
 await import(new URL("../extension/lib/native_outbox.js", import.meta.url));
+await import(new URL("../extension/lib/env.js", import.meta.url));
+await import(new URL("../extension/lib/truncation_notices.js", import.meta.url));
+await import(new URL("../extension/lib/site_rules.js", import.meta.url));
 await import(new URL("../extension/lib/native_port.js", import.meta.url));
 
 const DB = globalThis.SolstoneDB;

@@ -17,6 +17,9 @@ await import(new URL("../extension/lib/segment.js", import.meta.url));
 await import(new URL("../extension/lib/gate.js", import.meta.url));
 await import(new URL("../extension/lib/left_out.js", import.meta.url));
 await import(new URL("../extension/lib/native_outbox.js", import.meta.url));
+await import(new URL("../extension/lib/env.js", import.meta.url));
+await import(new URL("../extension/lib/truncation_notices.js", import.meta.url));
+await import(new URL("../extension/lib/site_rules.js", import.meta.url));
 await import(new URL("../extension/lib/native_port.js", import.meta.url));
 await import(new URL("../extension/lib/router.js", import.meta.url));
 
@@ -68,6 +71,59 @@ class MockPort {
     }
   }
 }
+
+test("port: each exit retires host facts, rule timers and drains before reconnect", async () => {
+  const original = Outbox.markAllSnapshotRequired;
+  for (const exit of ["bye", "unsupported", "invalid", "disconnect", "timeout", "replace"]) {
+    const events = [], ports = [];
+    const controller = new PortController({
+      inst: "inst", runtimeId: Constants.HOSTS_AND_IDS.dev.chrome_id, now: () => 1,
+      connectNative() { const port = new MockPort(); ports.push(port); return port; },
+      schedule: () => 0, clearSchedule: id => events.push(["cancel", id]),
+      onStatusChange: status => events.push(status.handshake),
+    });
+    controller.connect();
+    const epoch = controller.opEpoch;
+    const about = { journal_current: true };
+    Object.assign(controller, {
+      about, aboutDeadline: 1000, desktop: { screen: true }, leftOutCapable: true,
+      drainOwner: {}, inflightBatch: {}, heldState: {}, promotedGeneration: "old",
+      ruleId: 7, outstandingRule: { id: 7 }, migrationQueue: ["example.test"],
+      ruleQueue: [{}], refusedHosts: new Set(["example.test"]), migrationBlocked: true,
+      migrationTimer: 0, lastRuleSentAt: 1, hostStateDeadline: 5000,
+    });
+    events.length = 0;
+    Outbox.markAllSnapshotRequired = async () => { events.push("snapshot"); };
+    try {
+      if (exit === "timeout") await controller.poll(2 + Constants.HANDSHAKE_MS_BUDGET);
+      if (exit === "replace") controller.connect();
+      if (exit === "disconnect") ports[0].disconnect();
+      if (exit === "bye") await ports[0].receive({ type: "bye", reason: "update" });
+      if (exit === "unsupported") await ports[0].receive({ type: "unsupported", protocol: 2, behind: "app" });
+      if (exit === "invalid") await ports[0].receive("{");
+    } finally {
+      Outbox.markAllSnapshotRequired = original;
+    }
+    const reconnect = exit === "timeout" || exit === "replace";
+    assert.equal(controller.opEpoch, epoch + (exit === "timeout" ? 2 : 1), exit);
+    assert.equal(ports[0].disconnected, true, exit);
+    assert.equal(controller.livePort, reconnect ? ports[1] : null, exit);
+    assert.equal(controller.about, reconnect ? null : about, exit);
+    if (!reconnect) assert.equal(controller.getStatus().about.journal_current, false);
+    assert.deepEqual(events[0], ["cancel", 0], exit);
+    assert.equal(events[1], exit === "replace" ? "pending" : "closed", exit);
+    if (exit === "unsupported" || exit === "replace") assert.ok(!events.includes("snapshot"));
+    else assert.equal(events[2], "snapshot", exit);
+    if (reconnect) assert.equal(events.at(-1), "pending");
+    for (const key of ["desktop", "inflightBatch", "heldState", "promotedGeneration", "outstandingRule",
+      "lastRuleSentAt", "migrationTimer", "hostStateDeadline"]) assert.equal(controller[key], null, exit + " " + key);
+    for (const key of ["drainOwner", "leftOutCapable", "migrationBlocked"]) assert.equal(controller[key], false, key);
+    assert.equal(controller.ruleId, 0);
+    assert.deepEqual(controller.ruleQueue, []);
+    assert.deepEqual(controller.migrationQueue, []);
+    assert.equal(controller.refusedHosts.size, 0);
+  }
+});
 
 test("handshake: sends hello on connect and accepts valid hello_ack", async () => {
   await resetDB();
@@ -773,7 +829,8 @@ test("port: generation transition promotes only each context head snapshot and p
   assert.equal(sent[2].batch_id, c1Head.batchId);
   assert.equal(sent[2].records.length, 1);
   assert.equal(sent[2].records[0].t, "segment_start");
-  assert.deepEqual(sent[2].records, (await DB.get("outbox", c1Head.batchId)).snapshotRecords);
+  assert.deepEqual(sent[2].records, (await DB.get("outbox", c1Head.batchId)).snapshotRecords.map(
+    record => ({ ...record, snapshot_reason: "delivery_recovery" })));
   assert.equal((await DB.get("outbox", c1Head.batchId)).sendSnapshot, true);
   assert.equal((await DB.get("outbox", c1Later.batchId)).sendSnapshot, false);
   assert.equal((await DB.get("outbox", c2Head.batchId)).sendSnapshot, true);
@@ -798,7 +855,8 @@ test("port: generation transition promotes only each context head snapshot and p
   assert.equal(sent[4].batch_id, c2Head.batchId);
   assert.equal(sent[4].records.length, 1);
   assert.equal(sent[4].records[0].t, "segment_start");
-  assert.deepEqual(sent[4].records, (await DB.get("outbox", c2Head.batchId)).snapshotRecords);
+  assert.deepEqual(sent[4].records, (await DB.get("outbox", c2Head.batchId)).snapshotRecords.map(
+    record => ({ ...record, snapshot_reason: "delivery_recovery" })));
   await mockPort.receive({
     type: "accepted", result: "accepted", batch_id: c2Head.batchId,
     destination_generation: "generation-b", inst, period_id: "period-b",

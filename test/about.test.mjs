@@ -7,7 +7,7 @@ import {readFileSync, readdirSync} from "node:fs";
 import {createHash} from "node:crypto";
 import "fake-indexeddb/auto";
 
-for (const path of ["native-browser/constants.js", "native-browser/schemas.js", "native-browser/schema-validator.js", "native-browser/codec.js", "lib/uuid.js", "lib/db.js", "lib/blocks.js", "lib/segment.js", "lib/hosts.js", "lib/gate.js", "lib/native_outbox.js", "lib/about.js", "lib/native_port.js"]) {
+for (const path of ["native-browser/constants.js", "native-browser/schemas.js", "native-browser/schema-validator.js", "native-browser/codec.js", "lib/uuid.js", "lib/db.js", "lib/blocks.js", "lib/segment.js", "lib/hosts.js", "lib/gate.js", "lib/native_outbox.js", "lib/about.js", "lib/env.js", "lib/truncation_notices.js", "lib/site_rules.js", "lib/native_port.js"]) {
   await import(new URL("../extension/" + path, import.meta.url));
 }
 const About = globalThis.SolstoneAbout, DB = globalThis.SolstoneDB, Outbox = globalThis.SolstoneNativeOutbox;

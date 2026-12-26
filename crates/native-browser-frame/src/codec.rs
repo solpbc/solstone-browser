@@ -212,7 +212,7 @@ fn schema_error(value: &Value, message_type: &str) -> DecodeError {
         ] {
             if value
                 .get(field)
-                .is_some_and(|v| !v.is_null() && v.as_str().is_none_or(|s| !allowed.contains(&s)))
+                .is_some_and(|v| v.as_str().is_none_or(|s| !allowed.contains(&s)))
             {
                 return DecodeError::new("invalid_enum");
             }

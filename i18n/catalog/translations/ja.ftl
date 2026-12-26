@@ -35,18 +35,18 @@ browser.chrome.inyourbrowser = ブラウザ内
 browser.chrome.itgoesto = 送り先
 
 browser.copy.accessdeniedhelp = { $surface ->
-   *[safari-desktop] サイトを含めるには、Safariのsolstone用の"Webサイト"設定で、そのサイトを"許可"にしてください。
-    [safari-mobile] サイトを含めるには、設定で"アプリ"、"Safari"、"機能拡張"、"solstone"の順に開き、そのサイトを"許可"にしてください。
+   *[safari-desktop] サイトを含めるには、Safariのsolstone用の「Webサイト」設定で、そのサイトを「許可」にしてください。
+    [safari-mobile] サイトを含めるには、設定で「アプリ」、「Safari」、「機能拡張」、「solstone」の順に開き、そのサイトを「許可」にしてください。
 }
 
 browser.copy.accessgrantedjoin = { $granted }
 
 browser.copy.accessgrantednote = { $surface ->
-   *[safari-desktop] Safariの"Webサイト"設定で"拒否"にしたサイトは、オフのままです。
-    [safari-mobile] 設定の"アプリ"、"Safari"、"機能拡張"、"solstone"で"拒否"にしたサイトは、オフのままです。
+   *[safari-desktop] Safariの「Webサイト」設定で「拒否」にしたサイトは、オフのままです。
+    [safari-mobile] 設定の「アプリ」、「Safari」、「機能拡張」、「solstone」で「拒否」にしたサイトは、オフのままです。
 }
 
-browser.copy.addblockedbelow = Safariは、{ $under }を許可している間、{ $arg1 }について確認を求めません。{ $arg3 }を追加するには、Safariの"Webサイト"設定で"許可"にしてください。
+browser.copy.addblockedbelow = Safariは、{ $under }を許可している間、{ $arg1 }について確認を求めません。{ $arg3 }を追加するには、Safariの「Webサイト」設定で「許可」にしてください。
 
 browser.copy.adddenied = 許可されませんでした。何も追加していません。
 
@@ -141,20 +141,20 @@ browser.copy.couldntcheck = { $browser ->
 browser.copy.couldntstart = サイトでの受け取りを開始できませんでした
 
 browser.copy.declineddesktop = { $browser ->
-    [firefox] 許可されませんでした。オンになっているのは、Firefoxがすでに許可しているサイトだけです。サイトを追加するには、そのサイトを開き、ブラウザのツールバーまたは拡張機能メニューからsolstoneを開いて、"このサイトを追加"を選んでください。
-    [edge] 許可されませんでした。オンになっているのは、Edgeがすでに許可しているサイトだけです。サイトを追加するには、そのサイトを開き、ブラウザのツールバーまたは拡張機能メニューからsolstoneを開いて、"このサイトを追加"を選んでください。
-    [chrome] 許可されませんでした。オンになっているのは、Chromeがすでに許可しているサイトだけです。サイトを追加するには、そのサイトを開き、ブラウザのツールバーまたは拡張機能メニューからsolstoneを開いて、"このサイトを追加"を選んでください。
-    [safari] 許可されませんでした。オンになっているのは、Safariがすでに許可しているサイトだけです。サイトを追加するには、そのサイトを開き、ブラウザのツールバーまたは機能拡張メニューからsolstoneを開いて、"このサイトを追加"を選んでください。
-   *[other] 許可されませんでした。オンになっているのは、お使いのブラウザがすでに許可しているサイトだけです。サイトを追加するには、そのサイトを開き、ブラウザのツールバーまたは拡張機能メニューからsolstoneを開いて、"このサイトを追加"を選んでください。
+    [firefox] 許可されませんでした。オンになっているのは、Firefoxがすでに許可しているサイトだけです。サイトを追加するには、そのサイトを開き、ブラウザのツールバーまたは拡張機能メニューからsolstoneを開いて、「このサイトを追加」を選んでください。
+    [edge] 許可されませんでした。オンになっているのは、Edgeがすでに許可しているサイトだけです。サイトを追加するには、そのサイトを開き、ブラウザのツールバーまたは拡張機能メニューからsolstoneを開いて、「このサイトを追加」を選んでください。
+    [chrome] 許可されませんでした。オンになっているのは、Chromeがすでに許可しているサイトだけです。サイトを追加するには、そのサイトを開き、ブラウザのツールバーまたは拡張機能メニューからsolstoneを開いて、「このサイトを追加」を選んでください。
+    [safari] 許可されませんでした。オンになっているのは、Safariがすでに許可しているサイトだけです。サイトを追加するには、そのサイトを開き、ブラウザのツールバーまたは機能拡張メニューからsolstoneを開いて、「このサイトを追加」を選んでください。
+   *[other] 許可されませんでした。オンになっているのは、お使いのブラウザがすでに許可しているサイトだけです。サイトを追加するには、そのサイトを開き、ブラウザのツールバーまたは拡張機能メニューからsolstoneを開いて、「このサイトを追加」を選んでください。
 }
 
-browser.copy.declinedipad = 許可されませんでした。オンになっているのは、Safariがすでに許可しているサイトだけです。サイトを追加するには、そのサイトを開き、Safariのアドレスバーにある機能拡張ボタンからsolstoneを開いて、"このサイトを追加"を選んでください。
+browser.copy.declinedipad = 許可されませんでした。オンになっているのは、Safariがすでに許可しているサイトだけです。サイトを追加するには、そのサイトを開き、Safariのアドレスバーにある機能拡張ボタンからsolstoneを開いて、「このサイトを追加」を選んでください。
 
-browser.copy.declinediphone = 許可されませんでした。オンになっているのは、Safariがすでに許可しているサイトだけです。サイトを追加するには、そのサイトを開き、Safariのページメニューからsolstoneを開いて、"このサイトを追加"を選んでください。
+browser.copy.declinediphone = 許可されませんでした。オンになっているのは、Safariがすでに許可しているサイトだけです。サイトを追加するには、そのサイトを開き、Safariのページメニューからsolstoneを開いて、「このサイトを追加」を選んでください。
 
 browser.copy.deniednote = { $surface ->
-   *[safari-desktop] このサイトを含めるには、Safariの"Webサイト"設定で"許可"にしてください。
-    [safari-mobile] このサイトを含めるには、設定で"アプリ"、"Safari"、"機能拡張"、"solstone"の順に開き、"許可"にしてください。
+   *[safari-desktop] このサイトを含めるには、Safariの「Webサイト」設定で「許可」にしてください。
+    [safari-mobile] このサイトを含めるには、設定で「アプリ」、「Safari」、「機能拡張」、「solstone」の順に開き、「許可」にしてください。
 }
 
 browser.copy.deniedtitle = { $browser ->
@@ -248,7 +248,7 @@ browser.copy.isntallowingeverywebsite = { $value1 }は、すべてのウェブ�
 
 browser.copy.leaveouthelp = bank.comを除外すると、www.bank.comやlogin.bank.comなど、bank.comのすべてのサイトとページが、別のページの中にある場合も含めて除外されます。除外したページの中に表示されるほかのサイトは、それも除外しない限り、引き続き共有されます。
 
-browser.copy.leaveoutneedsaccess = サイトを除外するには、solstoneアプリの設定で"アクセシビリティ"を許可してください。
+browser.copy.leaveoutneedsaccess = サイトを除外するには、solstoneアプリの設定で「アクセシビリティ」を許可してください。
 
 browser.copy.leaveoutnote = { $scope ->
    *[exact] 除外の対象は{ $host }です。そのページの中に表示されるほかのサイトは、引き続き共有されます。
@@ -335,7 +335,7 @@ browser.copy.step1cantreach = { $place ->
     [ipad] solstoneの拡張機能はこのipadのsolstoneアプリと一緒に動作し、アプリがないと何も受け取りません。このipadにまだsolstoneアプリがない場合は、{ $site }で入手してください。solstoneアプリが応答すると、このページは自動的に先へ進みます。
 }
 
-browser.copy.step1intakeoff = solstoneアプリの設定の"ソース"で、ブラウザのページをオンにしてください。このページは自動的に先へ進みます。
+browser.copy.step1intakeoff = solstoneアプリの設定の「ソース」で、ブラウザのページをオンにしてください。このページは自動的に先へ進みます。
 
 browser.copy.step1notpaired = { $place ->
    *[computer] このコンピューターのsolstoneアプリを、ジャーナルとペアリングしてください。ペアリングが終わると、このページは自動的に先へ進みます。
@@ -352,26 +352,26 @@ browser.copy.step1openapp = { $place ->
 browser.copy.step2pending = 上の手順が終わったら、ここで同意します。
 
 browser.copy.step3desktop = { $browser ->
-    [firefox] 共有したいサイトを開き、ブラウザのツールバーまたは拡張機能メニューからsolstoneを開いて、"このサイトを追加"を選んでください。Firefoxが許可を求めます。
-    [edge] 共有したいサイトを開き、ブラウザのツールバーまたは拡張機能メニューからsolstoneを開いて、"このサイトを追加"を選んでください。Edgeが許可を求めます。
-    [chrome] 共有したいサイトを開き、ブラウザのツールバーまたは拡張機能メニューからsolstoneを開いて、"このサイトを追加"を選んでください。Chromeが許可を求めます。
-    [safari] 共有したいサイトを開き、ブラウザのツールバーまたは機能拡張メニューからsolstoneを開いて、"このサイトを追加"を選んでください。Safariが許可を求めます。
-   *[other] 共有したいサイトを開き、ブラウザのツールバーまたは拡張機能メニューからsolstoneを開いて、"このサイトを追加"を選んでください。お使いのブラウザが許可を求めます。
+    [firefox] 共有したいサイトを開き、ブラウザのツールバーまたは拡張機能メニューからsolstoneを開いて、「このサイトを追加」を選んでください。Firefoxが許可を求めます。
+    [edge] 共有したいサイトを開き、ブラウザのツールバーまたは拡張機能メニューからsolstoneを開いて、「このサイトを追加」を選んでください。Edgeが許可を求めます。
+    [chrome] 共有したいサイトを開き、ブラウザのツールバーまたは拡張機能メニューからsolstoneを開いて、「このサイトを追加」を選んでください。Chromeが許可を求めます。
+    [safari] 共有したいサイトを開き、ブラウザのツールバーまたは機能拡張メニューからsolstoneを開いて、「このサイトを追加」を選んでください。Safariが許可を求めます。
+   *[other] 共有したいサイトを開き、ブラウザのツールバーまたは拡張機能メニューからsolstoneを開いて、「このサイトを追加」を選んでください。お使いのブラウザが許可を求めます。
 }
 
-browser.copy.step3ipad = 共有したいサイトを開き、Safariのアドレスバーにある機能拡張ボタンからsolstoneを開いて、"このサイトを追加"を選んでください。Safariが許可を求めます。
+browser.copy.step3ipad = 共有したいサイトを開き、Safariのアドレスバーにある機能拡張ボタンからsolstoneを開いて、「このサイトを追加」を選んでください。Safariが許可を求めます。
 
-browser.copy.step3iphone = 共有したいサイトを開き、Safariのページメニューからsolstoneを開いて、"このサイトを追加"を選んでください。Safariが許可を求めます。
+browser.copy.step3iphone = 共有したいサイトを開き、Safariのページメニューからsolstoneを開いて、「このサイトを追加」を選んでください。Safariが許可を求めます。
 
-browser.copy.stepextensionsleft = 左側の"機能拡張"の下にある"solstone"を選びます。
+browser.copy.stepextensionsleft = 左側の「機能拡張」の下にある「solstone」を選びます。
 
-browser.copy.stepforother = "その他のWebサイト"を"許可"にします。
+browser.copy.stepforother = 「その他のWebサイト」を「許可」にします。
 
-browser.copy.stepotherwebsites = "その他のWebサイト"を"許可"にします。
+browser.copy.stepotherwebsites = 「その他のWebサイト」を「許可」にします。
 
-browser.copy.stepsafariwebsites = Safariで"Safari" › "設定"を選び、"Webサイト"を開きます。
+browser.copy.stepsafariwebsites = Safariで「Safari」 › 「設定」を選び、「Webサイト」を開きます。
 
-browser.copy.stepsettingsapps = 設定で"アプリ"、"Safari"、"機能拡張"、"solstone"の順に開きます。
+browser.copy.stepsettingsapps = 設定で「アプリ」、「Safari」、「機能拡張」、「solstone」の順に開きます。
 
 browser.copy.stillallowseverywebsite = { $value1 }は、引き続きすべてのウェブサイトを許可しています。
 
@@ -384,8 +384,8 @@ browser.copy.truncation = このサイトで共有したものの一部は、長
 browser.copy.tryagain = 再試行
 
 browser.copy.unknownnote = { $surface ->
-   *[safari-desktop] Safariの"Webサイト"設定で"拒否"になっている場合は、受け取りません。
-    [safari-mobile] 設定の"アプリ"、"Safari"、"機能拡張"、"solstone"で"拒否"になっている場合は、受け取りません。
+   *[safari-desktop] Safariの「Webサイト」設定で「拒否」になっている場合は、受け取りません。
+    [safari-mobile] 設定の「アプリ」、「Safari」、「機能拡張」、「solstone」で「拒否」になっている場合は、受け取りません。
 }
 
 browser.copy.unknownstate = この拡張機能はこのページにアクセスできません
@@ -414,15 +414,15 @@ browser.extension.extensiontakesnothingfrom = この拡張機能は、プライ�
 
 browser.extension.extensiontakesonlysites = この拡張機能が受け取るのは追加したサイトだけで、そのすべてがジャーナルに入ります。
 
-browser.extension.onlysitesallowopen = 許可したサイトだけです。サイトを開き、ブラウザのツールバーまたは拡張機能メニューからsolstoneを開いて、"このサイトを追加"を選んでください。
+browser.extension.onlysitesallowopen = 許可したサイトだけです。サイトを開き、ブラウザのツールバーまたは拡張機能メニューからsolstoneを開いて、「このサイトを追加」を選んでください。
 
 browser.extension.onlysitessafarialready = オンになっているのは、Safariがすでに許可しているサイトだけです。すべてのサイトを共有するには:
 
-browser.extension.safaristillisnt = Safariは、まだすべてのウェブサイトを許可する設定になっていません。"すべてのWebサイト"（または"その他のWebサイト"）を"許可"にしてください。
+browser.extension.safaristillisnt = Safariは、まだすべてのウェブサイトを許可する設定になっていません。「すべてのWebサイト」（または「その他のWebサイト」）を「許可」にしてください。
 
-browser.extension.safaristillisnt2 = Safariは、まだすべてのウェブサイトを許可する設定になっていません。"その他のWebサイト"を"許可"にしてください。
+browser.extension.safaristillisnt2 = Safariは、まだすべてのウェブサイトを許可する設定になっていません。「その他のWebサイト」を「許可」にしてください。
 
-browser.extension.setallwebsitesother = "すべてのWebサイト"（または"その他のWebサイト"）を"許可"にします。
+browser.extension.setallwebsitesother = 「すべてのWebサイト」（または「その他のWebサイト」）を「許可」にします。
 
 browser.extension.shareall = 全体を共有
 
@@ -430,15 +430,15 @@ browser.extension.sharethemtoo = 許可されているサイトも共有
 
 browser.extension.sharingeverysiteincludes = すべてのサイトを共有すると、メールサイトとチャットサイトのメッセージと、入力してまだ送信していない言葉も含まれ、そのすべてがジャーナルに入ります。
 
-browser.extension.sitesetdenythere = そこで"拒否"にしたサイトは、オフのままです。
+browser.extension.sitesetdenythere = そこで「拒否」にしたサイトは、オフのままです。
 
-browser.extension.solstoneextensionleavesout = solstoneの拡張機能は、このページを除外しています。solstoneアプリは、"アクセシビリティ"が許可されるまで、ウェブサイトを除外できません。
+browser.extension.solstoneextensionleavesout = solstoneの拡張機能は、このページを除外しています。solstoneアプリは、「アクセシビリティ」が許可されるまで、ウェブサイトを除外できません。
 
 browser.extension.stopsharingeverysite = すべてのサイトの共有をやめる
 
-browser.extension.stopsharingeverysite2 = すべてのサイトの共有をやめるには、設定で"アプリ"、"Safari"、"機能拡張"、"solstone"の順に開き、"すべてのWebサイト"（または"その他のWebサイト"）を"確認"にしてください。
+browser.extension.stopsharingeverysite2 = すべてのサイトの共有をやめるには、設定で「アプリ」、「Safari」、「機能拡張」、「solstone」の順に開き、「すべてのWebサイト」（または「その他のWebサイト」）を「確認」にしてください。
 
-browser.extension.stopsharingeverysite3 = すべてのサイトの共有をやめるには、Safariの"Webサイト"設定で、"その他のWebサイト"を"確認"にしてください。
+browser.extension.stopsharingeverysite3 = すべてのサイトの共有をやめるには、Safariの「Webサイト」設定で、「その他のWebサイト」を「確認」にしてください。
 
 browser.failure.raw = 問題が発生しました: { $raw }
 
@@ -619,7 +619,7 @@ browser.status.cantreachgetapp = { $place ->
 }
 
 browser.status.cantreachreopen = { $place ->
-   *[computer] このコンピューターでsolstoneアプリを開いてください。すでに開いている場合は、アプリの設定の"ソース"を確認してください。
+   *[computer] このコンピューターでsolstoneアプリを開いてください。すでに開いている場合は、アプリの設定の「ソース」を確認してください。
     [iphone] 現在、このiphoneのsolstoneアプリは応答していません。この拡張機能は自動的にもう一度試します。
     [ipad] 現在、このipadのsolstoneアプリは応答していません。この拡張機能は自動的にもう一度試します。
 }
@@ -697,7 +697,7 @@ browser.status.notreaching = ジャーナルに届いていません
 
 browser.status.nowordyet = ジャーナルに届いているかどうかは、まだわかりません
 
-browser.status.openandadd = 共有したいサイトを開き、"このサイトを追加"を選んでください。
+browser.status.openandadd = 共有したいサイトを開き、「このサイトを追加」を選んでください。
 
 browser.status.pagesoff = solstoneアプリでブラウザのページがオフになっています
 
@@ -725,7 +725,7 @@ browser.status.storefull = { $place ->
     [ipad] このipadで、Safariのページを置いておく場所がいっぱいです。空きを作るには、solstoneアプリを開いてください。
 }
 
-browser.status.turnpageson = solstoneアプリの設定の"ソース"で、ブラウザのページをオンに戻してください。
+browser.status.turnpageson = solstoneアプリの設定の「ソース」で、ブラウザのページをオンに戻してください。
 
 browser.status.unavailable = 状態を確認できません
 
@@ -746,7 +746,7 @@ browser.status.untilyouadd = サイトを追加するまで、何も受け取り
 browser.status.untilyoudo = 完了するまで、何も受け取りません
 
 browser.status.updateapp = { $place ->
-   *[computer] この拡張機能を使うには、このコンピューターのsolstoneアプリを、より新しいバージョンにする必要があります。solstoneアプリの設定の"アップデート"を確認してください。
+   *[computer] この拡張機能を使うには、このコンピューターのsolstoneアプリを、より新しいバージョンにする必要があります。solstoneアプリの設定の「アップデート」を確認してください。
     [iphone] このiphoneのsolstoneアプリをアップデートしてください。
     [ipad] このipadのsolstoneアプリをアップデートしてください。
 }
@@ -762,9 +762,9 @@ browser.status.updatechecking = { $place ->
 browser.status.updateextension = solstoneの拡張機能をアップデートしてください
 
 browser.status.updatefirefoxmanual = { $place ->
-   *[computer] このコンピューターのsolstoneアプリには、この拡張機能のより新しいバージョンが必要です。Firefoxで"拡張機能とテーマ"を開き、歯車メニューから"今すぐ更新を確認"を選んでください。
-    [iphone] このiphoneのsolstoneアプリには、この拡張機能のより新しいバージョンが必要です。Firefoxで"拡張機能とテーマ"を開き、歯車メニューから"今すぐ更新を確認"を選んでください。
-    [ipad] このipadのsolstoneアプリには、この拡張機能のより新しいバージョンが必要です。Firefoxで"拡張機能とテーマ"を開き、歯車メニューから"今すぐ更新を確認"を選んでください。
+   *[computer] このコンピューターのsolstoneアプリには、この拡張機能のより新しいバージョンが必要です。Firefoxで「拡張機能とテーマ」を開き、歯車メニューから「今すぐ更新を確認」を選んでください。
+    [iphone] このiphoneのsolstoneアプリには、この拡張機能のより新しいバージョンが必要です。Firefoxで「拡張機能とテーマ」を開き、歯車メニューから「今すぐ更新を確認」を選んでください。
+    [ipad] このipadのsolstoneアプリには、この拡張機能のより新しいバージョンが必要です。Firefoxで「拡張機能とテーマ」を開き、歯車メニューから「今すぐ更新を確認」を選んでください。
 }
 
 browser.status.updatepending = { $place ->

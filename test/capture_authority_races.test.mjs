@@ -146,7 +146,7 @@ test("content: all-mode listeners schedule reads without walking a denied docume
 });
 
 test("content: timed-out and withdrawn browser executions cannot begin a later DOM walk", () => {
-  for (const withdraw of [h=>h.setTime(5001),h=>h.msg({kind:"permissionRemoved"})]) {
+  for (const withdraw of [h=>h.setTime(5001),h=>h.msg({kind:"leaseUpdate",livePatterns:[]})]) {
     const h=harness();
     h.requests[0]({ ...grant, broadGrant: true, livePatterns: ["*://*/*"], captureEpoch: 1 });
     h.tick();
@@ -168,7 +168,7 @@ test("content: current reply captures but expired or pre-stop replies never read
   h.tick();
   assert.equal(h.reads, 0);
   h = harness();
-  h.msg({ kind: "stop" });
+  h.msg({ kind: "leaseUpdate", livePatterns: [] });
   h.requests[0](grant);
   h.tick();
   assert.equal(h.reads, 0);

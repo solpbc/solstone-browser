@@ -64,15 +64,7 @@
       const everConnected = !!status.everConnected;
       const lossNotice = status.lossNotice;
 
-      const isEverySite = !status.fence && globalThis.SolstoneHosts?.everySiteLive?.(status.livePatterns) === true;
-      let siteCount = 0;
-      if (status.fence) {
-        siteCount = (status.fence.entries || []).length;
-      } else if (isEverySite) {
-        siteCount = 1;
-      } else if (Array.isArray(status.livePatterns)) {
-        siteCount = status.livePatterns.filter(p => !globalThis.SolstoneHosts?.isBroadPattern?.(p)).length;
-      }
+      const { isEverySite, siteCount } = globalThis.SolstoneHosts.siteSummary(status);
 
       const anyGrantedTabOpen = typeof extras.anyGrantedTabOpen === "boolean" ? extras.anyGrantedTabOpen :
         (typeof status.openTabs?.anyGrantedTabOpen === "boolean" ? status.openTabs.anyGrantedTabOpen : null);
@@ -105,8 +97,7 @@
           connecting: null,
         });
       } else if (behind === "app") {
-        const reason = platform === "linux" ? "" : mobile() ? t("browser.status.updateapp", { place: here() })
-          : t("browser.status.updateapp", { place: here() });
+        const reason = platform === "linux" ? "" : t("browser.status.updateapp", { place: here() });
         items.push({
           layer: 1,
           kind: "update-app",
@@ -153,8 +144,7 @@
           action = { id: "get-app", label: t("browser.status.getapp") };
         } else if (!everConnected || connected) {
           if (!everConnected) mark = "paused";
-          reason = mobile() ? t("browser.status.cantreachanswering", { place: here() })
-            : t("browser.status.cantreachanswering", { place: here() });
+          reason = t("browser.status.cantreachanswering", { place: here() });
         } else if (platform !== "linux") {
           reason = mobile() ? t("browser.status.cantreachanswering", { place: here() })
             : t("browser.status.cantreachreopen", { place: here() });
@@ -183,8 +173,7 @@
           badge: "",
           headline: t("browser.status.notpairedheadline"),
           sub: t("browser.status.untilpaired"),
-          reason: mobile() ? t("browser.status.notpaired", { place: here() })
-            : t("browser.status.notpaired", { place: here() }),
+          reason: t("browser.status.notpaired", { place: here() }),
           action: null,
           connecting: null,
         });
@@ -254,6 +243,10 @@
         items.push({ layer: 3, kind: "all-sites-registration", mark: "attention", badge: "!", headline: t("browser.copy.couldntstart"),
           sub: t("browser.status.nothingfrombrowser"), reason: C.accessCopy(brand).failedBody,
           action: { id: "retry-all-sites", label: t("browser.copy.tryagain") }, connecting: null });
+      } else if (status.fence && siteCount > 0 && !globalThis.SolstoneHosts.hasLiveBrowserGrant(status)) {
+        items.push({ layer: 3, kind: "fenced-not-granted", mark: "paused", badge: "",
+          headline: t("browser.popup.nottakenin"), sub: t("browser.status.nothingfrombrowser"),
+          reason: "", action: null, connecting: null });
       } else if (!isEverySite && siteCount === 0) {
         items.push({
           layer: 3,
@@ -282,7 +275,7 @@
           badge: "",
           headline: t("browser.status.noroom"),
           sub: t("browser.status.untilroom"),
-          reason: mobile() ? t("browser.status.storefull", { place: here() }) : t("browser.status.storefull", { place: here() }),
+          reason: t("browser.status.storefull", { place: here() }),
           action: null,
           connecting: null,
         });
@@ -308,7 +301,7 @@
             badge: "",
             headline: t("browser.status.noroom"),
             sub: t("browser.status.untilroom"),
-            reason: mobile() ? t("browser.status.storefull", { place: here() }) : t("browser.status.storefull", { place: here() }),
+            reason: t("browser.status.storefull", { place: here() }),
             action: null,
             connecting: null,
           });
@@ -337,7 +330,7 @@
             badge: "",
             headline: t("browser.status.noroom"),
             sub: t("browser.status.untilroom"),
-            reason: mobile() ? t("browser.status.storefull", { place: here() }) : t("browser.status.storefull", { place: here() }),
+            reason: t("browser.status.storefull", { place: here() }),
             action: null,
             connecting: null,
           });
@@ -381,7 +374,7 @@
           badge: "!",
           headline: t("browser.status.waitedweekheadline"),
           sub: "",
-          reason: mobile() ? t("browser.status.waitedweek", { place: here() }) : t("browser.status.waitedweek", { place: here() }),
+          reason: t("browser.status.waitedweek", { place: here() }),
           action: null,
           connecting: null,
         });
@@ -663,12 +656,12 @@
     const gateOpenFor = (granted) => granted && status.capturePermitted === true && leaseOpen && status.consentAccepted === true &&
       !status.paused && !status.pressure?.active && status.hostCapture === "permitted" && status.custody?.full !== true;
     const leftOutList = (status.excludedHosts || []).concat(status.appLeftOut || []);
-    const coveringSite = host && leftOutList.find((site) => globalThis.SolstoneHosts?.hostCovers ? globalThis.SolstoneHosts.hostCovers(site, host) : false);
+    const coveringSite = host && leftOutList.find((site) => globalThis.SolstoneHosts.leftOutCovers(site, host));
     if (coveringSite) {
       if (isEverySite) {
         return { kind: "excluded", label: t("browser.popup.leftout"), action: null };
       }
-      const appCovers = (status.appLeftOut || []).some((site) => globalThis.SolstoneHosts?.hostCovers ? globalThis.SolstoneHosts.hostCovers(site, host) : false);
+      const appCovers = (status.appLeftOut || []).some((site) => globalThis.SolstoneHosts.leftOutCovers(site, host));
       let action = null;
       if (!(appCovers && !status.leftOutCapable)) {
         action = { id: "include-site", host: coveringSite, label: t("browser.status.stopleavinghostout", {value1: String(coveringSite)}) };
@@ -698,10 +691,7 @@
       return { kind: "included", label: t("browser.popup.included"), action: null };
     }
 
-    const isPendingRemove = Array.isArray(status.pendingRemoveOrigins) && status.pendingRemoveOrigins.includes(entry);
-    const isGranted = !isPendingRemove && (globalThis.SolstoneHosts?.originGranted
-      ? globalThis.SolstoneHosts.originGranted(status, entry)
-      : false);
+    const isGranted = globalThis.SolstoneHosts.originGranted(status, entry);
 
     if (status.paused || status.hostCapture === "paused") {
       return {

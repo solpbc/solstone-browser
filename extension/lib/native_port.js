@@ -127,9 +127,7 @@
       this.lease = null;
       this.behind = null;
       this.pressure = { active: false };
-      this.siteRejection = null;
       this.lossNotice = null;
-      this.drift = null;
 
       this.drainOwner = false;
       this.inflightBatch = null;
@@ -160,25 +158,11 @@
       this.siteErrors = { registration: {}, enqueue: {} };
       this.allSitesRegistration = null;
       this.pauseWithApp = true;
-      this.startup = null;
-      this.siteGrant = null;
       this.clearedNotice = false;
       this.openTabs = { known: false, openOrigins: null, anyGrantedTabOpen: null };
       this.consentVersion = 0;
-      this.pauseWithApp = true;
-      this.siteWideOrigins = [];
-      this.pendingRemoveOrigins = [];
-      this.offeredOrigins = [];
-      this.declinedHosts = [];
-      this.declinedHostsKnown = false;
-      this.appLeftOut = [];
-      this.appLeftOutRaw = [];
-      this.appLeftOutEpoch = null;
-      this.appLeftOutRev = null;
       this.leftOutCapable = false;
       this.desktop = null;
-      this.adoptionNotices = [];
-      this.includeHolds = new Set();
       this.ruleQueue = [];
       this.excludedGen = 0;
       this.leftOutTail = Promise.resolve();
@@ -194,7 +178,6 @@
       this.lastRuleSentAt = null;
       this.migrationTimer = null;
       this.persistCfg = options.persistCfg || null;
-      this.onLapseReservation = options.onLapseReservation || null;
       this.lastCaptureMessage = null;
       this.heldState = null;
       this.promotedGeneration = null;
@@ -279,7 +262,6 @@
       else this.registration[origin] = status;
       const saved = await this.persistSiteMaps();
       if (!saved) this.registration = previous;
-      else if (this.ownerSites) this.ownerSites.registration = this.registration;
       return saved;
     }
 
@@ -288,7 +270,6 @@
       this.enqueue[origin] = code;
       const saved = await this.persistSiteMaps();
       if (!saved) this.enqueue = previous;
-      else if (this.ownerSites) this.ownerSites.enqueue = this.enqueue;
       return saved;
     }
 
@@ -306,9 +287,6 @@
       if (!saved) {
         this.registration = previous.registration;
         this.enqueue = previous.enqueue;
-      } else if (this.ownerSites) {
-        this.ownerSites.registration = this.registration;
-        this.ownerSites.enqueue = this.enqueue;
       }
       this.notify();
       return saved;
@@ -324,7 +302,6 @@
         if (kind === "registration") this.registration = previous;
         else this.enqueue = previous;
       } else {
-        if (this.ownerSites) this.ownerSites[kind] = target;
         this.notify();
       }
       return saved;
@@ -377,19 +354,6 @@
         throw Object.assign(new Error("notice capacity"), { code: "storage_error" });
       }
       return next;
-    }
-
-    recordTruncation(origin, id, observation) {
-      return this.serializeTruncation(async () => {
-        try {
-          const next = this.prepareTruncation(origin, id, observation);
-          if (!next) return { ok: true, recorded: false };
-          await DB.put("meta", next, "truncationByOrigin");
-          this.truncationByOrigin = next;
-          this.notify();
-          return { ok: true, recorded: observation?.omitted !== false };
-        } catch (_e) { return { ok: false, error: "storage_error" }; }
-      });
     }
 
     enqueueObservedSkim(args, origin, observation) {
@@ -449,9 +413,7 @@
     getStatus() {
       this.syncCaptureAuthority();
       const nowMs = this.now();
-      const originGranted = !this.sitePolicyPending && (this.fence !== null
-        ? (this.fence.entries || []).length > 0 && (this.livePatterns || []).length > 0
-        : (this.livePatterns || []).length > 0);
+      const originGranted = globalThis.SolstoneHosts.hasLiveBrowserGrant(this);
       const fresh = (this.hostStateDeadline == null || nowMs < this.hostStateDeadline) &&
         (!this.lease || this.lease.standing === true || nowMs < this.lease.receivedAt + this.lease.freshnessMs);
       const capturePermitted = fresh && this.capturePermitted === true;
@@ -514,9 +476,7 @@
         },
         registration: { ...(this.registration || {}) },
         enqueue: { ...(this.enqueue || {}) },
-        siteRejection: null,
         lossNotice: this.lossNotice ? { ...this.lossNotice } : null,
-        drift: this.drift ? { ...this.drift } : null,
         paused: !!this.paused,
         clearedNotice: !!this.clearedNotice,
         consentVersion: this.consentVersion,
@@ -554,7 +514,6 @@
       this.aboutDeadline = null;
       this.desktop = null;
       this.leftOutCapable = false;
-      this.includeHolds.clear();
       this.ruleQueue = [];
       this.opEpoch++;
       this.stateRevision++;
@@ -578,7 +537,6 @@
       this.hostFailure = null;
       this.custody = null;
       this.capturePermitted = false;
-      this.leftOutCapable = false;
       this.ruleId = 0;
       this.outstandingRule = null;
       this.migrationQueue = [];
@@ -1126,7 +1084,7 @@
       if (this.leftOutCapable) {
         const rawList = Array.isArray(this.appLeftOutRaw) ? this.appLeftOutRaw : [];
         for (const h of this.excludedHosts) {
-          if (!rawList.includes(h) && !this.migrationQueue.includes(h) && !this.refusedHosts.has(h) && !this.includeHolds.has(h)) {
+          if (!rawList.includes(h) && !this.migrationQueue.includes(h) && !this.refusedHosts.has(h)) {
             this.migrationQueue.push(h);
           }
         }
@@ -1137,49 +1095,17 @@
 
     commitLeftOut(patch, setCfg = this.persistCfg) {
       this.leftOutTail = this.leftOutTail.catch(() => {}).then(async () => {
-        const DB = globalThis.SolstoneDB;
-        let genAtStart = this.excludedGen;
-
-        if (patch.appLeftOut !== undefined && DB) await DB.put("meta", patch.appLeftOut, "appLeftOut");
-        if (patch.appLeftOutRaw !== undefined && DB) await DB.put("meta", patch.appLeftOutRaw, "appLeftOutRaw");
-        if (patch.appLeftOutEpoch !== undefined && DB) await DB.put("meta", patch.appLeftOutEpoch, "appLeftOutEpoch");
-        if (patch.appLeftOutRev !== undefined && DB) await DB.put("meta", patch.appLeftOutRev, "appLeftOutRev");
-        if (patch.excludedHosts !== undefined && DB) await DB.put("meta", patch.excludedHosts, "excludedHosts");
-
-        const persist = typeof setCfg === "function" ? setCfg : this.persistCfg;
-        if (typeof persist === "function") {
-          await persist(patch);
-        }
-
-        while (this.excludedGen !== genAtStart) {
-          genAtStart = this.excludedGen;
-          if (DB) await DB.put("meta", [...this.excludedHosts], "excludedHosts");
-          if (typeof persist === "function") {
-            await persist({ excludedHosts: [...this.excludedHosts] });
-          }
+        if (typeof setCfg !== "function") return;
+        // A queued app frame can predate an owner change. Save the current
+        // local list with its app state, then catch changes during the write.
+        let gen = this.excludedGen;
+        await setCfg({ ...patch, excludedHosts: [...this.excludedHosts] });
+        while (gen !== this.excludedGen) {
+          gen = this.excludedGen;
+          await setCfg({ excludedHosts: [...this.excludedHosts] });
         }
       });
       return this.leftOutTail;
-    }
-
-    async commitInclude(host, setCfg = this.persistCfg) {
-      this.includeHolds.add(host);
-      try {
-        await this.commitLeftOut({ excludedHosts: this.excludedHosts.filter((h) => h !== host) }, setCfg);
-      } catch (err) {
-        this.includeHolds.delete(host);
-        throw err;
-      }
-      this.excludedHosts = this.excludedHosts.filter((h) => h !== host);
-      this.excludedGen++;
-      this.includeHost(host);
-      await this.commitLeftOut({ excludedHosts: [...this.excludedHosts] }, setCfg);
-      this.includeHolds.delete(host);
-      if (typeof this.syncSiteRegistrations === "function") {
-        this.syncSiteRegistrations().catch(() => {});
-      }
-      this.notify();
-      return { ok: true, host, out: false };
     }
 
     includeHost(host) {
@@ -1253,7 +1179,6 @@
       while (this.migrationQueue.length > 0) {
         const candidate = this.migrationQueue[0];
         const valid = this.excludedHosts.includes(candidate) &&
-          !this.includeHolds.has(candidate) &&
           !(this.appLeftOutRaw && this.appLeftOutRaw.includes(candidate)) &&
           (H?.excludedHostname ? H.excludedHostname(candidate) === candidate : true) &&
           !this.refusedHosts.has(candidate);
@@ -1285,7 +1210,6 @@
         return;
       }
       const isValid = this.excludedHosts.includes(nextHost) &&
-        !this.includeHolds.has(nextHost) &&
         !(this.appLeftOutRaw && this.appLeftOutRaw.includes(nextHost)) &&
         (H?.excludedHostname ? H.excludedHostname(nextHost) === nextHost : true) &&
         !this.refusedHosts.has(nextHost);
@@ -1329,7 +1253,6 @@
       this.custody = null;
       this.desktop = null;
       this.leftOutCapable = false;
-      this.includeHolds.clear();
       this.ruleQueue = [];
       Outbox.markAllSnapshotRequired().catch(() => {});
       this.notify();
@@ -1390,14 +1313,6 @@
       const held = this.pressure.active && this.pressure.blockedAtBytes != null && cap.totalBytes >= this.pressure.blockedAtBytes;
       this.pressure = held ? this.pressure : cap.pressure;
       this.lossNotice = (await DB.get("meta", "lossNotice")) || null;
-    }
-
-    async dismissLoss(seq) {
-      if (this.lossNotice && this.lossNotice.seq === seq) {
-        this.lossNotice = null;
-        this.notify();
-      }
-      return Outbox.dismissLoss(seq);
     }
 
     async drain() {

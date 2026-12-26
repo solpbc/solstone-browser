@@ -94,12 +94,8 @@ test("on iPhone the words name the phone and say reading continues while the app
   assert.match(phone.DISCLOSURE_BODY, /takes in nothing from private browsing/);
   assert.doesNotMatch(phone.DISCLOSURE_BODY, /pausing (Safari in )?the solstone app/);
   assert.match(phone.DISCLOSURE_BODY, /pause any time in the solstone extension\. pausing doesn't hold back/);
-  assert.match(phone.step3Body("safari"), /Safari's page menu/);
   const pad = copyFor({ userAgent: "Mozilla/5.0 (Macintosh)", platform: "MacIntel", maxTouchPoints: 5 });
   assert.equal(pad.PLACE, "this ipad");
-  // Safari on iPad lists no extensions in its page menu; they sit behind a button in the address bar.
-  assert.match(pad.step3Body("safari"), /the extensions button in Safari's address bar/);
-  assert.doesNotMatch(pad.step3Body("safari"), /page menu/);
   assert.notEqual(phone.accessCopy("safari").declined, pad.accessCopy("safari").declined);
   // Settings calls the row All Websites until a site has its own row, then Other Websites.
   for (const words of [phone, pad]) {

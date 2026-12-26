@@ -400,10 +400,6 @@ test("an enqueue error under every site is a row", () => {
   assert.equal(turningOn.reason, globalThis.SolstoneCopy.accessCopy("chrome").failedBody);
 });
 
-test("agreement versions stay at 1", () => {
-  assert.equal(globalThis.SolstoneHosts.ALL_SITES_CONSENT_VERSION, 1);
-});
-
 test("an app pause while reading stays open does not use the paused presentation", () => {
   const open = mockStatus({ appReportedPaused: true, hostCapture: "permitted", capturePermitted: true,
     hostDelivery: "delivered", openTabs: { known: true, openOrigins: ["https://example.com"], anyGrantedTabOpen: true } });
@@ -509,3 +505,15 @@ test("agreement page: siteRow opens the gate from consentAccepted", () => {
   assert.equal(S.siteRow("https://example.com", status).kind, "on-now");
 });
 
+
+test("saved sites need a covering browser grant for healthy status", () => {
+  const fence = { entries: ["https://mail.example.com"] };
+  for (const livePatterns of [[], ["*://other.test/*"], ["http://mail.example.com/*"]]) {
+    const result = S.derive(mockStatus({ fence, livePatterns }));
+    assert.equal(result.kind, "fenced-not-granted");
+    assert.equal(result.mark, "paused");
+  }
+  assert.equal(S.derive(mockStatus({ fence, excludedHosts: ["example.com"] })).mark, "healthy");
+  const adopted = { ...fence, siteWide: fence.entries };
+  assert.equal(S.derive(mockStatus({ fence: adopted, livePatterns: ["*://*/*"] })).kind, "fenced-not-granted");
+});

@@ -403,24 +403,6 @@
     });
   }
 
-  async function markSnapshotRequired(inst, ctx) {
-    const ctxKey = contextKeyFor(inst, ctx);
-    return DB.tx("producer", "readwrite", (producerStore, t) => {
-      const req = producerStore.get(ctxKey);
-      req.onsuccess = () => {
-        try {
-          const cursor = req.result;
-          if (cursor) {
-            cursor.snapshotRequired = true;
-            producerStore.put(cursor);
-          }
-        } catch (err) {
-          fail(t, err);
-        }
-      };
-    });
-  }
-
   async function markAllSnapshotRequired() {
     return DB.tx("producer", "readwrite", (producerStore, t) => {
       const req = producerStore.getAll();
@@ -694,7 +676,6 @@
     getHead,
     getAll,
     removeBatch,
-    markSnapshotRequired,
     markAllSnapshotRequired,
     pruneCursor,
     retainCursors,

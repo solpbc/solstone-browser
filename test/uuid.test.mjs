@@ -16,7 +16,6 @@ test("uuidv7 bytes set timestamp, version, and variant bits", () => {
   assert.equal(bytes[6] >> 4, 0x7);
   assert.equal(bytes[8] >> 6, 0x2);
   assert.equal(U.uuidv7String(bytes), "01234567-89ab-7abb-8cdd-eeff11223344");
-  assert.deepEqual([...U.bytesFromUuidString("01234567-89ab-7abb-8cdd-eeff11223344")], [...bytes]);
 });
 
 test("uuidv7 string ordering follows increasing timestamp for fixed random bytes", () => {

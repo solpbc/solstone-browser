@@ -1439,6 +1439,14 @@ test("port: poll connects without expiry retirement or creating a loss notice", 
   assert.equal(await DB.get("meta", "lossNotice"), undefined);
 });
 
+function enqueueClipped(port, origin, documentId) {
+  return port.enqueueObservedSkim({
+    inst: port.inst, ctx: "ctx-" + documentId, destinationGeneration: "gen-1",
+    senderUrl: origin + "/", site: new URL(origin).hostname, title: "Example",
+    adapter: "generic", blocks: [{ id: "b1", text: documentId }], nowMs: 1000,
+  }, origin, { slot: documentId, documentId, omitted: true, clips: ["text"] });
+}
+
 test("port: accepted receipt does not clear registration or truncation state", async () => {
   await resetDB();
   const mockPort = new MockPort();
@@ -1450,7 +1458,7 @@ test("port: accepted receipt does not clear registration or truncation state", a
 
   await controller.setRegistration("https://example.com", "reload");
   await controller.setRegistration("https://other.com", "reload");
-  await controller.recordTruncation("https://example.com", "occurrence-1");
+  await enqueueClipped(controller, "https://example.com", "occurrence-1");
 
   const batchId = "a".repeat(32);
 
@@ -1493,9 +1501,9 @@ test("port: dismissTruncation dismisses through the named occurrence for one ori
     runtimeId: "fgfnkcefedeheoeamppkiiloncfekakf",
   });
 
-  await controller.recordTruncation("https://example.com", "1");
-  await controller.recordTruncation("https://example.com", "2");
-  await controller.recordTruncation("https://other.com", "x");
+  await enqueueClipped(controller, "https://example.com", "1");
+  await enqueueClipped(controller, "https://example.com", "2");
+  await enqueueClipped(controller, "https://other.com", "x");
 
   assert.equal(controller.truncationByOrigin["https://example.com"].count, 2);
   const res1 = await controller.dismissTruncation("https://example.com", "trunc-1");
@@ -1519,9 +1527,9 @@ test("port: dismissed earlier occurrences stay suppressed without affecting anot
 
   const origin = "https://example.com";
   const otherOrigin = "https://other.com";
-  await controller.recordTruncation(origin, "doc-a");
-  await controller.recordTruncation(origin, "doc-b");
-  await controller.recordTruncation(otherOrigin, "other-doc");
+  await enqueueClipped(controller, origin, "doc-a");
+  await enqueueClipped(controller, origin, "doc-b");
+  await enqueueClipped(controller, otherOrigin, "other-doc");
   const otherBeforeDismiss = structuredClone(controller.truncationByOrigin[otherOrigin]);
 
   assert.deepEqual(await controller.dismissTruncation(origin, "trunc-2"), {ok:true, dismissed:true});
@@ -1530,12 +1538,12 @@ test("port: dismissed earlier occurrences stay suppressed without affecting anot
   assert.deepEqual(controller.truncationByOrigin[otherOrigin], otherBeforeDismiss);
 
   const beforeRepeats = notifications;
-  assert.deepEqual(await controller.recordTruncation(origin, "doc-a"), {ok:true, recorded:false});
-  assert.deepEqual(await controller.recordTruncation(origin, "doc-b"), {ok:true, recorded:false});
+  await enqueueClipped(controller, origin, "doc-a");
+  await enqueueClipped(controller, origin, "doc-b");
   assert.equal(controller.truncationByOrigin[origin].count, 0);
   assert.equal(notifications, beforeRepeats);
 
-  assert.deepEqual(await controller.recordTruncation(origin, "doc-c"), {ok:true, recorded:true});
+  await enqueueClipped(controller, origin, "doc-c");
   assert.equal(controller.truncationByOrigin[origin].count, 1);
   assert.equal(controller.truncationByOrigin[origin].newestId, "trunc-3");
   assert.deepEqual(controller.truncationByOrigin[otherOrigin], otherBeforeDismiss);
@@ -1550,28 +1558,31 @@ test("port: truncation counts exceed sixteen, deduplicate, and roll back failed 
     onStatusChange: () => { notifications++; },
   });
   const origin = "https://example.com";
-  assert.equal((await controller.recordTruncation(origin, "1")).recorded, true);
-  assert.equal((await controller.recordTruncation(origin, "1")).recorded, false);
+  await enqueueClipped(controller, origin, "1");
+  assert.equal(controller.truncationByOrigin[origin].count, 1);
+  await enqueueClipped(controller, origin, "1");
   assert.equal(controller.truncationByOrigin[origin].count, 1);
   assert.equal(notifications, 1);
-  for (let id = 2; id <= 17; id++) await controller.recordTruncation(origin, String(id));
+  for (let id = 2; id <= 17; id++) await enqueueClipped(controller, origin, String(id));
   assert.equal(controller.truncationByOrigin[origin].count, 17);
-  assert.equal(controller.truncationByOrigin[origin].documents["1"].id, "1");
+  assert.equal(controller.truncationByOrigin[origin].documents["1"].documentId, "1");
   assert.equal(controller.truncationByOrigin[origin].newestId, "trunc-17");
 
-  const previousPut = DB.put;
-  DB.put = async () => { throw new Error("fixture storage failure"); };
+  const previousPut = IDBObjectStore.prototype.put;
+  IDBObjectStore.prototype.put = function (value, key) {
+    if (this.name === "meta" && key === "truncationByOrigin") throw new Error("fixture storage failure");
+    return previousPut.call(this, value, key);
+  };
   const beforeFailure = notifications;
   try {
-    const record = await controller.recordTruncation(origin, "18");
-    assert.deepEqual(record, {ok:false, error:"storage_error"});
+    await assert.rejects(enqueueClipped(controller, origin, "18"));
     assert.equal(controller.truncationByOrigin[origin].count, 17);
     const dismiss = await controller.dismissTruncation(origin, "trunc-2");
     assert.deepEqual(dismiss, {ok:false, error:"storage_error"});
-    assert.equal(controller.truncationByOrigin[origin].documents["1"].id, "1");
+    assert.equal(controller.truncationByOrigin[origin].documents["1"].documentId, "1");
     assert.equal(notifications, beforeFailure);
   } finally {
-    DB.put = previousPut;
+    IDBObjectStore.prototype.put = previousPut;
   }
 });
 
@@ -1582,11 +1593,11 @@ test("port: truncation records do not evict origins at the former 48-row cap", a
     runtimeId: "fgfnkcefedeheoeamppkiiloncfekakf",
   });
   await Promise.all([
-    controller.recordTruncation("https://site0.example", "document-0"),
-    controller.recordTruncation("https://site1.example", "document-1"),
+    enqueueClipped(controller, "https://site0.example", "document-0"),
+    enqueueClipped(controller, "https://site1.example", "document-1"),
   ]);
   for (let i = 2; i < 49; i++) {
-    await controller.recordTruncation("https://site" + i + ".example", "document-" + i);
+    await enqueueClipped(controller, "https://site" + i + ".example", "document-" + i);
   }
   assert.equal(Object.keys(controller.truncationByOrigin).length, 49);
   assert.equal(controller.truncationByOrigin["https://site0.example"].count, 1);
@@ -2294,52 +2305,24 @@ test("port: include(x.com) awaiting save when new-epoch frame drops bank.com ser
   });
   await controller.leftOutTail;
 
-  const originalPut = DB.put;
-  let putCount = 0;
-  DB.put = async (...args) => {
-    if (args[0] === "meta" && args[2] === "excludedHosts") {
-      putCount++;
-      if (putCount === 1) {
-        const H = globalThis.SolstoneHosts;
-        const res = globalThis.SolstoneLeftOut.applyList({
-          epoch: "E2",
-          rev: 1,
-          savedEpoch: controller.appLeftOutEpoch,
-          savedRev: controller.appLeftOutRev,
-          savedList: controller.appLeftOut,
-          savedRawList: controller.appLeftOutRaw,
-          localExcluded: controller.excludedHosts,
-          frameList: [],
-          normalizeHost: (h) => (H ? H.excludedHostname(h) : h),
-        });
-        controller.excludedHosts = res.localExcluded;
-        controller.appLeftOut = res.list;
-        controller.appLeftOutRaw = res.rawList;
-        controller.appLeftOutEpoch = res.epoch;
-        controller.appLeftOutRev = res.rev;
-        controller.excludedGen++;
-      }
-    }
-    return originalPut.apply(DB, args);
-  };
-
-  try {
-    await controller.commitInclude("x.com");
-
-    assert.ok(controller.excludedHosts.includes("bank.com"));
-    assert.equal(controller.excludedHosts.includes("x.com"), false);
-    assert.equal(globalThis.SolstoneHosts.originGranted(controller, "https://bank.com"), false);
-
-    const metaExcluded = await DB.get("meta", "excludedHosts");
-    assert.ok(metaExcluded && metaExcluded.includes("bank.com"));
-    assert.equal(metaExcluded.includes("x.com"), false);
-    if (cfg?.excludedHosts) {
-      assert.ok(cfg.excludedHosts.includes("bank.com"));
-      assert.equal(cfg.excludedHosts.includes("x.com"), false);
-    }
-  } finally {
-    DB.put = originalPut;
-  }
+  const id = controller.runtimeId;
+  const result = await Router.route({ cmd: "setLeftOut", host: "x.com", out: false },
+    { id, url: `chrome-extension://${id}/popup.html` }, {
+      runtimeId: id, port: controller,
+      setCfg: async patch => {
+        if (controller.appLeftOutEpoch === "E1") {
+          assert.equal(controller.excludedHosts.includes("x.com"), true);
+          await mockPort.receive({ ...state("state"), left_out: [], left_out_epoch: "E2", left_out_rev: 1 });
+        }
+        await controller.persistCfg(patch);
+      },
+    });
+  assert.equal(result.ok, true);
+  await controller.leftOutTail;
+  assert.equal(controller.appLeftOutEpoch, "E2");
+  assert.deepEqual(controller.excludedHosts, ["bank.com"]);
+  assert.deepEqual(cfg.excludedHosts, ["bank.com"]);
+  assert.equal(globalThis.SolstoneHosts.originGranted(controller, "https://bank.com"), false);
 });
 
 test("port: AC8 migration sends one at a time at 1s pacing and does not retry refused hosts", async () => {

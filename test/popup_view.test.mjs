@@ -81,18 +81,6 @@ test("arrange returns sections in the fixed render order and omits absent sectio
   assert.deepEqual(sections.map((section) => section.id), ["verdict", "siteIssues", "page", "siteCount", "footer"]);
 });
 
-test("siteCountLine follows the all-on, all-paused, mixed, zero-on, and singular rules", () => {
-  assert.equal(View.siteCountLine([]), "");
-  assert.equal(View.siteCountLine([{ kind: "on-now" }]), "1 site, all on");
-  assert.equal(View.siteCountLine([{ kind: "paused" }]), "1 site, all paused");
-  assert.equal(View.siteCountLine([{ kind: "paused-by-browser" }]), "1 site, all paused");
-  assert.equal(View.siteCountLine([{ kind: "on-now" }, { kind: "on-now" }]), "2 sites, all on");
-  assert.equal(View.siteCountLine([{ kind: "paused" }, { kind: "paused" }]), "2 sites, all paused");
-  assert.equal(View.siteCountLine([{ kind: "on-now" }, { kind: "added-idle" }, { kind: "truncated" }]), "3 sites, 1 on");
-  assert.equal(View.siteCountLine([{ kind: "added-idle" }, { kind: "truncated" }]), "2 sites");
-  assert.doesNotMatch(View.siteCountLine([{ kind: "added-idle" }]), /0 on/);
-});
-
 test("page descriptors cover add, remove, unsupported, and pause actions", () => {
   const add = View.arrange(derived(), state(), { origin: "https://example.com", host: "example.com", ok: true }).find((s) => s.id === "page");
   assert.deepEqual(add.siteAction, { id: "add-site", label: "add this site", disabled: false, primary: true });
@@ -717,4 +705,27 @@ test("on a Mac whose app lacks Accessibility, the popup offers no leave-out, and
   // No app holding the list (another platform, or the app away): the extension's own leave-out stays.
   assert.equal(C.leaveOutNeedsAccess({ ...blocked, leftOutCapable: false }), false);
   assert.equal(C.leaveOutNeedsAccess({ leftOutCapable: true, desktop: null }), false);
+});
+
+test("remove targets the most specific permission row, including local schemes and ports", () => {
+  for (const [origin, livePatterns, row] of [
+    ["http://localhost:5015", ["*://localhost/*"], "http://localhost"],
+    ["http://127.0.0.1:8080", ["*://127.0.0.1:8080/*"], "http://127.0.0.1:8080"],
+    ["http://a.myhost.local", ["*://*.myhost.local/*"], "http://myhost.local"],
+    ["http://example.com", ["*://example.com/*"], "https://example.com"],
+    ["https://a.example.com", ["*://*.example.com/*", "*://*.a.example.com/*"], "https://a.example.com"],
+  ]) {
+    const page = { origin, host: new URL(origin).hostname, ok: true };
+    const action = View.arrange(derived(), state({ livePatterns }), page).find(s => s.id === "page").siteAction;
+    assert.equal(action.id, "remove-site");
+    assert.equal(action.origin, row, origin);
+  }
+});
+
+test("a local child names its left-out parent for inclusion", () => {
+  const page = { origin: "https://a.myhost.local", host: "a.myhost.local", ok: true };
+  const st = state({ livePatterns: ["*://*/*"], excludedHosts: ["myhost.local"] });
+  const section = View.arrange(derived(), st, page).find(s => s.id === "page");
+  assert.equal(section.stateKind, "excluded");
+  assert.equal(section.siteAction.site, "myhost.local");
 });

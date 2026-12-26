@@ -181,23 +181,17 @@ test("the options binder drives Welcome mode, disclosure agreement, and Settings
     "warmCard", "warmKinship0", "warmKinship1", "warmKinship2", "stepsCard",
     "step1Section", "step1HeadingRow", "step1Check", "step1Heading", "step1Body", "step1Actions", "step1ActionBtn",
     "step2Section", "step2HeadingRow", "step2Check", "step2Heading", "step2Content", "step2DisclosureBody",
-    "step2PendingText", "step2Actions", "agreeDisclosureBtn", "step2Completed", "step2ReReadDetails", "step2ReadAgain", "step2ReReadBody",
-    "step3Section", "step3HeadingRow", "step3Check", "step3Heading", "step3Content", "step3Body", "welcomeOffersBlock", "welcomeSiteList",
+    "step2PendingText",
     "statusCard", "statusLead", "statusStateChip", "statusReason", "sitesCard",
     "statusAlso", "statusActions", "sitesHeading", "siteInputLabel", "siteModeHelp",
-    "modeSelected", "modeSelectedTitle", "modeSelectedCurrent", "modeSelectedBody", "modeSelectedBtn",
-    "modeAll", "modeAllTitle", "modeAllCurrent", "modeAllBody", "modeAllBtn", "broadInSelectedNote",
-    "accessPanel", "accessGranted", "accessMissing", "accessTitle", "accessBody", "accessSteps", "accessReturn",
-    "accessAllow", "accessCheck", "accessChecking", "accessDenied", "accessDeniedTitle", "accessDeniedList", "accessDeniedHelp",
-    "offersBlock", "listHeading", "regrant", "regrantLine", "regrantBtn", "exactOnly", "exactOnlyLine", "exactOnlyBtn", "siteInputError", "leftOutDetails", "leftOutSummary", "leftOutList", "leftOutNote", "keptNote", "siteDisclosureLeaveOut",
-    "sitesMain", "addForm", "newHost", "addBtn", "siteList", "siteDisclosure",
-    "siteDisclosureTitle", "siteDisclosureWhat", "siteDisclosureUnsent", "siteDisclosureDestination",
-    "siteDisclosureDestinationDetail", "siteDisclosureChrome", "siteDisclosureConfirm",
-    "siteDisclosureCancel", "pauseWithAppCard", "pauseWithApp", "disclosureCard",
+    "accessPanel", "accessMissing", "accessTitle", "accessBody", "accessSteps", "accessReturn",
+    "accessAllow", "accessCheck", "accessChecking",
+    "listHeading", "siteInputError", "leftOutDetails", "leftOutSummary", "leftOutList", "leftOutNote",
+    "sitesMain", "addForm", "newHost", "addBtn", "siteList",
+    "pauseWithAppCard", "pauseWithApp", "disclosureCard",
     "disclosureDetails", "settingsDisclosureBody", "actionMessage", "pageFooter", "ver", "optionsMark",
   ];
   const nodes = Object.fromEntries(ids.map((id) => [id, new FakeNode(id)]));
-  nodes.siteDisclosure.hidden = true;
   const documentListeners = {};
   globalThis.document = {
     getElementById: (id) => nodes[id],
@@ -348,8 +342,6 @@ test("the options binder drives Welcome mode, disclosure agreement, and Settings
   assert.equal(nodes.step1Heading.textContent, globalThis.SolstoneStatus.welcomeHold(liveState).heading);
   assert.equal(nodes.step1Check.hidden, false);
   assert.equal(nodes.welcomeView.dataset.rules, "chrome");
-  assert.equal(nodes.agreeDisclosureBtn.hidden, true);
-  assert.equal(nodes.step3Section.hidden, true);
   assert.equal(findId(nodes.welcomeView, "firstRunEverySite").dataset.act, "agree");
   assert.equal(findId(nodes.welcomeView, "firstRunOneSite").dataset.act, "agree");
   assert.equal(findId(nodes.welcomeView, "firstRunEverySite").hidden, false);
@@ -380,9 +372,6 @@ test("the options binder drives Welcome mode, disclosure agreement, and Settings
   assert.equal(nodes.siteModeHelp.textContent, C.addHelp(liveState.brand));
   assert.equal(nodes.welcomeView.hidden, true);
   assert.equal(nodes.settingsView.hidden, false);
-  assert.equal(nodes.modeSelected.hidden, true);
-  assert.equal(nodes.modeAll.hidden, true);
-  assert.equal(nodes.step2ReReadBody.textContent, C.DISCLOSURE_BODY.replace(/^- /gm, "").replaceAll("\n", ""));
 
   const settle = async () => { for (let i = 0; i < 5; i++) await new Promise((resolve) => setImmediate(resolve)); };
   const savedState = liveState;
@@ -622,7 +611,6 @@ test("the options binder drives Welcome mode, disclosure agreement, and Settings
   nodes.newHost.value = "https://mail.google.com/mail/u/0/";
   await nodes.addForm.listeners.submit({ preventDefault() {} });
   assert.equal(nodes.actionMessage.textContent, "mail.google.com is already on your list.");
-  assert.equal(nodes.siteDisclosure.hidden, true);
   assert.equal(sentMessages.slice(before).some((message) => message.cmd === "intendAddOrigin"), false);
 
   // Adding while it can't happen (paused, app away) says so instead of nothing.
@@ -891,17 +879,15 @@ test("options: cleared notice precedes welcome, and the share sentences use acce
     "pageHeader", "pageTitle", "pageSubTitle", "welcomeView", "settingsView",
     "warmCard", "warmKinship0", "warmKinship1", "warmKinship2",
     "step1Heading", "step1Check", "step1Body", "step1ActionBtn",
-    "step2Heading", "step2Check", "step2Content", "step2PendingText", "agreeDisclosureBtn", "step2Completed",
-    "step2DisclosureBody", "step2ReReadBody", "step3Heading", "step3Content", "step3Check", "step3Body",
-    "welcomeSiteList",
+    "step2Heading", "step2Check", "step2Content", "step2PendingText",
+    "step2DisclosureBody",
     "statusCard", "statusLead", "statusStateChip", "statusReason", "statusAlso", "statusActions",
-    "sitesHeading", "siteInputLabel", "siteModeHelp", "modeSelected", "modeAll", "offersBlock",
-    "broadInSelectedNote", "accessPanel", "accessGranted", "accessMissing", "accessTitle", "accessBody",
+    "sitesHeading", "siteInputLabel", "siteModeHelp",
+    "accessPanel", "accessMissing", "accessTitle", "accessBody",
     "accessSteps", "accessReturn", "accessAllow", "accessCheck", "accessChecking",
-    "accessDenied", "accessDeniedTitle", "accessDeniedList", "accessDeniedHelp",
-    "listHeading", "regrant", "exactOnly", "keptNote", "leftOutDetails", "leftOutSummary", "leftOutList",
+    "listHeading", "leftOutDetails", "leftOutSummary", "leftOutList",
     "addForm", "newHost", "addBtn", "siteList", "pauseWithApp", "actionMessage",
-    "ver", "optionsMark", "settingsDisclosureBody", "siteDisclosure", "pauseSwitch",
+    "ver", "optionsMark", "settingsDisclosureBody", "pauseSwitch",
   ];
   const nodes = Object.fromEntries(ids.map((id) => [id, new OptionNode(id)]));
   const wrap = new OptionNode("wrap");
@@ -1007,11 +993,9 @@ const root = new URL("../", import.meta.url);
   assert.equal(wrap.children[0].children[1].textContent, "resume");
   assert.equal(nodes.step1Heading.textContent, Status.welcomeHold(liveState).heading);
   assert.equal(nodes.step2Heading.textContent, "what the solstone extension takes in");
-  assert.equal(nodes.step3Heading.textContent, "choose your first site");
   assert.equal(nodes.warmKinship0.textContent, Copy.WARM_CARD[0]);
   assert.equal(nodes.warmKinship1.textContent, Copy.WARM_CARD[1]);
   assert.equal(nodes.warmKinship2.textContent, Copy.WARM_CARD[2]);
-  assert.equal(nodes.step3Body.textContent, Copy.step3Body(liveState.brand));
   const beforeResume = sent.length;
   await wrap.children[0].children[1].listeners.click();
   assert.deepEqual(sent.slice(beforeResume).find((message) => message.cmd === "setPaused"), { cmd: "setPaused", paused: false });
@@ -1142,13 +1126,6 @@ const root = new URL("../", import.meta.url);
   assert.equal(stop.children[0].textContent, Copy.stopResultCopy(liveState.brand, "every_site_off_some"));
   await globalThis.SolstoneOptions.refresh();
   assert.equal(section("stop-some"), undefined);
-
-  const stained = controller.getStatus();
-  stained.browserDeniedOrigins = ["https://denied.example"];
-  liveState = stained;
-  await globalThis.SolstoneOptions.refresh();
-  assert.equal(nodes.accessDenied.hidden, true);
-  assert.equal(nodes.accessDeniedList.children.length, 0);
 
   const unchecked = controller.getStatus();
   unchecked.permissionsUnavailable = true;

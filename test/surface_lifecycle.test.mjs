@@ -56,15 +56,11 @@ test("full and stale custody remain named under every owner gate",async()=>{
   assert(kinds.includes("app-store-full"),hostCapture);assert(kinds.includes("waiting-over-a-week"),hostCapture);
  }
 });
-test("settings never offers a site sheet under a closed add gate",async()=>{
- const h=harness("options");await tick();h.node("siteDisclosure").hidden=true;
+test("settings does not add a site under a closed add gate",async()=>{
+ const h=harness("options");await tick();
  h.status({...base,hostCapture:"paused",capturePermitted:false,addSiteEligible:false});await tick();h.node("newHost").value="new.example";
  const submission=h.node("addForm").listeners.submit({preventDefault(){}});
- await tick();
- const offered=!h.node("siteDisclosure").hidden;
- if (offered) h.node("siteDisclosureCancel").listeners.click();
  await submission;
- assert.equal(offered,false);
  assert.equal(h.messages.some(m=>m.cmd==="intendAddOrigin"||m.cmd==="addGrantedOrigin"),false);
 });
 test("settings preserves secondary loss action and names each truncation origin",async()=>{

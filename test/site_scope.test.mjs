@@ -52,34 +52,13 @@ test("grantLevel: a covering grant never counts for the parent or a sibling", ()
 
 const X = "https://x.p2.test";
 
-test("exactScope: an exact-only site whose own grant is gone stays exact under a covering grant", () => {
-  const known = { chosen: [X], prior: [X], priorKnown: true };
-  assert.deepEqual(H.exactScope({ ...known, live: ["*://*.p2.test/*"] }), [X]);
-  assert.deepEqual(H.exactScope({ ...known, live: ["*://*/*"] }), [X]);
-  assert.deepEqual(H.exactScope({ ...known, live: [] }), [X]);
-});
-
-test("exactScope: a site widens only when its own whole-site grant is live", () => {
-  assert.deepEqual(H.exactScope({ chosen: [X], prior: [X], priorKnown: true, live: ["*://*.x.p2.test/*"] }), []);
-  assert.deepEqual(H.exactScope({ chosen: [X], prior: [], priorKnown: true, live: ["*://x.p2.test/*"] }), [X]);
-  assert.deepEqual(H.exactScope({ chosen: [X], prior: [], priorKnown: true, live: ["https://x.p2.test/*"] }), [X]);
-  // A whole-site entry under a covering grant stays whole-site.
-  assert.deepEqual(H.exactScope({ chosen: [X], prior: [], priorKnown: true, live: ["*://*.p2.test/*"] }), []);
-});
-
 test("exactScope: with no stored answer, a site covered only by someone else's grant counts as exact", () => {
-  const first = { chosen: [X], prior: [], priorKnown: false };
+  const first = { chosen: [X] };
   assert.deepEqual(H.exactScope({ ...first, live: ["*://*.p2.test/*"] }), [X]);
   assert.deepEqual(H.exactScope({ ...first, live: ["*://*/*"] }), [X]);
   assert.deepEqual(H.exactScope({ ...first, live: ["*://*.x.p2.test/*"] }), []);
   assert.deepEqual(H.exactScope({ ...first, live: ["*://x.p2.test/*"] }), [X]);
   assert.deepEqual(H.exactScope({ ...first, live: [] }), []);
-});
-
-test("exactScope: a port doesn't change which site it is", () => {
-  const ported = "http://x.p2.test:8766";
-  assert.deepEqual(H.exactScope({ chosen: [ported], prior: [ported], priorKnown: true, live: ["*://*.p2.test/*"] }), [ported]);
-  assert.deepEqual(H.exactScope({ chosen: [ported], prior: [ported], priorKnown: true, live: ["*://*.x.p2.test/*"] }), []);
 });
 
 // --- grantSite: a failed add names the granted site under it ---

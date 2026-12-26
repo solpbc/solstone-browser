@@ -23,7 +23,6 @@ test("popup HTML fixes the section order and heading contract", () => {
   assert.match(html, />solstone<\/span>\s*<span class="desc">in your browser</);
   assert.match(html, /<section id="verdict"[^>]+role="status">/);
   assert.match(html, /<h1 id="verdictHeadline" class="v-head"><\/h1>/);
-  assert.match(html, /<section id="disclosure"[^>]+hidden>/);
 });
 
 test("popup consumes the upstream status derivations without recreating them", () => {
@@ -171,12 +170,9 @@ test("the popup binder keeps refresh and add-action failure paths honest", async
     "aboutBlock", "aboutCopy", "aboutMessage", "actionMessage", "verdict", "verdictDot", "verdictHeadline", "verdictSub",
     "verdictReason", "verdictActions", "siteIssues", "siteIssueRows", "pageHost",
     "currentPageState", "pageSiteAction", "pauseAction", "siteCount", "siteCountText",
-    "disclosure", "disclosureTitle", "disclosureWhat", "disclosureUnsent", "disclosureDestination",
-    "disclosureDestinationDetail", "disclosureChrome", "disclosureConfirm",
-    "disclosureCancel", "popupMain", "popupFooter", "allSitesLink", "settingsLink", "headerMark",
+    "popupMain", "popupFooter", "allSitesLink", "settingsLink", "headerMark",
   ];
   const nodes = Object.fromEntries(ids.map((id) => [id, new FakeNode(id)]));
-  nodes.disclosure.hidden = true;
   const documentListeners = {};
   globalThis.document = {
     getElementById: (id) => nodes[id],
@@ -481,10 +477,9 @@ test("an open popup shows the app's answer even when the status channel stays si
     "aboutBlock", "aboutCopy", "aboutMessage", "actionMessage", "verdict", "verdictDot", "verdictHeadline", "verdictSub",
     "verdictNote", "verdictReason", "verdictActions", "siteIssues", "siteIssueRows", "pageHost", "pageNote",
     "currentPageState", "pageSiteAction", "pageSiteSecondary", "pauseAction", "siteCount", "siteCountText",
-    "disclosure", "disclosureConfirm", "disclosureCancel", "allSitesLink", "settingsLink", "headerMark",
+    "allSitesLink", "settingsLink", "headerMark",
   ];
   const nodes = Object.fromEntries(ids.map((id) => [id, new FakeNode(id)]));
-  nodes.disclosure.hidden = true;
   globalThis.document = {
     visibilityState: "visible",
     getElementById: (id) => nodes[id],
@@ -581,13 +576,10 @@ test("popup: cleared notice from getStatus is first, including when consent is 0
     "aboutBlock", "aboutCopy", "aboutMessage", "actionMessage", "verdict", "verdictDot", "verdictHeadline", "verdictSub",
     "verdictNote", "verdictReason", "verdictActions", "siteIssues", "siteIssueRows", "pageHost", "pageNote",
     "currentPageState", "pageSiteAction", "pageSiteSecondary", "pauseAction", "siteCount", "siteCountText",
-    "disclosure", "disclosureTitle", "disclosureWhat", "disclosureUnsent", "disclosureDestination",
-    "disclosureDestinationDetail", "disclosureChrome", "disclosureConfirm", "disclosureCancel",
     "popupMain", "popupFooter", "allSitesLink", "settingsLink", "headerMark", "pageLearn",
     "page",
   ];
   const nodes = Object.fromEntries(ids.map((id) => [id, new NoticeNode(id)]));
-  nodes.disclosure.hidden = true;
   nodes.popupMain.children = ["verdict", "siteIssues", "page", "siteCount"].map((id) => {
     nodes[id].parentNode = nodes.popupMain;
     return nodes[id];

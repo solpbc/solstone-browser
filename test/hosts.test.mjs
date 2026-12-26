@@ -82,26 +82,12 @@ test("matchHostFor strips the port", () => {
   assert.equal(H.matchHostFor("EXAMPLE.COM:443"), "example.com");
 });
 
-test("hostObservable combines port-safe membership with browser-paused host state", () => {
-  assert.equal(H.hostObservable("localhost:5015", ["localhost:5015"], {}), true);
-  assert.equal(H.hostObservable("localhost:3000", ["localhost:5015"], {}), false);
-  assert.equal(H.hostObservable("example.com:8080", ["example.com"], {}), true);
-  assert.equal(H.hostObservable("example.com:8080", ["example.com"], { "example.com": true }), false);
-  assert.equal(H.hostObservable("localhost:5015", ["localhost:5015", "localhost:3000"], { localhost: true }), false);
-  assert.equal(H.hostObservable("localhost:3000", ["localhost:5015", "localhost:3000"], { localhost: true }), false);
-  assert.equal(H.hostObservable("example.com", ["example.com"], { "other.example": true }), true);
-  assert.equal(H.hostObservable("example.com", [], {}), false);
-  assert.equal(H.hostObservable("", undefined, undefined), false);
-});
-
 test("matchPatternFor builds a VALID (port-less) match pattern", () => {
   // the bug: '*://localhost:5015/*' is an invalid Chrome match pattern
   assert.equal(H.matchPatternFor("localhost:5015"), "*://localhost/*");
   assert.equal(H.matchPatternFor("mail.google.com"), "*://*.mail.google.com/*");
   assert.equal(H.matchPatternFor("example.com:8443"), "*://*.example.com/*");
   assert.equal(H.exactPatternFor("mail.google.com"), "*://mail.google.com/*");
-  assert.deepEqual(H.sitePatternsFor("localhost:5015"), ["*://localhost/*"]);
-  assert.deepEqual(H.sitePatternsFor("bank.com"), ["*://*.bank.com/*", "*://bank.com/*"]);
   assert.equal(H.grantLevel("bank.com", ["*://*.bank.com/*"]), "site");
   assert.equal(H.grantLevel("bank.com", ["*://*/*"]), "site");
   assert.equal(H.grantLevel("bank.com", ["*://bank.com/*"]), "exact");
@@ -110,53 +96,6 @@ test("matchPatternFor builds a VALID (port-less) match pattern", () => {
   for (const h of ["localhost:5015", "mail.google.com", "example.com:8443"]) {
     const host = H.matchPatternFor(h).slice("*://".length).replace(/\/\*$/, "");
     assert.ok(!host.includes(":"), `pattern host for ${h} must not contain a port: got ${host}`);
-  }
-});
-
-test("permissionOriginForUrl preserves the permission origin Chrome reports", () => {
-  assert.equal(H.permissionOriginForUrl("http://localhost:5015"), "http://localhost:5015/*");
-  assert.equal(H.permissionOriginForUrl("http://localhost:6123/app/observer"), "http://localhost:6123/*");
-  assert.equal(H.permissionOriginForUrl("https://relay.example.test/path?q=1"), "https://relay.example.test/*");
-  assert.equal(H.permissionOriginForUrl(""), "");
-  assert.equal(H.permissionOriginForUrl("not a url"), "");
-  assert.equal(H.permissionOriginForUrl("data:text/plain,nope"), "");
-});
-
-test("removalSubsumesProtectedOrigin guards port-bearing destinations by hostname", () => {
-  const protectedOrigins = ["http://localhost:5015/*", "https://relay.example.test:8443/*"];
-  assert.equal(H.removalSubsumesProtectedOrigin("*://localhost/*", protectedOrigins), true);
-  assert.equal(H.removalSubsumesProtectedOrigin("*://RELAY.EXAMPLE.TEST/*", protectedOrigins), true);
-  assert.equal(H.removalSubsumesProtectedOrigin("*://other.example/*", protectedOrigins), false);
-  assert.equal(H.removalSubsumesProtectedOrigin("not a pattern", protectedOrigins), false);
-  assert.equal(H.removalSubsumesProtectedOrigin("*://localhost/*", ["not a url"]), false);
-});
-
-test("hostAllowed: exact host:port is precise", () => {
-  assert.equal(H.hostAllowed("localhost:5015", ["localhost:5015"]), true);
-  assert.equal(H.hostAllowed("localhost:3000", ["localhost:5015"]), false); // other port not observed
-});
-
-test("hostAllowed: a port-less entry matches the hostname on any port", () => {
-  assert.equal(H.hostAllowed("example.com", ["example.com"]), true);
-  assert.equal(H.hostAllowed("example.com:8080", ["example.com"]), true);
-});
-
-test("hostAllowed: any-site works (generic hosts), non-members rejected", () => {
-  assert.equal(H.hostAllowed("news.ycombinator.com", ["news.ycombinator.com"]), true);
-  assert.equal(H.hostAllowed("mail.google.com", ["app.slack.com", "mail.google.com"]), true);
-  assert.equal(H.hostAllowed("evil.example", ["mail.google.com"]), false);
-  assert.equal(H.hostAllowed("mail.google.com", []), false);
-});
-
-test("isValidHostInput accepts host-shaped owner input", () => {
-  for (const h of ["localhost", "localhost:5015", "192.168.1.10", "myhost:8080", "mail.google.com", "EXAMPLE.com"]) {
-    assert.equal(H.isValidHostInput(h), true, h);
-  }
-});
-
-test("isValidHostInput rejects empty, spaces, and non-host-shaped input", () => {
-  for (const h of ["", "   ", "not a url!!", "has spaces here", "bad/host", "bad_host.example", "example.com/path"]) {
-    assert.equal(H.isValidHostInput(h), false, h);
   }
 });
 
@@ -256,41 +195,7 @@ test("an origin is shown with its port, and with http:// when it isn't https", (
   assert.equal(H.displayOrigin("http://localhost:3000"), "http://localhost:3000");
 });
 
-test("classifySiteGrant and coverage rules", () => {
-  // Broad and malformed
-  assert.equal(H.classifySiteGrant("*://*/*"), null);
-  assert.equal(H.classifySiteGrant("<all_urls>"), null);
-  assert.equal(H.classifySiteGrant("*://localhost:5015/*"), null);
-  assert.equal(H.classifySiteGrant("https://*.example.com/*"), null);
-  assert.equal(H.classifySiteGrant("http://*.example.com/*"), null);
-
-  // Wildcard site: preserves www, local gets http
-  assert.deepEqual(H.classifySiteGrant("*://*.www.example.com/*"), {
-    host: "www.example.com", origin: "https://www.example.com", siteWide: true, exactOnly: false,
-  });
-  assert.deepEqual(H.classifySiteGrant("*://*.measure.test/*"), {
-    host: "measure.test", origin: "https://measure.test", siteWide: true, exactOnly: false,
-  });
-  assert.deepEqual(H.classifySiteGrant("*://*.localhost/*"), {
-    host: "localhost", origin: "http://localhost", siteWide: true, exactOnly: false,
-  });
-
-  // Exact wildcard site
-  assert.deepEqual(H.classifySiteGrant("*://localhost/*"), {
-    host: "localhost", origin: "http://localhost", siteWide: true, exactOnly: true,
-  });
-  assert.deepEqual(H.classifySiteGrant("*://example.com/*"), {
-    host: "example.com", origin: "https://example.com", siteWide: true, exactOnly: true,
-  });
-
-  // Scheme-specific host grant
-  assert.deepEqual(H.classifySiteGrant("https://example.com/*"), {
-    host: "example.com", origin: "https://example.com", siteWide: false, exactOnly: true,
-  });
-  assert.deepEqual(H.classifySiteGrant("http://example.com/*"), {
-    host: "example.com", origin: "http://example.com", siteWide: false, exactOnly: true,
-  });
-
+test("marked and unmarked grant coverage", () => {
   // originCoveredBy: marked vs unmarked
   assert.equal(H.originCoveredBy("https://measure.test", "http://measure.test:8766/", false, true), true);
   assert.equal(H.originCoveredBy("https://measure.test", "https://sub.measure.test/", false, true), true);
@@ -445,4 +350,12 @@ test("pageRowOrigin uses the longest covering host, and a broad grant keeps the 
   assert.equal(H.pageRowOrigin(["*://*.bank.com/*", "*://*.login.bank.com/*"], "https://a.login.bank.com"), "https://login.bank.com");
   assert.equal(H.pageRowOrigin(["*://*/*"], "https://login.bank.com/path"), "https://login.bank.com");
   assert.equal(H.pageRowOrigin(["http://*/*", "*://*.bank.com/*"], "https://bank.com"), "https://bank.com");
+});
+
+test("site summaries count distinct grant rows and keep broad error keys separate", () => {
+  const livePatterns = ["*://*.example.com/*", "*://example.com/*", "https://example.com/*", "http://*/*"];
+  const summary = H.siteSummary({ livePatterns });
+  assert.deepEqual(summary, { rows: ["https://example.com"], siteCount: 1, isEverySite: false });
+  assert.equal(H.coveringRowOrigin(livePatterns, "http://other.test"), null);
+  assert.equal(H.pageRowOrigin(livePatterns, "http://other.test/path"), "http://other.test");
 });

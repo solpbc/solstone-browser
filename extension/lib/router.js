@@ -14,18 +14,9 @@
   const frameChallenges = new Map(); // tabId:frameId -> challenge
   let ctxCounter = 0;
   let grantChain = Promise.resolve();
-  let grantChainDepth = 0;
-  function enqueueGrant(work, { wait = true, chain = true } = {}) {
-    const run = async () => {
-      grantChainDepth++;
-      try { return await work(); }
-      finally { grantChainDepth--; }
-    };
-    const operation = wait
-      ? grantChain.catch(() => {}).then(run)
-      : run();
-    if (chain) grantChain = operation;
-    return operation;
+  function enqueueGrant(work) {
+    grantChain = grantChain.catch(() => {}).then(work);
+    return grantChain;
   }
   let pauseEpoch = 0;
   let agreeInFlight = false;
@@ -247,10 +238,8 @@
       const already = await joinedOrigin(port, origin, deps);
       if (already) return already;
 
-      if (typeof deps.beginRead === "function") {
-        const read = await deps.beginRead();
-        if (Array.isArray(read)) port.livePatterns = read;
-      }
+      // Only the background publishes a read after checking its serial.
+      await deps.beginRead?.();
 
       const after = await joinedOrigin(port, origin, deps);
       if (after) return after;
@@ -362,13 +351,7 @@
       const stillCovered = still.origins.some((pattern) => H.plainAllow(pattern, url));
       if (stillCovered) {
         const pageHost = H.storedExcludedHostname(host);
-        if (!Array.isArray(port.excludedHosts)) port.excludedHosts = [];
-        if (pageHost && !port.excludedHosts.includes(pageHost)) {
-          port.excludedHosts = [...port.excludedHosts, pageHost].sort();
-          if (typeof port.excludedGen === "number") port.excludedGen += 1;
-          if (deps.setCfg) await deps.setCfg({ excludedHosts: port.excludedHosts });
-        }
-        port.notify();
+        if (pageHost && await leaveOut(pageHost, deps)) return { ok: false, error: "storage_error" };
         deps.refreshOpenTabs?.();
         if (typeof deps.beginRead === "function") await deps.beginRead();
         return { ok: true, origin, result: "left_out_instead" };
@@ -378,6 +361,55 @@
       if (typeof deps.beginRead === "function") await deps.beginRead();
       return { ok: true, origin };
     });
+  }
+
+  // A later leave-out of the same host overrides an include awaiting storage.
+  const pendingIncludes = new Map();
+
+  async function leaveOut(host, deps, sendRule = false) {
+    const { port } = deps;
+    pendingIncludes.delete(host);
+    if (!port.excludedHosts?.includes(host)) {
+      port.excludedHosts = [...(port.excludedHosts || []), host].sort();
+    }
+    port.excludedGen = (port.excludedGen || 0) + 1;
+    port.notify();
+    const sync = deps.syncSiteRegistrations?.();
+    try {
+      await deps.setCfg?.({ excludedHosts: [...port.excludedHosts] });
+      if (sendRule) port.queueSiteRule?.(host, true);
+      return null;
+    } catch (_e) {
+      return "storage_error";
+    } finally {
+      await sync;
+    }
+  }
+
+  async function include(host, deps) {
+    const { port } = deps;
+    const intent = {};
+    pendingIncludes.set(host, intent);
+    try {
+      // A new app epoch can migrate other sites into the local list mid-save.
+      let gen;
+      do {
+        gen = port.excludedGen;
+        const excludedHosts = (port.excludedHosts || []).filter(h => h !== host);
+        await deps.setCfg?.({ excludedHosts });
+        if (pendingIncludes.get(host) !== intent) return "superseded";
+      } while (gen !== port.excludedGen);
+      port.excludedHosts = (port.excludedHosts || []).filter(h => h !== host);
+      port.excludedGen = (gen || 0) + 1;
+    } catch (_e) {
+      return "storage_error";
+    } finally {
+      if (pendingIncludes.get(host) === intent) pendingIncludes.delete(host);
+    }
+    port.includeHost?.(host);
+    port.notify();
+    await deps.syncSiteRegistrations?.();
+    return null;
   }
 
   async function patternsJustRead(port, deps) {
@@ -589,34 +621,9 @@
           const host = H && H.excludedHostname ? H.excludedHostname(msg.host) : null;
           if (!host || host !== msg.host) return { ok: false, error: "invalid_host" };
           const out = !!msg.out;
-          if (!Array.isArray(port.excludedHosts)) port.excludedHosts = [];
-
-          if (out) {
-            if (!port.excludedHosts.includes(host)) {
-              port.excludedHosts = [...port.excludedHosts, host].sort();
-            }
-            if (typeof port.excludedGen === "number") port.excludedGen += 1;
-            if (deps.setCfg) {
-              try { await deps.setCfg({ excludedHosts: [...port.excludedHosts] }); }
-              catch (_e) { return { ok: false, error: "storage_error" }; }
-            }
-            if (typeof port.queueSiteRule === "function") port.queueSiteRule(host, true);
-            port.notify();
-            await deps.syncSiteRegistrations?.();
-            return { ok: true, host, out: true };
-          }
-
-          const next = port.excludedHosts.filter((h) => h !== host);
-          if (deps.setCfg) {
-            try { await deps.setCfg({ excludedHosts: [...next] }); }
-            catch (_e) { return { ok: false, error: "storage_error" }; }
-          }
-          port.excludedHosts = next;
-          if (typeof port.excludedGen === "number") port.excludedGen += 1;
-          if (typeof port.includeHost === "function") port.includeHost(host);
-          port.notify();
-          await deps.syncSiteRegistrations?.();
-          return { ok: true, host, out: false };
+          const error = out ? await leaveOut(host, deps, true) : await include(host, deps);
+          if (error) return { ok: false, error };
+          return { ok: true, host, out };
         }
 
         case "setPaused": {
@@ -1120,7 +1127,6 @@
   }
 
   globalThis.SolstoneRouter = {
-    grantChainBusy: () => grantChainDepth > 0,
     route,
     destroyBinding,
     restoreContexts,

@@ -199,7 +199,6 @@ test("router: extension page commands execute when sender is extension page", as
     port,
     confirmRealm,
     setCfg: async () => {},
-    registerSite: async () => "ready",
   });
   assert.deepEqual(addRes, { ok: true, origin: "https://mail.google.com" });
   assert.equal(port.grantedOrigins.has("https://mail.google.com"), true);
@@ -690,13 +689,13 @@ test("router: add succeeds under pause or pressure when consent is in force", as
   const sender = { id: EXT_ID, url: `chrome-extension://${EXT_ID}/popup.html` };
   for (const hold of [p=>{p.paused=true;},p=>{p.pressure={active:true};}]) {
     const port=makePort();hold(port);
-    const result=await Router.route({cmd:"addGrantedOrigin",origin:"https://example.test"},sender,{runtimeId:EXT_ID,port,setCfg:async()=>{},registerSite:async()=>"ready"});
+    const result=await Router.route({cmd:"addGrantedOrigin",origin:"https://example.test"},sender,{runtimeId:EXT_ID,port,setCfg:async()=>{}});
     assert.equal(result.ok,true);
     assert.equal(port.grantedOrigins.has("https://example.test"),true);
   }
   const noConsent = makePort();
   noConsent.consentVersion = 0;
-  const refused = await Router.route({cmd:"addGrantedOrigin",origin:"https://example.test"},sender,{runtimeId:EXT_ID,port:noConsent,setCfg:async()=>{},registerSite:async()=>"ready"});
+  const refused = await Router.route({cmd:"addGrantedOrigin",origin:"https://example.test"},sender,{runtimeId:EXT_ID,port:noConsent,setCfg:async()=>{}});
   assert.equal(refused.ok, false);
   assert.equal(noConsent.grantedOrigins.size, 0);
 });
@@ -944,7 +943,7 @@ test("router: a rewritten open pause admits a site, and a closed gate does not",
   await resetDB();
   grantedOrigins.add("*://*.example.test/*");
   const sender = { id: EXT_ID, url: `chrome-extension://${EXT_ID}/popup.html` };
-  const depsFor = (port) => ({ runtimeId: EXT_ID, port, setCfg: async () => {}, registerSite: async () => "ready" });
+  const depsFor = (port) => ({ runtimeId: EXT_ID, port, setCfg: async () => {} });
 
   const port = makePort();
   const frozen = port.now();

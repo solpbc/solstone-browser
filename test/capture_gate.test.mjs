@@ -733,3 +733,18 @@ test("the content script reads the page and puts nothing into it", async () => {
   assert.ok(skims > 0);
   assert.deepEqual(created, []);
 });
+
+test("page leases require a generated bound and finite times without a codec", () => {
+  const realm = {};
+  vm.runInNewContext(fs.readFileSync(new URL("../extension/lib/gate.js", import.meta.url), "utf8"), realm);
+  const lease = { token: "t", generation: "g", receivedAt: 0, freshnessMs: 5 };
+  const check = (now, patch = {}) => realm.SolstoneCaptureGate.evaluateLease({ ...lease, ...patch }, now);
+  assert.equal(check(1).reason, "stale");
+  realm.SolstoneNativeBrowserConstants = {};
+  assert.equal(check(1).reason, "stale");
+  realm.SolstoneNativeBrowserConstants.FRESHNESS_MS_MAX = 5;
+  assert.equal(check(4).ok, true);
+  for (const now of [-1, 5, NaN, Infinity, "1"]) assert.equal(check(now).reason, "stale");
+  for (const receivedAt of [Infinity, NaN, null, "0"]) assert.equal(check(1, { receivedAt }).reason, "stale");
+  for (const freshnessMs of [0, -1, 1.5, 6, "5"]) assert.equal(check(1, { freshnessMs }).reason, "stale");
+});

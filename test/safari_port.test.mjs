@@ -6,7 +6,7 @@ import test from "node:test";
 
 import "fake-indexeddb/auto";
 for (const name of ["native-browser/constants.js", "native-browser/schemas.js", "native-browser/schema-validator.js",
-  "native-browser/codec.js", "lib/uuid.js", "lib/db.js", "lib/blocks.js", "lib/segment.js", "lib/gate.js",
+  "native-browser/codec.js", "lib/uuid.js", "lib/db.js", "lib/blocks.js", "lib/segment.js", "lib/hosts.js", "lib/gate.js",
   "lib/native_outbox.js", "lib/safari_port.js"]) {
   await import(new URL("../extension/" + name, import.meta.url));
 }

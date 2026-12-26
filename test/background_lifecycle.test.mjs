@@ -20,6 +20,10 @@ function readExtFile(relPath) {
 
 const MANIFEST = JSON.parse(fs.readFileSync(join(EXT_DIR, "manifest.json"), "utf8"));
 const SCRIPT_LIST = MANIFEST.background.scripts;
+const CONTENT_SCRIPT_FILES = [
+  "native-browser/constants.js", "lib/blocks.js", "lib/hosts.js", "adapters.js",
+  "skim.js", "lib/gate.js", "lib/page_facts.js", "content.js",
+];
 
 function createSandbox(mockChrome, isWorker = true, clock) {
   const sandbox = {
@@ -578,14 +582,16 @@ test("patterns for one host share a script and widening updates matches", async 
 });
 
 test("every site registers cs-all-sites, and one scheme plus a site registers only that site", async () => {
-  const all = await startWorker({ siteGrant: "live", fence: null, excludedHosts: ["bank.com"] }, { noGrants: true });
+  const all = await startWorker({ siteGrant: "live", fence: null, excludedHosts: ["bank.com", "myhost.local", "localhost", "192.168.1.1", "[::1]"] }, { noGrants: true });
   all.mock.grantedPermissions.add("*://*/*");
   await all.bg.beginRead();
   const allScripts = await all.mock.chrome.scripting.getRegisteredContentScripts();
   assert.equal(allScripts.length, 1);
   assert.equal(allScripts[0].id, "cs-all-sites");
   assert.deepEqual(allScripts[0].matches, ["*://*/*"]);
-  assert.deepEqual(allScripts[0].excludeMatches, ["*://*.bank.com/*"]);
+  assert.deepEqual(allScripts[0].excludeMatches, [
+    "*://*.bank.com/*", "*://*.localhost/*", "*://*.myhost.local/*", "*://192.168.1.1/*", "*://[::1]/*",
+  ]);
 
   const one = await startWorker({ siteGrant: "live", fence: null }, { noGrants: true });
   one.mock.grantedPermissions.add("http://*/*");
@@ -648,7 +654,7 @@ test("an unchanged wake does not register, unregister, inject, or fan out, and h
   mock.registeredScripts.set("cs-bank.com", {
     id: "cs-bank.com",
     matches: ["*://bank.com/*"],
-    js: [],
+    js: CONTENT_SCRIPT_FILES,
     runAt: "document_idle",
     allFrames: true,
     persistAcrossSessions: true,
@@ -788,7 +794,7 @@ test("an update re-injects once into granted tabs, and the same version injects 
     mock.registeredScripts.set("cs-bank.com", {
       id: "cs-bank.com",
       matches: ["*://*.bank.com/*"],
-      js: [],
+      js: CONTENT_SCRIPT_FILES,
       runAt: "document_idle",
       allFrames: true,
       persistAcrossSessions: true,
@@ -837,7 +843,7 @@ test("lifecycle: permission prompt onAdded followed by add completes with matchi
   const sender = {id, url:`chrome-extension://${id}/popup.html`};
   const origin = "https://first.example";
   const pattern = "*://*.first.example/*";
-  const deps = {runtimeId:id, port, setCfg:bg.setCfg, registerSite:bg.registerSite, beginRead:bg.beginRead};
+  const deps = {runtimeId:id, port, setCfg:bg.setCfg, beginRead:bg.beginRead};
   vm.runInNewContext(readExtFile("lib/popup_view.js"), sandbox);
   const commands = [];
   const added = await sandbox.SolstonePopupView.grantSite(origin, {
@@ -870,7 +876,7 @@ function authorizeFixture({mock,bg}) {
  p.hostCapture="permitted"; p.capturePermitted=true; p.consentVersion=1;
  p.lease={token:"t",generation:"g",receivedAt:p.now(),freshnessMs:10000};
  const id=mock.chrome.runtime.id;
- return {sender:{id,url:`chrome-extension://${id}/popup.html`},deps:{runtimeId:id,port:p,setCfg:bg.setCfg,registerSite:bg.registerSite,removeSiteOrigin:bg.removeSiteOrigin}};
+ return {sender:{id,url:`chrome-extension://${id}/popup.html`},deps:{runtimeId:id,port:p,setCfg:bg.setCfg,removeSiteOrigin:bg.removeSiteOrigin}};
 }
 
 function contentHarness(Gate) {
@@ -1008,11 +1014,15 @@ function contentHarness(Gate) {
 
 test("tab facts prune only previously known closed document fingerprints",async()=>{
  const {bg,mock}=await startWorker();const origin="https://gc.example";
- await bg.port.recordTruncation(origin,"old",{slot:"88:0",documentId:"old"});
+ const observe = documentId => bg.port.enqueueObservedSkim({
+   inst:bg.port.inst, ctx:"ctx-88", destinationGeneration:"gen-1", senderUrl:origin+"/",
+   site:"gc.example", title:"Example", adapter:"generic", blocks:[{id:"b",text:documentId}], nowMs:1000,
+ },origin,{slot:"88:0",documentId,omitted:true,clips:["text"]});
+ await observe("old");
  const before=bg.port.truncationByOrigin[origin].count;
  const callbacks=[];mock.chrome.tabs.query=(_q,callback)=>callbacks.push(callback);
  mock.listeners.onUpdatedTab[0]();
- await bg.port.recordTruncation(origin,"new",{slot:"88:0",documentId:"new"});
+ await observe("new");
  callbacks[0]([]);await bg.port.truncationChain;
  assert.equal(bg.port.truncationByOrigin[origin].documents["88:0"].documentId,"new");
  const next=callbacks.length;mock.listeners.onUpdatedTab[0]();callbacks[next]([]);await bg.port.truncationChain;
@@ -2467,22 +2477,7 @@ test("lifecycle: an in-flight older frame keeps the leave-out, and a restart sti
   assert.equal(H.originGranted(port, "https://news.example"), false);
   assert.ok(port.ruleQueue.some((item) => item.host === "news.example" && item.out === true));
 
-  const DB = sandbox.SolstoneDB;
-  const originalPut = DB.put;
-  let release = () => {};
-  let entered = () => {};
-  const gate = new Promise((resolve) => { release = resolve; });
-  const hit = new Promise((resolve) => { entered = resolve; });
-  let stalled = false;
-  DB.put = async function (...args) {
-    if (!stalled && args[0] === "meta") {
-      stalled = true;
-      entered();
-      await gate;
-    }
-    return originalPut.apply(this, args);
-  };
-
+  const stall = stallExclusionSave(port);
   try {
     const pending = port.commitLeftOut({
       appLeftOut: port.appLeftOut,
@@ -2491,12 +2486,12 @@ test("lifecycle: an in-flight older frame keeps the leave-out, and a restart sti
       appLeftOutRev: port.appLeftOutRev,
       excludedHosts: [],
     });
-    await hit;
+    await stall.hit;
     assert.ok(port.excludedHosts.includes("news.example"));
     await deliverState(port, { left_out: [], left_out_epoch: "E2", left_out_rev: 1 });
     assert.ok(port.excludedHosts.includes("news.example"));
     assert.ok(port.excludedHosts.includes("bank.com"));
-    release();
+    stall.release();
     await pending;
     const saved = Array.from(mock.storageData.cfg.excludedHosts || []);
     await port.leftOutTail;
@@ -2515,8 +2510,8 @@ test("lifecycle: an in-flight older frame keeps the leave-out, and a restart sti
     assert.equal(restarted.sandbox.SolstoneHosts.originGranted(restarted.bg.port, "https://news.example"), false);
     assert.equal(restarted.sandbox.SolstoneHosts.originGranted(restarted.bg.port, "https://bank.com"), false);
   } finally {
-    release();
-    DB.put = originalPut;
+    stall.release();
+    stall.restore();
   }
 });
 
@@ -3156,31 +3151,18 @@ function assertEmptyFence(fence) {
   assert.equal(fence.exactKnown, true);
 }
 
-function stallExcludedHostsPut(DB) {
-  const originalPut = DB.put;
-  let resolveGate = () => {};
-  let resolveHit = () => {};
-  const gate = new Promise((resolve) => { resolveGate = resolve; });
-  const hit = new Promise((resolve) => { resolveHit = resolve; });
-  let stalled = false;
-  let released = false;
-  DB.put = async function (...args) {
-    if (!stalled && args[0] === "meta" && args[2] === "excludedHosts") {
-      stalled = true;
-      resolveHit();
-      await gate;
-    }
-    return originalPut.apply(this, args);
+// Stall the app writer before it joins the shared cfg queue, so a real
+// owner change can finish while this older write is still pending.
+function stallExclusionSave(port) {
+  const persist = port.persistCfg;
+  const gate = deferred();
+  const entered = deferred();
+  port.persistCfg = async patch => {
+    entered.resolve();
+    await gate.promise;
+    return persist(patch);
   };
-  return {
-    hit,
-    release() {
-      if (released) return;
-      released = true;
-      resolveGate();
-    },
-    restore() { DB.put = originalPut; },
-  };
+  return { hit: entered.promise, release: gate.resolve, restore() { port.persistCfg = persist; } };
 }
 
 async function bootRestart(saved) {
@@ -3437,7 +3419,7 @@ test("pin: excludedGen keeps a leave-out and an include", async () => {
   setGrants(leave, ["*://*/*"]);
   leave.storageData.cfg = { siteGrant: "live", fence: null, excludedHosts: [] };
   const first = await bootPin(leave);
-  const leaveStall = stallExcludedHostsPut(first.sandbox.SolstoneDB);
+  const leaveStall = stallExclusionSave(first.bg.port);
   try {
     const pending = first.bg.port.commitLeftOut({ excludedHosts: [] });
     await leaveStall.hit;
@@ -3459,7 +3441,7 @@ test("pin: excludedGen keeps a leave-out and an include", async () => {
   setGrants(include, ["*://*/*"]);
   include.storageData.cfg = { siteGrant: "live", fence: null, excludedHosts: ["bank.com", "shop.com"] };
   const second = await bootPin(include);
-  const includeStall = stallExcludedHostsPut(second.sandbox.SolstoneDB);
+  const includeStall = stallExclusionSave(second.bg.port);
   try {
     const pending = second.bg.port.commitLeftOut({ excludedHosts: ["shop.com"] });
     await includeStall.hit;
@@ -3485,7 +3467,7 @@ test("pin: excludedGen keeps the removal fallback", async () => {
   setGrants(mock, ["*://*/*"]);
   mock.storageData.cfg = { siteGrant: "live", fence: null, excludedHosts: [] };
   const { sandbox, bg } = await bootPin(mock);
-  const stall = stallExcludedHostsPut(sandbox.SolstoneDB);
+  const stall = stallExclusionSave(bg.port);
   try {
     const pending = bg.port.commitLeftOut({ excludedHosts: [] });
     await stall.hit;
@@ -3524,7 +3506,7 @@ test("pin: excludedGen keeps an automatic fence end", async () => {
   const { sandbox, bg } = await bootPin(mock);
   bg.port.wallNow = () => 1000000 + 60000;
   setGrants(mock, ["*://*.bank.com/*"]);
-  const stall = stallExcludedHostsPut(sandbox.SolstoneDB);
+  const stall = stallExclusionSave(bg.port);
   try {
     const pending = bg.port.commitLeftOut({ excludedHosts: [] });
     await stall.hit;
@@ -3563,7 +3545,7 @@ test("pin: excludedGen keeps a share fence end", async () => {
   };
   const { sandbox, bg } = await bootPin(mock);
   setGrants(mock, ["*://*.bank.com/*"]);
-  const stall = stallExcludedHostsPut(sandbox.SolstoneDB);
+  const stall = stallExclusionSave(bg.port);
   try {
     const pending = bg.port.commitLeftOut({ excludedHosts: [] });
     await stall.hit;
@@ -6272,4 +6254,289 @@ test("outside Safari a page's read doesn't ask for the grant list", async () => 
   assert.equal((await page.skim({ tabUrl: "" })).ok, true);
   assert.equal(await page.stored(), 1);
   assert.equal(page.calls.getAll, 0);
+});
+
+test("a persisted script with stale files or order is replaced once, and stale duplicates fail", async () => {
+  const mock = createMockChrome();
+  mock.storageData.cfg = { siteGrant: "live", fence: null };
+  setGrants(mock, ["*://*/*"]);
+  const id = "cs-all-sites";
+  const stale = { id, matches: ["*://*/*"], js: [...CONTENT_SCRIPT_FILES, "indicator.js"] };
+  mock.registeredScripts.set(id, stale);
+  const api = mock.chrome.scripting;
+  let adds = 0, removes = 0;
+  const add = api.registerContentScripts, remove = api.unregisterContentScripts;
+  api.registerContentScripts = args => { adds++; return add(args); };
+  api.unregisterContentScripts = args => { removes++; return remove(args); };
+  const { bg } = await bootPin(mock);
+  await bg.beginRead();
+  assert.deepEqual(Array.from(mock.registeredScripts.get(id).js), CONTENT_SCRIPT_FILES);
+  assert.deepEqual([adds, removes], [1, 1]);
+  mock.registeredScripts.set(id, { ...stale, js: [...CONTENT_SCRIPT_FILES].reverse() });
+  await bg.beginRead();
+  await bg.beginRead();
+  assert.deepEqual([adds, removes], [2, 2]);
+  api.unregisterContentScripts = async () => { throw Error("busy"); };
+  mock.registeredScripts.set(id, stale);
+  await bg.beginRead();
+  assert.equal(bg.port.allSitesRegistration, "failed");
+});
+
+test("the registered scripts read a permitted page without a codec and stop on expiry", async () => {
+  const mock = createMockChrome();
+  mock.storageData.cfg = { siteGrant: "live", fence: null };
+  const livePatterns = ["*://example.com/*"];
+  setGrants(mock, livePatterns);
+  await bootPin(mock);
+  const files = mock.registeredScripts.get("cs-example.com").js;
+  let now = 0, reads = 0, tick, resume;
+  const sent = [];
+  const root = { nodeType: 1, tagName: "P", children: [], getAttribute: () => null,
+    childNodes: [{ nodeType: 3, nodeValue: "Synthetic page" }] };
+  const page = vm.createContext({
+    crypto, URL, TextEncoder, performance: { now: () => now },
+    location: new URL("https://example.com/page"),
+    document: { readyState: "complete", title: "Example", addEventListener() {},
+      querySelector() { reads++; return root; }, body: root },
+    window: { addEventListener(name, fn) { if (name === "resume") resume = fn; } },
+    MutationObserver: class { observe() {} disconnect() {} },
+    setTimeout() {}, clearTimeout() {}, setInterval(fn) { tick = fn; }, clearInterval() {},
+    chrome: { runtime: { id: "ext", onMessage: { addListener() {} }, sendMessage(msg, cb) {
+      if (msg.kind === "hello") cb({ ok: true, livePatterns, consentVersion: 2, hostCapture: "permitted",
+        capturePermitted: true, lease: { token: "t", generation: "g", freshnessMs: 10000 } });
+      else sent.push(msg);
+    } } },
+  });
+  for (const file of files) vm.runInContext(readExtFile(file), page, { filename: file });
+  assert.equal(page.SolstoneNativeBrowser, undefined);
+  tick();
+  assert.equal(sent.find(msg => msg.kind === "skim").blocks[0].text, "Synthetic page");
+  const before = reads;
+  now = 10000;
+  resume();
+  assert.equal(reads, before);
+  assert.equal(sent.filter(msg => msg.kind === "skim").length, 1);
+});
+
+test("tab query failure leaves version reinjection due for the next wake", async () => {
+  const mock = createMockChrome();
+  const patterns = ["*://example.com/*"];
+  setGrants(mock, patterns);
+  mock.storageData.cfg = { siteGrant: "live", fence: null };
+  mock.storageData.grantWatch = { patterns, injectedVersion: "0.0.1" };
+  mock.registeredScripts.set("cs-example.com", { id: "cs-example.com", matches: patterns, js: CONTENT_SCRIPT_FILES });
+  mock.tabsList.splice(0, mock.tabsList.length, { id: 9, url: "https://example.com" });
+  const query = mock.chrome.tabs.query;
+  mock.chrome.tabs.query = (opts, cb) => cb ? query(opts, cb) : Promise.reject(Error("busy"));
+  const injected = [];
+  mock.chrome.scripting.executeScript = async args => injected.push(args.target.tabId);
+  const { bg } = await bootPin(mock);
+  assert.equal(mock.storageData.grantWatch.injectedVersion, "0.0.1");
+  mock.chrome.tabs.query = query;
+  await bg.beginRead();
+  await bg.beginRead();
+  assert.deepEqual(injected, [9]);
+  assert.equal(mock.storageData.grantWatch.injectedVersion, MANIFEST.version);
+});
+
+test("a stalled leave-out closes existing tabs even when saving fails", async () => {
+  for (const fallback of [false, true]) {
+    const mock = createMockChrome();
+    setGrants(mock, ["*://*/*"]);
+    mock.tabsList.push({ id: 7, url: "https://bank.com" });
+    mock.storageData.cfg = { siteGrant: "live", fence: null };
+    const { bg, sandbox } = await bootPin(mock);
+    const save = deferred(), entered = deferred();
+    const deps = { runtimeId: mock.chrome.runtime.id, port: bg.port, syncSiteRegistrations: bg.syncSiteRegistrations,
+      setCfg() { entered.resolve(); return save.promise; } };
+    const pending = sandbox.SolstoneRouter.route(fallback
+      ? { cmd: "removeGrantedOrigin", origin: "https://bank.com" }
+      : { cmd: "setLeftOut", host: "bank.com", out: true }, pinExt(mock), deps);
+    await entered.promise;
+    const update = mock.sentTabMessages.findLast(({ msg }) => msg.kind === "leaseUpdate").msg;
+    assert.equal(sandbox.SolstoneHosts.originGranted(update, "https://bank.com"), false);
+    assert.equal(sandbox.SolstoneHosts.originGranted(update, "https://other.test"), true);
+    assert.equal((await pinFrame(mock, "https://bank.com", { kind: "skim" })).error, "origin_not_granted");
+    save.reject(Error("full"));
+    assert.equal((await pending).error, "storage_error");
+    assert.ok(mock.registeredScripts.get("cs-all-sites").excludeMatches.includes("*://*.bank.com/*"));
+    assert.equal(sandbox.SolstoneHosts.originGranted(bg.port, "https://bank.com"), false);
+  }
+});
+
+function stallCfg(mock) {
+  const entered = deferred(), gate = deferred();
+  const write = mock.chrome.storage.local.set;
+  mock.chrome.storage.local.set = async patch => {
+    if (patch.cfg) { entered.resolve(); await gate.promise; }
+    return write(patch);
+  };
+  return { entered, gate };
+}
+
+test("a later leave-out supersedes a pending include of the same site", async () => {
+  const mock = createMockChrome();
+  mock.storageData.cfg = { siteGrant: "live", fence: null, excludedHosts: ["bank.com"] };
+  const { bg, sandbox } = await bootPin(mock);
+  const { entered, gate } = stallCfg(mock);
+  const change = out => sandbox.SolstoneRouter.route({ cmd: "setLeftOut", host: "bank.com", out },
+    pinExt(mock), { runtimeId: mock.chrome.runtime.id, port: bg.port, setCfg: bg.setCfg });
+  const include = change(false);
+  await entered.promise;
+  const exclude = change(true);
+  gate.resolve();
+  assert.equal((await include).error, "superseded");
+  assert.equal((await exclude).ok, true);
+  assert.ok(bg.port.excludedHosts.includes("bank.com"));
+  assert.ok(mock.storageData.cfg.excludedHosts.includes("bank.com"));
+  assert.deepEqual(Array.from(bg.port.ruleQueue, rule => rule.out), [true]);
+});
+
+function bankFence(overrides = {}) {
+  return { entries: ["https://bank.com"], exact: [], exactKnown: true, siteWide: [],
+    declined: [], answered: false, sawMore: false, cleanAt: null, ...overrides };
+}
+
+test("a removal closes a fenced tab before storage and supersedes the earlier browser read", async () => {
+  const mock = createMockChrome();
+  const origins = ["*://*.bank.com/*"];
+  setGrants(mock, origins);
+  mock.tabsList.push({ id: 7, url: "https://bank.com" });
+  mock.storageData.cfg = { siteGrant: "live", fence: bankFence() };
+  const { bg, sandbox } = await bootPin(mock, { consent: true });
+  assert.ok(sandbox.SolstoneHosts.originGranted(bg.port, "https://bank.com"));
+  bg.port.fence.exactKnown = false;
+  const older = deferred();
+  const getAll = mock.chrome.permissions.getAll;
+  mock.chrome.permissions.getAll = () => older.promise;
+  const read = bg.beginRead();
+  mock.chrome.permissions.getAll = getAll;
+  const { entered, gate } = stallCfg(mock);
+  setGrants(mock, ["*://*.other.test/*"]);
+  const removal = mock.listeners.onRemovedPerm[0]({ origins });
+  await entered.promise;
+  older.resolve({ origins });
+  assert.equal(await read, undefined);
+  const last = mock.sentTabMessages.findLast(({ msg }) => msg.kind === "leaseUpdate").msg;
+  assert.deepEqual(Array.from(last.livePatterns), []);
+  assert.equal(bg.port.broadGrant, false);
+  assert.equal((await pinFrame(mock, "https://bank.com", { kind: "skim" })).error, "origin_not_granted");
+  gate.resolve();
+  await removal;
+  assert.deepEqual(Array.from(bg.port.livePatterns), ["*://*.other.test/*"]);
+  assert.equal(bg.port.getStatus().gate.reason, "origin");
+});
+
+test("a mixed grant change withdraws before the fence save and adds only after it", async () => {
+  const mock = createMockChrome();
+  setGrants(mock, ["*://*/*"]);
+  mock.storageData.cfg = { siteGrant: "live", fence: bankFence() };
+  const { bg } = await bootPin(mock);
+  const { entered, gate } = stallCfg(mock);
+  const origins = ["*://bank.com/*"];
+  setGrants(mock, origins);
+  const read = bg.beginRead();
+  await entered.promise;
+  assert.deepEqual(Array.from(bg.port.livePatterns), []);
+  assert.equal(bg.port.broadGrant, false);
+  gate.resolve();
+  await read;
+  assert.deepEqual(Array.from(bg.port.livePatterns), origins);
+});
+
+async function fenceRestart(supersede) {
+  const mock = createMockChrome();
+  setGrants(mock, []);
+  mock.storageData.cfg = { siteGrant: "live", fence: bankFence({ declined: ["bank.com"], cleanAt: 1000000 }) };
+  const { bg, sandbox } = await bootPin(mock);
+  bg.port.wallNow = () => 1060000;
+  const { entered, gate } = stallCfg(mock);
+  setGrants(mock, ["*://*.bank.com/*"]);
+  const read = bg.beginRead();
+  await entered.promise;
+  const leaving = sandbox.SolstoneRouter.route({ cmd: "setLeftOut", host: "news.example", out: true },
+    pinExt(mock), { runtimeId: mock.chrome.runtime.id, port: bg.port, setCfg: bg.setCfg });
+  assert.ok(bg.port.excludedHosts.includes("news.example"));
+  if (supersede) {
+    mock.chrome.permissions.getAll = async () => { throw Error("unavailable"); };
+    await bg.beginRead();
+  }
+  gate.resolve();
+  await read;
+  assert.equal((await leaving).ok, true);
+  assert.equal(mock.storageData.cfg.fence, null);
+  const restart = createMockChrome();
+  restart.storageData.cfg = structuredClone(mock.storageData.cfg);
+  setGrants(restart, ["*://*/*"]);
+  const restarted = await bootPin(restart);
+  assert.equal(restarted.sandbox.SolstoneHosts.originGranted(restarted.bg.port, "https://other.test"), true);
+  for (const host of ["bank.com", "news.example"]) {
+    assert.equal(restarted.sandbox.SolstoneHosts.originGranted(restarted.bg.port, "https://" + host), false);
+    assert.equal((await pinHello(restarted.mock, "https://" + host)).error, "origin_not_granted");
+  }
+  assert.deepEqual(Array.from(bg.port.excludedHosts), ["bank.com", "news.example"]);
+}
+
+test("an automatic fence save keeps newer leave-outs across a restart", () => fenceRestart(false));
+test("a failed newer read cannot lose a declined site across a restart", () => fenceRestart(true));
+
+test("a failed automatic fence save keeps the fence until a successful retry", async () => {
+  const mock = createMockChrome();
+  setGrants(mock, []);
+  mock.storageData.cfg = { siteGrant: "live", fence: bankFence({ declined: ["bank.com"], cleanAt: 1000000 }) };
+  const { bg, sandbox } = await bootPin(mock);
+  bg.port.wallNow = () => 1060000;
+  setGrants(mock, ["*://*.bank.com/*"]);
+  const write = mock.chrome.storage.local.set;
+  mock.chrome.storage.local.set = async patch => {
+    if (patch.cfg?.fence === null) throw Error("full");
+    return write(patch);
+  };
+  await bg.beginRead();
+  assert.ok(bg.port.fence);
+  assert.ok(mock.storageData.cfg.fence);
+  assert.equal(sandbox.SolstoneHosts.originGranted(bg.port, "https://bank.com"), false);
+  mock.chrome.storage.local.set = write;
+  await bg.beginRead();
+  assert.equal(bg.port.fence, null);
+  assert.equal(mock.storageData.cfg.fence, null);
+  assert.deepEqual(Array.from(mock.storageData.cfg.excludedHosts), ["bank.com"]);
+});
+
+test("a read superseded while finding open tabs cannot return a revoked grant", async () => {
+  const mock = createMockChrome();
+  const origins = ["*://example.com/*"];
+  setGrants(mock, origins);
+  mock.storageData.cfg = { siteGrant: "live", fence: null };
+  const query = mock.chrome.tabs.query;
+  mock.chrome.tabs.query = (opts, cb) => cb ? query(opts, cb) : Promise.reject(Error("busy"));
+  const { bg } = await bootPin(mock);
+  const entered = deferred(), gate = deferred();
+  mock.chrome.tabs.query = (opts, cb) => {
+    if (cb) return query(opts, cb);
+    entered.resolve();
+    return gate.promise;
+  };
+  const older = bg.beginRead();
+  await entered.promise;
+  mock.chrome.tabs.query = query;
+  setGrants(mock, []);
+  await mock.listeners.onRemovedPerm[0]({ origins });
+  gate.resolve([]);
+  assert.deepEqual(Array.from(await older), []);
+  assert.deepEqual(Array.from(bg.port.livePatterns), []);
+});
+
+test("the same grants in another order leave the open tabs alone", async () => {
+  const mock = createMockChrome();
+  const origins = ["*://example.com/*", "*://bank.com/*"];
+  setGrants(mock, origins);
+  mock.storageData.cfg = { siteGrant: "live", fence: null };
+  const { bg } = await bootPin(mock);
+  const query = mock.chrome.tabs.query;
+  let calls = 0;
+  mock.chrome.tabs.query = (...args) => { calls++; return query(...args); };
+  setGrants(mock, origins.reverse());
+  await bg.beginRead();
+  assert.equal(calls, 0);
 });

@@ -1,6 +1,6 @@
 {
   "name": "solstone-browser",
-  "version": "0.5.12",
+  "version": "0.5.13",
   "private": true,
   "type": "module",
   "description": "Chromium (MV3) semantic browser observer for solstone.",

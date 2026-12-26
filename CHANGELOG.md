@@ -6,8 +6,11 @@ Notable changes to the extension. The version is `manifest.json`'s `version`;
 
 ## [Unreleased]
 
+## [0.5.13] (2026-12-26)
+
 ### Fixed
 
+- in French, Brazilian Portuguese, Simplified Chinese, Thai and Burmese, the text about what the extension takes in now says in so many words that there's no analytics.
 - in Simplified Chinese, the instructions for adding a site no longer have an extra space between sentences.
 - buttons in the popup move to a new row when their labels don't fit side by side, so a long label no longer runs into the edge of its button.
 - on a narrow screen, the status at the top of settings now moves to its own line instead of squeezing the text beside it.

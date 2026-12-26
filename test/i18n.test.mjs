@@ -47,6 +47,18 @@ test('English parity is explicit and does not strip isolation from future caller
  assert.throws(()=>api.render('en-US',id,args,{useIsolating:'false'}));
  assert.throws(()=>api.render('en-US',id,[]));
 });
+test('Korean keeps a value and its ending in one word; other languages and right-to-left names keep the marks',()=>{
+ const shown=(lang,text)=>{
+  const context=vm.createContext({Intl,navigator:{languages:[lang],language:lang},SolstoneI18nBundles:{browser:{render:()=>text}}});
+  vm.runInContext(read('extension/i18n/contracts.js')+';'+read('extension/i18n/index.js'),context);
+  return context.SolstoneI18n.t('browser.options.remove');
+ };
+ const marked='\u2068Chrome\u2069에서 \u20685\u2069개월',hebrew='\u2068מחשב\u2069에서';
+ assert.equal(shown('ko',marked),'Chrome에서 5개월');
+ assert.equal(shown('ko',hebrew),hebrew);
+ assert.equal(shown('de',marked),marked);
+});
+
 test('resolveLocale matches Simplified Chinese variants without capturing Traditional Chinese',()=>{
  const indexSource=read('extension/i18n/index.js');
  const contractsSource=read('extension/i18n/contracts.js');

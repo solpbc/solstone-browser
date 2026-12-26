@@ -36,14 +36,14 @@ browser.chrome.itgoesto = 送り先
 
 browser.copy.accessdeniedhelp = { $surface ->
    *[safari-desktop] サイトを含めるには、Safariのsolstone用の"Webサイト"設定で、そのサイトを"許可"にしてください。
-    [safari-mobile] サイトを含めるには、設定で"App"、"Safari"、"機能拡張"、"solstone"の順に開き、そのサイトを"許可"にしてください。
+    [safari-mobile] サイトを含めるには、設定で"アプリ"、"Safari"、"機能拡張"、"solstone"の順に開き、そのサイトを"許可"にしてください。
 }
 
 browser.copy.accessgrantedjoin = { $granted }
 
 browser.copy.accessgrantednote = { $surface ->
    *[safari-desktop] Safariの"Webサイト"設定で"拒否"にしたサイトは、オフのままです。
-    [safari-mobile] 設定の"App"、"Safari"、"機能拡張"、"solstone"で"拒否"にしたサイトは、オフのままです。
+    [safari-mobile] 設定の"アプリ"、"Safari"、"機能拡張"、"solstone"で"拒否"にしたサイトは、オフのままです。
 }
 
 browser.copy.addblockedbelow = Safariは、{ $under }を許可している間、{ $arg1 }について確認を求めません。{ $arg3 }を追加するには、Safariの"Webサイト"設定で"許可"にしてください。
@@ -92,13 +92,13 @@ browser.copy.allowsallofbutthe = { $value1 }は{ $value2 }全体を許可して�
 
 browser.copy.allowseverywebsitesoevery = { $value1 }はすべてのウェブサイトを許可しているため、除外したサイト以外はすべてオンです。
 
-browser.copy.allowsmoreofsomesites = { $value1 }は、{ $value2 }など、追加したサイトの一部について、追加した範囲より広く許可していますが、solstoneの拡張機能が受け取るのは、そのうち追加した部分だけです。これらのサイト全体を共有すると、メールサイトとチャットサイトのメッセージと、入力してまだ送信していない言葉が含まれることがあり、そのすべてがジャーナルに入ります。
+browser.copy.allowsmoreofsomesites = { $value1 }は、{ $value2 }など、追加したサイトの一部について、追加した範囲より広く許可していますが、solstoneの拡張機能が受け取るのは、そのうち追加した部分だけです。広く許可されているサイト全体を共有すると、メールサイトとチャットサイトのメッセージと、入力してまだ送信していない言葉が含まれることがあり、そのすべてがジャーナルに入ります。
 
 browser.copy.allowsmorethanyoursites = { $value1 }は、追加したサイト以外も許可しています。{ $value2 }
 
 browser.copy.allowsthesolstoneextensionon = { $value1 }はすべてのウェブサイトでsolstoneの拡張機能を許可していますが、受け取るのは追加したサイトだけです。すべてのサイトを共有すると、メールサイトとチャットサイトのメッセージと、入力してまだ送信していない言葉も含まれ、そのすべてがジャーナルに入ります。
 
-browser.copy.allowsthesolstoneextensionon2 = { $value1 }は、{ $value2 }など、追加していないサイトでもsolstoneの拡張機能を許可していますが、受け取るのは追加したサイトだけです。これらのサイトを共有すると、メールサイトとチャットサイトのメッセージと、入力してまだ送信していない言葉が含まれることがあり、そのすべてがジャーナルに入ります。
+browser.copy.allowsthesolstoneextensionon2 = { $value1 }は、{ $value2 }など、追加していないサイトでもsolstoneの拡張機能を許可していますが、受け取るのは追加したサイトだけです。追加していないサイトを共有すると、メールサイトとチャットサイトのメッセージと、入力してまだ送信していない言葉が含まれることがあり、そのすべてがジャーナルに入ります。
 
 browser.copy.allsitesandpagesare = { $value1 }のすべてのサイトとページは、除外されなくなりました。
 
@@ -106,7 +106,7 @@ browser.copy.alreadyallowseverywebsiteso = { $value1 }はすでにすべての�
 
 browser.copy.appleftoutaway = solstoneアプリも、このページを除外しています。
 
-browser.copy.appleftoutsiteson = ジャーナルに入りません。画面とアクティビティでの、このブラウザのウィンドウも同じです。
+browser.copy.appleftoutsiteson = ジャーナルに入りません。画面とアクティビティでも、このブラウザのウィンドウは入りません。
 
 browser.copy.appleftoutunreadable = solstoneの拡張機能は、このページを除外しています。現在、solstoneアプリは{ $value1 }のページのアドレスを読み取れません。読み取れるようになるまで、{ $value1 }は、アプリが画面から受け取るものから除外されます。
 
@@ -154,7 +154,7 @@ browser.copy.declinediphone = 許可されませんでした。オンになっ�
 
 browser.copy.deniednote = { $surface ->
    *[safari-desktop] このサイトを含めるには、Safariの"Webサイト"設定で"許可"にしてください。
-    [safari-mobile] このサイトを含めるには、設定で"App"、"Safari"、"機能拡張"、"solstone"の順に開き、"許可"にしてください。
+    [safari-mobile] このサイトを含めるには、設定で"アプリ"、"Safari"、"機能拡張"、"solstone"の順に開き、"許可"にしてください。
 }
 
 browser.copy.deniedtitle = { $browser ->
@@ -198,7 +198,7 @@ browser.copy.disclosurerest = ブラウザで許可したサイトが、solstone
     - 各ページのアドレス（?または#以降は含みません）、タイトル、ページを開いていた日時、ページのリンク先のサイト
     - タブが手前にあったかどうか、ウィンドウにフォーカスがあったかどうか、音声または動画が再生中だったかどうか、ページの言語、どのブラウザか、タブを開いていた時間の長さ
     - メールまたはチャットのサイトでは、メッセージ
-    - 入力してまだ送信していない言葉の一部と、サイトが表示するすべてのもの。メールに書かれたコードのように、秘密だと思うものも含みます{ $blank }ピクセルは決して受け取りません。生のHTMLも決して受け取りません。除外したサイトは受け取りませんが、そのページの中に表示されるほかのサイトは、引き続き受け取ります。{ $blank }アナリティクスは使っていません。テレメトリはありません。開発元への通信はしません。人数も数えていません。
+    - 入力してまだ送信していない言葉の一部と、サイトが表示するすべてのもの（メールに書かれたコードのように、秘密だと思うものも含みます）{ $blank }ピクセルは決して受け取りません。生のHTMLも決して受け取りません。除外したサイトは受け取りませんが、そのページの中に表示されるほかのサイトは、引き続き受け取ります。{ $blank }アナリティクスは使っていません。テレメトリはありません。開発元への通信はしません。人数も数えていません。
 
 browser.copy.everysiteexcluded = { $count ->
    *[other] すべてのサイト · { $count }件を除外中
@@ -220,9 +220,9 @@ browser.copy.failgeneric = 問題が発生しました。もう一度お試し�
 
 browser.copy.failleftout = このサイトは除外中です。先に除外をやめてください。
 
-browser.copy.failpage = このサイトのページの1つを残せませんでした
+browser.copy.failpage = このサイトのページを残せませんでした
 
-browser.copy.failpageretry = このサイトのページの1つを残せませんでした。ページが変わると、拡張機能がもう一度試します。
+browser.copy.failpageretry = このサイトのページを残せませんでした。ページが変わると、拡張機能がもう一度試します。
 
 browser.copy.failrestartsite = このサイトで開始できませんでした。サイトを外してから、もう一度追加してください。
 
@@ -371,7 +371,7 @@ browser.copy.stepotherwebsites = "その他のWebサイト"を"許可"にしま�
 
 browser.copy.stepsafariwebsites = Safariで"Safari" › "設定"を選び、"Webサイト"を開きます。
 
-browser.copy.stepsettingsapps = 設定で"App"、"Safari"、"機能拡張"、"solstone"の順に開きます。
+browser.copy.stepsettingsapps = 設定で"アプリ"、"Safari"、"機能拡張"、"solstone"の順に開きます。
 
 browser.copy.stillallowseverywebsite = { $value1 }は、引き続きすべてのウェブサイトを許可しています。
 
@@ -385,7 +385,7 @@ browser.copy.tryagain = 再試行
 
 browser.copy.unknownnote = { $surface ->
    *[safari-desktop] Safariの"Webサイト"設定で"拒否"になっている場合は、受け取りません。
-    [safari-mobile] 設定の"App"、"Safari"、"機能拡張"、"solstone"で"拒否"になっている場合は、受け取りません。
+    [safari-mobile] 設定の"アプリ"、"Safari"、"機能拡張"、"solstone"で"拒否"になっている場合は、受け取りません。
 }
 
 browser.copy.unknownstate = この拡張機能はこのページにアクセスできません
@@ -426,7 +426,7 @@ browser.extension.setallwebsitesother = "すべてのWebサイト"（または"�
 
 browser.extension.shareall = 全体を共有
 
-browser.extension.sharethemtoo = これらも共有
+browser.extension.sharethemtoo = 許可されているサイトも共有
 
 browser.extension.sharingeverysiteincludes = すべてのサイトを共有すると、メールサイトとチャットサイトのメッセージと、入力してまだ送信していない言葉も含まれ、そのすべてがジャーナルに入ります。
 
@@ -436,7 +436,7 @@ browser.extension.solstoneextensionleavesout = solstoneの拡張機能は、こ�
 
 browser.extension.stopsharingeverysite = すべてのサイトの共有をやめる
 
-browser.extension.stopsharingeverysite2 = すべてのサイトの共有をやめるには、設定で"App"、"Safari"、"機能拡張"、"solstone"の順に開き、"すべてのWebサイト"（または"その他のWebサイト"）を"確認"にしてください。
+browser.extension.stopsharingeverysite2 = すべてのサイトの共有をやめるには、設定で"アプリ"、"Safari"、"機能拡張"、"solstone"の順に開き、"すべてのWebサイト"（または"その他のWebサイト"）を"確認"にしてください。
 
 browser.extension.stopsharingeverysite3 = すべてのサイトの共有をやめるには、Safariの"Webサイト"設定で、"その他のWebサイト"を"確認"にしてください。
 
@@ -754,31 +754,31 @@ browser.status.updateapp = { $place ->
 browser.status.updateappheadline = solstoneアプリをアップデートしてください
 
 browser.status.updatechecking = { $place ->
-   *[computer] このコンピューターのsolstoneアプリには、この拡張機能の、より新しいバージョンが必要です。現在、{ $browser }が確認しています。
-    [iphone] このiphoneのsolstoneアプリには、この拡張機能の、より新しいバージョンが必要です。現在、{ $browser }が確認しています。
-    [ipad] このipadのsolstoneアプリには、この拡張機能の、より新しいバージョンが必要です。現在、{ $browser }が確認しています。
+   *[computer] このコンピューターのsolstoneアプリには、この拡張機能のより新しいバージョンが必要です。現在、{ $browser }が確認しています。
+    [iphone] このiphoneのsolstoneアプリには、この拡張機能のより新しいバージョンが必要です。現在、{ $browser }が確認しています。
+    [ipad] このipadのsolstoneアプリには、この拡張機能のより新しいバージョンが必要です。現在、{ $browser }が確認しています。
 }
 
 browser.status.updateextension = solstoneの拡張機能をアップデートしてください
 
 browser.status.updatefirefoxmanual = { $place ->
-   *[computer] このコンピューターのsolstoneアプリには、この拡張機能の、より新しいバージョンが必要です。Firefoxで"拡張機能とテーマ"を開き、歯車メニューから"今すぐ更新を確認"を選んでください。
-    [iphone] このiphoneのsolstoneアプリには、この拡張機能の、より新しいバージョンが必要です。Firefoxで"拡張機能とテーマ"を開き、歯車メニューから"今すぐ更新を確認"を選んでください。
-    [ipad] このipadのsolstoneアプリには、この拡張機能の、より新しいバージョンが必要です。Firefoxで"拡張機能とテーマ"を開き、歯車メニューから"今すぐ更新を確認"を選んでください。
+   *[computer] このコンピューターのsolstoneアプリには、この拡張機能のより新しいバージョンが必要です。Firefoxで"拡張機能とテーマ"を開き、歯車メニューから"今すぐ更新を確認"を選んでください。
+    [iphone] このiphoneのsolstoneアプリには、この拡張機能のより新しいバージョンが必要です。Firefoxで"拡張機能とテーマ"を開き、歯車メニューから"今すぐ更新を確認"を選んでください。
+    [ipad] このipadのsolstoneアプリには、この拡張機能のより新しいバージョンが必要です。Firefoxで"拡張機能とテーマ"を開き、歯車メニューから"今すぐ更新を確認"を選んでください。
 }
 
 browser.status.updatepending = { $place ->
-   *[computer] このコンピューターのsolstoneアプリには、この拡張機能の、より新しいバージョンが必要です。{ $browser }はまだ見つけていませんが、自動的にもう一度確認します。
-    [iphone] このiphoneのsolstoneアプリには、この拡張機能の、より新しいバージョンが必要です。{ $browser }はまだ見つけていませんが、自動的にもう一度確認します。
-    [ipad] このipadのsolstoneアプリには、この拡張機能の、より新しいバージョンが必要です。{ $browser }はまだ見つけていませんが、自動的にもう一度確認します。
+   *[computer] このコンピューターのsolstoneアプリには、この拡張機能のより新しいバージョンが必要です。{ $browser }はまだ見つけていませんが、自動的にもう一度確認します。
+    [iphone] このiphoneのsolstoneアプリには、この拡張機能のより新しいバージョンが必要です。{ $browser }はまだ見つけていませんが、自動的にもう一度確認します。
+    [ipad] このipadのsolstoneアプリには、この拡張機能のより新しいバージョンが必要です。{ $browser }はまだ見つけていませんが、自動的にもう一度確認します。
 }
 
 browser.status.updateready = アップデートの準備ができました。
 
 browser.status.updatesafarimanual = { $place ->
-   *[computer] このコンピューターのsolstoneアプリには、この拡張機能の、より新しいバージョンが必要です。Safariでは拡張機能がsolstoneアプリに付属しているため、solstoneアプリをアップデートしてください。
-    [iphone] このiphoneのsolstoneアプリには、この拡張機能の、より新しいバージョンが必要です。Safariでは拡張機能がsolstoneアプリに付属しているため、solstoneアプリをアップデートしてください。
-    [ipad] このipadのsolstoneアプリには、この拡張機能の、より新しいバージョンが必要です。Safariでは拡張機能がsolstoneアプリに付属しているため、solstoneアプリをアップデートしてください。
+   *[computer] このコンピューターのsolstoneアプリには、この拡張機能のより新しいバージョンが必要です。Safariでは拡張機能がsolstoneアプリに付属しているため、solstoneアプリをアップデートしてください。
+    [iphone] このiphoneのsolstoneアプリには、この拡張機能のより新しいバージョンが必要です。Safariでは拡張機能がsolstoneアプリに付属しているため、solstoneアプリをアップデートしてください。
+    [ipad] このipadのsolstoneアプリには、この拡張機能のより新しいバージョンが必要です。Safariでは拡張機能がsolstoneアプリに付属しているため、solstoneアプリをアップデートしてください。
 }
 
 browser.status.waitedweek = { $place ->

@@ -92,9 +92,9 @@ browser.copy.allowsallofbutthe = { $value1 }에서 { $value2 } 사이트 전체�
 
 browser.copy.allowseverywebsitesoevery = { $value1 }에서 모든 웹사이트를 허용하므로, 제외한 사이트를 빼고 모든 사이트가 켜져 있습니다.
 
-browser.copy.allowsmoreofsomesites = { $value1 }에서 { $value2 }처럼 추가한 일부 사이트를 추가한 부분보다 더 넓게 허용하지만, solstone 확장 프로그램은 그 사이트에서 추가한 부분만 받습니다. 그 사이트 전체를 공유하면 메일 및 채팅 사이트의 메시지와 입력했지만 보내지 않은 글이 포함될 수 있으며, 그 모두가 내 저널에 들어갑니다.
+browser.copy.allowsmoreofsomesites = { $value1 }에서 { $value2 } 같은 추가한 일부 사이트에 대해 더 넓은 범위를 허용하지만, solstone 확장 프로그램은 그 사이트에서 추가한 부분만 받습니다. 그 사이트 전체를 공유하면 메일 및 채팅 사이트의 메시지와 입력했지만 보내지 않은 글이 포함될 수 있으며, 그 모두가 내 저널에 들어갑니다.
 
-browser.copy.allowsmorethanyoursites = { $value1 }에서 내 사이트보다 더 많은 것을 허용합니다. { $value2 }
+browser.copy.allowsmorethanyoursites = { $value1 }에서 내 사이트보다 더 많은 사이트를 허용합니다. { $value2 }
 
 browser.copy.allowsthesolstoneextensionon = { $value1 }에서 모든 웹사이트에 solstone 확장 프로그램을 허용하지만, 확장 프로그램은 추가한 사이트만 받습니다. 모든 사이트를 공유하면 메일 및 채팅 사이트의 메시지와 입력했지만 보내지 않은 글이 포함되며, 그 모두가 내 저널에 들어갑니다.
 
@@ -106,7 +106,7 @@ browser.copy.alreadyallowseverywebsiteso = { $value1 }에서 이미 모든 웹�
 
 browser.copy.appleftoutaway = solstone 앱도 이 사이트를 제외합니다.
 
-browser.copy.appleftoutsiteson = 내 저널에 들어가지 않습니다. 화면과 활동에 나타나는 이 브라우저 창도 들어가지 않습니다.
+browser.copy.appleftoutsiteson = 내 저널에 들어가지 않습니다. 화면과 활동에서도 이 브라우저 창은 내 저널에 들어가지 않습니다.
 
 browser.copy.appleftoutunreadable = solstone 확장 프로그램은 이 사이트를 제외합니다. 지금은 solstone 앱이 { $value1 }의 페이지 주소를 읽을 수 없으므로, 읽을 수 있을 때까지 앱이 화면에서 받는 것에 { $value1 } 창은 포함되지 않습니다.
 
@@ -140,13 +140,14 @@ browser.copy.couldntcheck = { $browser ->
 
 browser.copy.couldntstart = 내 사이트에서 시작하지 못했습니다
 
-browser.copy.declineddesktop = { $browser ->
-    [firefox] 권한이 거부되었습니다. Firefox에서 이미 허용하는 사이트만 켜져 있습니다. 사이트를 추가하려면 그 사이트를 열고, 브라우저의 도구 모음이나 확장 프로그램 메뉴에서 solstone을 연 다음 이 사이트 추가를 선택하세요.
-    [edge] 권한이 거부되었습니다. Edge에서 이미 허용하는 사이트만 켜져 있습니다. 사이트를 추가하려면 그 사이트를 열고, 브라우저의 도구 모음이나 확장 프로그램 메뉴에서 solstone을 연 다음 이 사이트 추가를 선택하세요.
-    [chrome] 권한이 거부되었습니다. Chrome에서 이미 허용하는 사이트만 켜져 있습니다. 사이트를 추가하려면 그 사이트를 열고, 브라우저의 도구 모음이나 확장 프로그램 메뉴에서 solstone을 연 다음 이 사이트 추가를 선택하세요.
-    [safari] 권한이 거부되었습니다. Safari에서 이미 허용하는 사이트만 켜져 있습니다. 사이트를 추가하려면 그 사이트를 열고, 브라우저의 도구 모음이나 확장 프로그램 메뉴에서 solstone을 연 다음 이 사이트 추가를 선택하세요.
-   *[other] 권한이 거부되었습니다. 브라우저에서 이미 허용하는 사이트만 켜져 있습니다. 사이트를 추가하려면 그 사이트를 열고, 브라우저의 도구 모음이나 확장 프로그램 메뉴에서 solstone을 연 다음 이 사이트 추가를 선택하세요.
-}
+browser.copy.declineddesktop =
+    { $browser ->
+        [firefox] 권한이 거부되었습니다. Firefox에서 이미 허용하는 사이트만 켜져 있습니다. 사이트를 추가하려면 그 사이트를 열고, 브라우저의 도구 모음이나 확장 기능 메뉴에서 solstone을 연 다음 이 사이트 추가를 선택하세요.
+        [edge] 권한이 거부되었습니다. Edge에서 이미 허용하는 사이트만 켜져 있습니다. 사이트를 추가하려면 그 사이트를 열고, 브라우저의 도구 모음이나 확장 프로그램 메뉴에서 solstone을 연 다음 이 사이트 추가를 선택하세요.
+        [chrome] 권한이 거부되었습니다. Chrome에서 이미 허용하는 사이트만 켜져 있습니다. 사이트를 추가하려면 그 사이트를 열고, 브라우저의 도구 모음이나 확장 프로그램 메뉴에서 solstone을 연 다음 이 사이트 추가를 선택하세요.
+        [safari] 권한이 거부되었습니다. Safari에서 이미 허용하는 사이트만 켜져 있습니다. 사이트를 추가하려면 그 사이트를 열고, 브라우저의 도구 막대나 확장 프로그램 메뉴에서 solstone을 연 다음 이 사이트 추가를 선택하세요.
+       *[other] 권한이 거부되었습니다. 브라우저에서 이미 허용하는 사이트만 켜져 있습니다. 사이트를 추가하려면 그 사이트를 열고, 브라우저의 도구 모음이나 확장 프로그램 메뉴에서 solstone을 연 다음 이 사이트 추가를 선택하세요.
+    }
 
 browser.copy.declinedipad = 권한이 거부되었습니다. Safari에서 이미 허용하는 사이트만 켜져 있습니다. 사이트를 추가하려면 그 사이트를 열고, Safari 주소 표시줄의 확장 프로그램 버튼에서 solstone을 연 다음 이 사이트 추가를 선택하세요.
 
@@ -183,10 +184,11 @@ browser.copy.disclosure = { $place ->
     [ipad] 가는 곳: 이 ipad의 solstone 앱으로 가는 것 외에는 아무것도 이 브라우저를 떠나지 않습니다. 그곳에서 solstone 앱이 이미 사용하는 연결을 통해 내 저널에 들어갑니다. solstone 앱이 닫혀 있는 동안에도 solstone 확장 프로그램은 허용한 사이트를 계속 받습니다. 확장 프로그램이 받은 것은 이 ipad에서 기다리다가, 다음에 solstone 앱을 열 때 내 저널에 들어갑니다.
 }
 
-browser.copy.disclosurepause = { $surface ->
-   *[desktop] solstone 확장 프로그램에서 언제든 일시 중지할 수 있습니다. solstone 앱을 일시 중지하면 이 확장 프로그램도 멈춥니다. 단, 설정에서 이 기능을 끄면 멈추지 않습니다. 일시 중지해도 이미 받은 것은 보류되지 않습니다. 사이트를 제거하면 그 사이트에서 새로 들어오는 것은 없으며, 이미 내 저널에 있는 것은 그대로 남습니다.
-    [mobile] solstone 확장 프로그램에서 언제든 일시 중지할 수 있습니다. 일시 중지해도 이미 받은 것은 보류되지 않습니다. 사이트를 제거하면 그 사이트에서 새로 들어오는 것은 없으며, 이미 내 저널에 있는 것은 그대로 남습니다.
-}
+browser.copy.disclosurepause =
+    { $surface ->
+       *[desktop] solstone 확장 프로그램에서 언제든 일시 중지할 수 있습니다. solstone 앱을 일시 중지하면 이 확장 프로그램도 멈춥니다. 단, 설정에서 이 옵션을 끄면 멈추지 않습니다. 일시 중지해도 이미 받은 것은 보류되지 않습니다. 사이트를 제거하면 그 사이트에서 새로 들어오는 것은 없으며, 이미 내 저널에 있는 것은 그대로 남습니다.
+        [mobile] solstone 확장 프로그램에서 언제든 일시 중지할 수 있습니다. 일시 중지해도 이미 받은 것은 보류되지 않습니다. 사이트를 제거하면 그 사이트에서 새로 들어오는 것은 없으며, 이미 내 저널에 있는 것은 그대로 남습니다.
+    }
 
 browser.copy.disclosureprivate = { $surface ->
    *[desktop] solstone 확장 프로그램은 브라우저가 시크릿 창에서 실행을 허용하더라도 시크릿 창에서는 아무것도 받지 않습니다. 이는 이 확장 프로그램에만 해당합니다.
@@ -351,13 +353,14 @@ browser.copy.step1openapp = { $place ->
 
 browser.copy.step2pending = 위 단계를 마친 다음 이 내용에 동의하게 됩니다.
 
-browser.copy.step3desktop = { $browser ->
-    [firefox] 공유할 사이트를 열고, 브라우저의 도구 모음이나 확장 프로그램 메뉴에서 solstone을 연 다음 이 사이트 추가를 선택하세요. Firefox가 허용할지 묻습니다.
-    [edge] 공유할 사이트를 열고, 브라우저의 도구 모음이나 확장 프로그램 메뉴에서 solstone을 연 다음 이 사이트 추가를 선택하세요. Edge가 허용할지 묻습니다.
-    [chrome] 공유할 사이트를 열고, 브라우저의 도구 모음이나 확장 프로그램 메뉴에서 solstone을 연 다음 이 사이트 추가를 선택하세요. Chrome이 허용할지 묻습니다.
-    [safari] 공유할 사이트를 열고, 브라우저의 도구 모음이나 확장 프로그램 메뉴에서 solstone을 연 다음 이 사이트 추가를 선택하세요. Safari가 허용할지 묻습니다.
-   *[other] 공유할 사이트를 열고, 브라우저의 도구 모음이나 확장 프로그램 메뉴에서 solstone을 연 다음 이 사이트 추가를 선택하세요. 브라우저가 허용할지 묻습니다.
-}
+browser.copy.step3desktop =
+    { $browser ->
+        [firefox] 공유할 사이트를 열고, 브라우저의 도구 모음이나 확장 기능 메뉴에서 solstone을 연 다음 이 사이트 추가를 선택하세요. Firefox가 허용할지 묻습니다.
+        [edge] 공유할 사이트를 열고, 브라우저의 도구 모음이나 확장 프로그램 메뉴에서 solstone을 연 다음 이 사이트 추가를 선택하세요. Edge가 허용할지 묻습니다.
+        [chrome] 공유할 사이트를 열고, 브라우저의 도구 모음이나 확장 프로그램 메뉴에서 solstone을 연 다음 이 사이트 추가를 선택하세요. Chrome이 허용할지 묻습니다.
+        [safari] 공유할 사이트를 열고, 브라우저의 도구 막대나 확장 프로그램 메뉴에서 solstone을 연 다음 이 사이트 추가를 선택하세요. Safari가 허용할지 묻습니다.
+       *[other] 공유할 사이트를 열고, 브라우저의 도구 모음이나 확장 프로그램 메뉴에서 solstone을 연 다음 이 사이트 추가를 선택하세요. 브라우저가 허용할지 묻습니다.
+    }
 
 browser.copy.step3ipad = 공유할 사이트를 열고, Safari 주소 표시줄의 확장 프로그램 버튼에서 solstone을 연 다음 이 사이트 추가를 선택하세요. Safari가 허용할지 묻습니다.
 
@@ -705,7 +708,7 @@ browser.status.pausedhere = 이 브라우저에서 일시 중지됨
 
 browser.status.pausedoesnthold = 일시 중지해도 이미 받은 것은 보류되지 않습니다.
 
-browser.status.pressure = 이 브라우저에서 공유한 것이 solstone 앱의 수락을 기다리고 있습니다. 공간이 생기면 새 페이지를 다시 받습니다.
+browser.status.pressure = 이 브라우저에서 공유한 것은 solstone 앱이 받기를 기다리고 있습니다. 공간이 생기면 새 페이지를 다시 받습니다.
 
 browser.status.reaching = 내 저널에 도착하는 중
 
@@ -719,11 +722,12 @@ browser.status.somecouldnt = 일부 페이지를 보관하지 못했습니다
 
 browser.status.stopleavinghostout = { $value1 } 제외 해제
 
-browser.status.storefull = { $place ->
-   *[computer] 이 컴퓨터에서 브라우저가 공유하는 것을 두는 공간이 가득 찼습니다. 공간이 생기면 새 페이지를 다시 받습니다. 자세한 내용은 solstone 앱에 있습니다.
-    [iphone] 이 iphone에서 Safari 페이지를 두는 공간이 가득 찼습니다. 공간을 확보하려면 solstone 앱을 여세요.
-    [ipad] 이 ipad에서 Safari 페이지를 두는 공간이 가득 찼습니다. 공간을 확보하려면 solstone 앱을 여세요.
-}
+browser.status.storefull =
+    { $place ->
+       *[computer] 브라우저에서 공유하는 것을 이 컴퓨터에 두는 공간이 가득 찼습니다. 공간이 생기면 새 페이지를 다시 받습니다. 자세한 내용은 solstone 앱에 있습니다.
+        [iphone] 이 iphone에서 Safari 페이지를 두는 공간이 가득 찼습니다. 공간을 확보하려면 solstone 앱을 여세요.
+        [ipad] 이 ipad에서 Safari 페이지를 두는 공간이 가득 찼습니다. 공간을 확보하려면 solstone 앱을 여세요.
+    }
 
 browser.status.turnpageson = solstone 앱 설정의 소스에서 브라우저 페이지를 다시 켜세요.
 
@@ -737,7 +741,7 @@ browser.status.untilpaired = 페어링될 때까지 아무것도 받지 않습�
 
 browser.status.untilroom = 공간이 생길 때까지 새로 받는 것이 없습니다
 
-browser.status.untilsaved = 변경이 저장될 때까지 새로 받는 것이 없습니다
+browser.status.untilsaved = 변경 사항이 저장될 때까지 새로 받는 것이 없습니다
 
 browser.status.untilupdated = 업데이트될 때까지 새로 받는 것이 없습니다
 

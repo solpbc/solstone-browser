@@ -10,6 +10,12 @@ Notable changes to the extension. The version is `manifest.json`'s `version`;
 
 - the solstone extension now comes in Indonesian.
 
+### Fixed
+
+- in the popup, a very long site name on a remove or stop-leaving-out button now wraps inside the button instead of running past the edge.
+- on a narrow screen, a long status label at the top of settings now wraps onto a second line instead of running past the card.
+- in Simplified Chinese, notes in the popup and in settings in Safari no longer have an extra space between sentences.
+
 ## [0.5.13] (2026-12-26)
 
 ### Fixed

@@ -172,3 +172,198 @@ test('resolveLocale matches Simplified Chinese variants without capturing Tradit
   assert.equal(resolveList(langs,avail),expected,langs.join(','));
  }
 });
+
+test('joinSentences uses no space for ja, zh-Hans, and zh-Hant and ASCII space elsewhere', () => {
+  const copySource = read('extension/lib/copy.js');
+  const runForLocale = (locale) => {
+    const context = vm.createContext({
+      Intl,
+      SolstoneI18n: locale === undefined ? undefined : { locale, t: (id) => id },
+    });
+    if (locale === undefined) {
+      // Load with a minimal t stub, then delete SolstoneI18n to test absent-global fallback.
+      context.SolstoneI18n = { locale: 'en-US', t: (id) => id };
+      vm.runInContext(copySource, context);
+      delete context.SolstoneI18n;
+    } else {
+      vm.runInContext(copySource, context);
+    }
+    return context.SolstoneCopy.joinSentences;
+  };
+  for (const loc of ['zh-Hans', 'zh-Hant', 'ja']) {
+    const join = runForLocale(loc);
+    assert.equal(join(['A。', '', null, 'B。']), 'A。B。', loc);
+    assert.equal(join(['', 'B。']), 'B。', loc);
+  }
+  for (const loc of ['en-US', 'th', 'my', undefined]) {
+    const join = runForLocale(loc);
+    assert.equal(join(['A。', '', null, 'B。']), 'A。 B。', String(loc));
+    assert.equal(join(['', 'B。']), 'B。', String(loc));
+  }
+});
+
+test('real catalog joins multi-sentence notes without ASCII space in zh-Hans and with space in en-US', async () => {
+  const catalogSrc = read('extension/i18n/catalog.js');
+  const contractsSrc = read('extension/i18n/contracts.js');
+  const indexSrc = read('extension/i18n/index.js');
+  const copySrc = read('extension/lib/copy.js');
+  const hostsSrc = read('extension/lib/hosts.js');
+  const statusSrc = read('extension/lib/status.js');
+  const failuresSrc = read('extension/lib/failures.js');
+  const disclosureSrc = read('extension/lib/disclosure.js');
+  const popupViewSrc = read('extension/lib/popup_view.js');
+  const actionsSrc = read('extension/lib/actions.js');
+  const optionsSrc = read('extension/options.js');
+
+  for (const [locale, expectedGap] of [['zh-Hans', ''], ['en-US', ' ']]) {
+    // 1. Fresh VM for Copy.addHelp and popup_view leaveOutBlocked.
+    const ctx = vm.createContext({
+      Intl,
+      URL,
+      SOLSTONE_LOCALE: locale,
+      navigator: { languages: [locale], language: locale, userAgent: 'Chrome/130' },
+    });
+    for (const src of [catalogSrc, contractsSrc, indexSrc, hostsSrc, copySrc, statusSrc, popupViewSrc]) {
+      vm.runInContext(src, ctx);
+    }
+    assert.equal(ctx.SolstoneI18n.locale, locale);
+    const Copy = ctx.SolstoneCopy;
+    const t = ctx.SolstoneI18n.t;
+    assert.equal(
+      Copy.addHelp('chrome'),
+      `${Copy.ADD_HELP}${expectedGap}${t('browser.copy.addhelpjoined', { browser: 'chrome' })}`,
+    );
+
+    const baseState = {
+      ok: true,
+      brand: 'chrome',
+      consentAccepted: true,
+      addSiteEligible: true,
+      leftOutCapable: true,
+      livePatterns: [],
+      excludedHosts: [],
+      appLeftOut: [],
+      desktop: { screen: true, sites: 'needs_access' },
+    };
+    const sections = ctx.SolstonePopupView.arrange(
+      { mark: 'healthy', kind: 'on', headline: 'ok', sub: '' },
+      baseState,
+      { ok: true, kind: 'web', host: 'example.com', origin: 'https://example.com' },
+      {},
+    );
+    const pageSec = sections.find((s) => s.id === 'page');
+    assert.equal(
+      pageSec.note,
+      `${Copy.desktopScreenOn}${expectedGap}${Copy.LEAVE_OUT_NEEDS_ACCESS}`,
+    );
+
+    // Empty pageNote + leaveOutBlocked leaves no leading space.
+    const noScreenSections = ctx.SolstonePopupView.arrange(
+      { mark: 'healthy', kind: 'on', headline: 'ok', sub: '' },
+      { ...baseState, desktop: { screen: false, activity: false, sites: 'needs_access' } },
+      { ok: true, kind: 'web', host: 'example.com', origin: 'https://example.com' },
+      {},
+    );
+    assert.equal(noScreenSections.find((s) => s.id === 'page').note, Copy.LEAVE_OUT_NEEDS_ACCESS);
+
+    // 2. Fresh VM for options.js Safari broad-access accessBody (3-part and 2-part allSitesFailed).
+    for (const allSitesFailed of [false, true]) {
+      const nodes = new Map();
+      const makeNode = (id = '') => {
+        const node = {
+          id,
+          hidden: false,
+          disabled: false,
+          checked: false,
+          value: '',
+          textContent: '',
+          className: '',
+          dataset: {},
+          children: [],
+          parentNode: null,
+          addEventListener() {},
+          setAttribute() {},
+          removeAttribute() {},
+          append(...kids) { this.children.push(...kids); },
+          appendChild(kid) { this.children.push(kid); return kid; },
+          replaceChildren(...kids) { this.children = [...kids]; },
+          focus() {},
+        };
+        if (id) nodes.set(id, node);
+        return node;
+      };
+      const optState = {
+        ok: true,
+        inst: '00112233-4455-6677-8899-aabbccddeeff',
+        captureEpoch: 1,
+        everConnected: true,
+        connected: true,
+        handshake: 'complete',
+        brand: 'safari',
+        platform: 'mac',
+        hostCapture: 'permitted',
+        hostDelivery: 'delivered',
+        lease: { token: 't', freshnessMs: 10000 },
+        consentAccepted: true,
+        firstRunAnswered: true,
+        agreementRules: 'safari',
+        livePatterns: ['*://*/*'],
+        allSitesRegistration: allSitesFailed ? 'failed' : 'registered',
+        excludedHosts: [],
+        appLeftOut: [],
+        siteErrors: { registration: {}, enqueue: {} },
+      };
+      const optCtx = vm.createContext({
+        Intl,
+        URL,
+        Promise,
+        setTimeout,
+        clearTimeout,
+        SOLSTONE_LOCALE: locale,
+        navigator: { languages: [locale], language: locale, userAgent: 'Safari/605' },
+        document: {
+          documentElement: { classList: { toggle() {}, add() {}, remove() {} }, lang: '' },
+          getElementById(id) { return nodes.get(id) || makeNode(id); },
+          createElement(tag) { return makeNode(tag); },
+          querySelectorAll() { return []; },
+          addEventListener() {},
+        },
+        window: { location: { hash: '' }, addEventListener() {} },
+        chrome: {
+          runtime: {
+            getManifest: () => ({ version: '0.5.13' }),
+            connect: () => ({ onMessage: { addListener() {} }, onDisconnect: { addListener() {} } }),
+            sendMessage(msg, cb) {
+              cb(msg?.cmd === 'getState' ? optState : { ok: true });
+            },
+            onMessage: { addListener() {} },
+          },
+          permissions: {
+            getAll: async () => ({ origins: ['*://*/*'] }),
+            request: async () => false,
+            remove: async () => true,
+          },
+        },
+      });
+      for (const src of [
+        catalogSrc, contractsSrc, indexSrc, hostsSrc, copySrc, statusSrc,
+        failuresSrc, disclosureSrc, popupViewSrc, actionsSrc, optionsSrc,
+      ]) {
+        vm.runInContext(src, optCtx);
+      }
+      // Allow microtasks from init()/refresh() to settle.
+      for (let i = 0; i < 6; i++) await Promise.resolve();
+      assert.equal(optCtx.SolstoneI18n.locale, locale);
+      const optCopy = optCtx.SolstoneCopy;
+      const words = optCopy.accessCopy('safari');
+      const expectedParts = allSitesFailed
+        ? [optCopy.safariStopLine(), words.grantedNote].filter(Boolean)
+        : [optCopy.everySiteOnLine('safari'), optCopy.safariStopLine(), words.grantedNote].filter(Boolean);
+      assert.equal(
+        nodes.get('accessBody').textContent,
+        expectedParts.join(expectedGap),
+        `options accessBody locale=${locale} allSitesFailed=${allSitesFailed}`,
+      );
+    }
+  }
+});

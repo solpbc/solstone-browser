@@ -71,6 +71,25 @@ test("iOS closes once when the native exchange fails or replies to another conne
   assert.throws(() => r.port.postMessage({ type: "batch" }));
 });
 
+for (const [failure, exchange] of [
+  ["rejection", async () => { throw Error("unavailable"); }],
+  ["synchronous throw", () => { throw Error("unavailable"); }],
+  ["unsupported version", async (_host, { c }) => ({ v: 2, c, f: ["invalid"] })],
+  ["null reply", async () => null],
+]) {
+  test("iOS closes once without delivering frames on " + failure, async () => {
+    const seen = [];
+    const { port } = rig(exchange);
+    port.onMessage.addListener(frame => seen.push(frame));
+    port.onDisconnect.addListener(() => seen.push("end"));
+    port.postMessage({ type: "hello" });
+    port.postMessage({ type: "batch" });
+    await new Promise(resolve => setImmediate(resolve));
+    assert.deepEqual(seen, ["end"]);
+    assert.throws(() => port.postMessage({}), /disconnected/);
+  });
+}
+
 test("a desktop Safari keeps the dispatch port", () => {
   const context = vm.createContext({ navigator: { userAgent: "Macintosh", platform: "MacIntel", maxTouchPoints: 0 }, crypto: webcrypto });
   for (const file of ["env.js", "safari_port.js", "safari_ios_port.js"]) {

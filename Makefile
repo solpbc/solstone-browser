@@ -6,7 +6,7 @@
 # installs locked dev dependencies for real-IDB checks.
 # The CDP skim smoke needs a real Chrome.
 
-.PHONY: install test test-idb ci i18n-dev format brand-sync clean smoke popup-check pseudo-locale e2e-deps dist cws package-check set-version
+.PHONY: install test test-idb ci i18n-dev format brand-sync clean smoke pseudo-locale e2e-deps dist cws package-check set-version
 
 # Install locked development tools. Nothing from node_modules ships in extension/.
 install:
@@ -69,11 +69,6 @@ brand-sync:
 # Real-Chrome CDP skim smoke (needs a Chrome on this machine).
 smoke:
 	npm run smoke
-
-# Popup content-height gate. The Playwright Chromium binary is not installed by
-# make ci; run make e2e-deps once before using this target.
-popup-check:
-	npm run popup-check
 
 # Pseudo-locale raw-value sweep across popup and settings (Playwright Chromium).
 # Transforms en-US template text nodes into bracketed, vowel-expanded strings

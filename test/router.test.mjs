@@ -31,34 +31,14 @@ const Outbox = globalThis.SolstoneNativeOutbox;
 const Router = globalThis.SolstoneRouter;
 const PortController = globalThis.SolstoneNativePort;
 
-const mockChromeOptions = {
-  requestResolvesWithoutGrant: false,
-  removeReturnsFalse: false,
-  safariBroadest: false,
-  firefoxCoveredRequest: false,
-  executeScriptRejects: false,
-  omitPermissionEvents: false,
-  getAllThrows: false,
-  getAllNonArray: false,
-};
 const grantedOrigins = new Set();
 globalThis.chrome = {
-  options: mockChromeOptions,
-  scripting: {
-    executeScript: async () => {
-      if (mockChromeOptions.executeScriptRejects) throw new Error("executeScript rejected");
-    },
-  },
+  scripting: { executeScript: async () => {} },
   permissions: {
     contains: async () => true,
-    getAll: async () => {
-      if (mockChromeOptions.getAllThrows) throw new Error("getAll threw");
-      if (mockChromeOptions.getAllNonArray) return { origins: "not-an-array" };
-      return { origins: Array.from(grantedOrigins) };
-    },
+    getAll: async () => ({ origins: Array.from(grantedOrigins) }),
     request: backgroundGestureRequest,
     remove: async ({ origins }) => {
-      if (mockChromeOptions.removeReturnsFalse) return false;
       for (const o of origins || []) grantedOrigins.delete(o);
       return true;
     },
@@ -121,10 +101,8 @@ function makePort() {
   };
   p.livePatterns = [];
   p.fence = null;
-  const granted = new Set();
   p.grantedOrigins = {
     add(origin) {
-      granted.add(origin);
       try {
         const u = new URL(origin);
         const portPart = u.port || (u.protocol === "https:" ? "443" : "80");
@@ -137,25 +115,8 @@ function makePort() {
       }
       return this;
     },
-    delete(origin) {
-      granted.delete(origin);
-      try {
-        const u = new URL(origin);
-        p.livePatterns = p.livePatterns.filter((pat) => !SolstoneHosts.plainAllow(pat, u));
-        for (const pat of [...grantedOrigins]) {
-          if (SolstoneHosts.plainAllow(pat, u)) grantedOrigins.delete(pat);
-        }
-      } catch (_e) {
-        p.livePatterns = p.livePatterns.filter((pat) => pat !== origin);
-        grantedOrigins.delete(origin);
-      }
-      return true;
-    },
     has(origin) {
       return SolstoneHosts.originGranted(p, origin);
-    },
-    get size() {
-      return granted.size;
     },
   };
   return p;
@@ -694,13 +655,13 @@ test("router: add succeeds under pause or pressure when consent is in force", as
     const port=makePort();hold(port);
     const result=await Router.route({cmd:"addGrantedOrigin",origin:"https://example.test"},sender,{runtimeId:EXT_ID,port,setCfg:async()=>{}});
     assert.equal(result.ok,true);
-    assert.equal(port.grantedOrigins.has("https://example.test"),true);
+    assert.deepEqual(port.livePatterns, ["*://*.example.test/*"]);
   }
   const noConsent = makePort();
   noConsent.consentVersion = 0;
   const refused = await Router.route({cmd:"addGrantedOrigin",origin:"https://example.test"},sender,{runtimeId:EXT_ID,port:noConsent,setCfg:async()=>{}});
-  assert.equal(refused.ok, false);
-  assert.equal(noConsent.grantedOrigins.size, 0);
+  assert.deepEqual(refused, { ok: false, error: "missing_consent" });
+  assert.deepEqual(noConsent.livePatterns, []);
 });
 
 
@@ -962,13 +923,13 @@ test("router: a rewritten open pause admits a site, and a closed gate does not",
   assert.equal(port.appReportedPaused(), true);
   const open = await Router.route({ cmd: "addGrantedOrigin", origin: "https://example.test" }, sender, depsFor(port));
   assert.equal(open.ok, true);
-  assert.equal(port.grantedOrigins.has("https://example.test"), true);
+  assert.deepEqual(port.livePatterns, ["*://*.example.test/*"]);
 
   const closed = makePort();
   closed.consentVersion = 0;
-  const refused = await Router.route({ cmd: "addGrantedOrigin", origin: "https://other.test" }, sender, depsFor(closed));
-  assert.equal(refused.ok, false);
-  assert.equal(closed.grantedOrigins.size, 0);
+  const refused = await Router.route({ cmd: "addGrantedOrigin", origin: "https://example.test" }, sender, depsFor(closed));
+  assert.deepEqual(refused, { ok: false, error: "missing_consent" });
+  assert.deepEqual(closed.livePatterns, []);
 });
 
 test("router: while livePatterns contains *://*/*, a skim with no nonce from any http(s) origin returns not granted / nonce failure; same skim not rejected when no broad pattern live", async () => {

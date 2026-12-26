@@ -2,88 +2,10 @@
 // Copyright (c) 2026 sol pbc
 
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
 import test from "node:test";
+import vm from "node:vm";
 import { readFileSync } from "node:fs";
 import { armClick, pageGestureRequest } from "./mock_chrome.mjs";
-
-import {localizeHtmlFixture} from "./i18n_setup.mjs";
-
-const root = new URL("../", import.meta.url);
-const html = localizeHtmlFixture(await readFile(new URL("extension/popup.html", root), "utf8"));
-const popupSource = await readFile(new URL("extension/popup.js", root), "utf8");
-const viewSource = await readFile(new URL("extension/lib/popup_view.js", root), "utf8");
-
-test("popup HTML fixes the section order and heading contract", () => {
-  const ids = ["verdict", "siteIssues", "page", "siteCount", "popupFooter"];
-  const positions = ids.map((id) => html.indexOf(`id="${id}"`));
-  assert.ok(positions.every((position) => position >= 0));
-  assert.deepEqual(positions, positions.slice().sort((a, b) => a - b));
-  assert.match(html, /<img[^>]+alt=""/);
-  assert.match(html, />solstone<\/span>\s*<span class="desc">in your browser</);
-  assert.match(html, /<section id="verdict"[^>]+role="status">/);
-  assert.match(html, /<h1 id="verdictHeadline" class="v-head"><\/h1>/);
-});
-
-test("popup consumes the upstream status derivations without recreating them", () => {
-  assert.match(popupSource, /Status\.present\(link, state, extras, Date\.now\(\)\)/);
-  assert.match(popupSource, /Status\.derive\(shown, extras\)/);
-  assert.match(viewSource, /SolstoneStatus\.siteRow\(/);
-  assert.doesNotMatch(popupSource, /cfg\.key|localRegistered|journalUrl|journalPermission|journalIntent/);
-});
-
-test("popup has the tone mapping and dispatches actions", () => {
-  for (const tone of ["ok", "calm", "attention", "unavailable"]) {
-    assert.match(popupSource, new RegExp(`\\b${tone}: \\{ bandClass:`));
-  }
-  assert.match(popupSource, /TONE\[section\.tone\] \|\| TONE\.unavailable/);
-  assert.match(popupSource, /runAction\(section\.action\)/);
-});
-
-test("popup uses real DOM construction and removes all retired selectors", () => {
-  assert.doesNotMatch(popupSource, /innerHTML/);
-  assert.match(popupSource, /document\.createElement\(/);
-  assert.match(popupSource, /\.textContent\s*=/);
-
-  const retired = [
-    "journalState", "pauseState", "pageState", "pinHint", "streamLabel",
-    "consequence", "loss", "lossBtn", "lossText", "consequenceText",
-    "tryBtn", "sites", "addBtn", "pauseBtn", "err", "optsLink",
-  ];
-  for (const id of retired) {
-    assert.doesNotMatch(html, new RegExp(`id=["']${id}["']`), id);
-    assert.doesNotMatch(popupSource, new RegExp(`\\(["']${id}["']\\)`), id);
-  }
-  assert.doesNotMatch(html, /title=/);
-});
-
-test("every popup control gets the required focus treatment", () => {
-  assert.match(html, /button:focus-visible,\s*a:focus-visible\s*\{[^}]*outline:\s*2px solid var\(--focus\)[^}]*outline-offset:\s*2px/s);
-  assert.doesNotMatch(html, /outline\s*:\s*(?:none|0)\b/i);
-});
-
-test("popup color tokens keep orange out of normal-size text and strengthen control borders", () => {
-  assert.match(html, /--focus:\s*#B06A1A;/);
-  assert.match(html, /--success:\s*#3F9D6A;/);
-  assert.match(html, /--warn:\s*#C99A2E;/);
-  assert.match(html, /--field-line:\s*#96896F;/);
-  assert.doesNotMatch(html, /--orange-ink|--line2|#e2d7bf/i);
-
-  const colorValues = [...html.matchAll(/\bcolor\s*:\s*([^;}]+)/gi)].map((match) => match[1]);
-  assert.equal(colorValues.some((value) => /#b06a1a/i.test(value)), false);
-  assert.equal((html.match(/#B06A1A/g) || []).length, 1);
-  assert.match(html, /button\s*\{[^}]*border:\s*1px solid var\(--field-line\)/s);
-  assert.match(html, /button\.primary\s*\{[^}]*border-color:\s*var\(--orange\)/s);
-});
-
-test("the empty loss block and its competing predicates are gone", () => {
-  assert.doesNotMatch(`${html}\n${popupSource}`, /lossBtn|lossText|id=["']loss["']|dropped\.segments\s*>/);
-});
-
-test("the page add binding asks the browser from the add click", () => {
-  assert.match(popupSource, /View\.addSite\(/);
-  assert.doesNotMatch(popupSource, /disclose:|skipSheet/);
-});
 
 class FakeNode {
   constructor(id = "") {
@@ -96,6 +18,17 @@ class FakeNode {
     this._onclick = null;
     this.listeners = {};
     this.scrolledIntoView = 0;
+    const classes = new Set();
+    this.classList = {
+      add: name => classes.add(name),
+      remove: name => classes.delete(name),
+      contains: name => classes.has(name),
+      toggle(name, force = !classes.has(name)) {
+        if (force) classes.add(name);
+        else classes.delete(name);
+        return force;
+      },
+    };
   }
 
   scrollIntoView() {
@@ -150,7 +83,6 @@ function popupState(overrides = {}) {
     fence: null,
     excludedHosts: [],
     appLeftOut: [],
-    showPageIndicator: false,
     updateCheck: "no-update",
     capturePermitted: true,
     addSiteEligible: true,
@@ -316,15 +248,30 @@ test("the popup binder keeps refresh and add-action failure paths honest", async
   liveState = popupState({ livePatterns: [] });
   await globalThis.SolstonePopup.refresh();
 
+  // Desktop Safari can report success while keeping only the subdomain grant.
+  liveState = popupState({ brand: "safari", livePatterns: [] });
+  await globalThis.SolstonePopup.refresh();
+  globalThis.chrome.permissions.getAll = async () => ({ origins: ["*://*.work.mail.google.com/*"] });
+  handleCommand = message => message.cmd === "addGrantedOrigin" ? { ok: false, result: "not_added" } : { ok: true };
+  await nodes.pageSiteAction.onclick();
+  assert.ok(nodes.actionMessage.textContent.includes("work.mail.google.com"));
+  assert.equal(nodes.actionMessage.classList.contains("bad"), true);
+  globalThis.chrome.permissions.getAll = async () => ({ origins: [] });
+  handleCommand = () => ({ ok: true });
+
   let before = sent.length;
   let permissionsBefore = permissionRequests;
   permissionAnswer = false;
   const declined = nodes.pageSiteAction.onclick();
   assert.equal(permissionRequests, permissionsBefore + 1);
   await declined;
+  assert.equal(nodes.actionMessage.textContent, globalThis.SolstoneCopy.ADD_DENIED);
+  assert.equal(nodes.actionMessage.classList.contains("bad"), false);
   assert.deepEqual(mutationCommands(sent.slice(before)), []);
   permissionAnswer = true;
 
+  liveState = popupState({ livePatterns: [] });
+  await globalThis.SolstonePopup.refresh();
   const rawRegistrationError = "Cannot access contents of url https://mail.google.com/";
   let pauseError = "";
   handleCommand = (message) => {
@@ -541,36 +488,18 @@ test("an open popup shows the app's answer even when the status channel stays si
   assert.equal(nodes.pageNote.textContent, "hidden");
 });
 
-test("the popup reads the browser's grants after a failed add, through its own effects", () => {
-  const source = readFileSync(new URL("../extension/popup.js", import.meta.url), "utf8");
-  assert.match(source, /getAllPermissions: \(\) => chrome\.permissions\.getAll\(\)/);
-});
-
 test("popup: cleared notice from getStatus is first, including when consent is 0", async (t) => {
   const timers = [];
   const originalTimeout = globalThis.setTimeout;
   globalThis.setTimeout = (fn) => { timers.push(fn); return timers.length; };
   t.after(() => { globalThis.setTimeout = originalTimeout; });
 
-  class NoticeNode {
-    constructor(id = "") {
-      this.id = id;
-      this.children = [];
-      this.className = "";
-      this.textContent = "";
-      this.hidden = false;
-      this.disabled = false;
+  class NoticeNode extends FakeNode {
+    constructor(id) {
+      super(id);
       this.dataset = {};
-      this.listeners = {};
       this.parentNode = null;
     }
-    addEventListener(type, listener) {
-      this.listeners[type] = type === "click" ? armClick(listener) : listener;
-    }
-    append(...children) { this.children.push(...children); }
-    replaceChildren(...children) { this.children = children; }
-    scrollIntoView() {}
-    focus() {}
   }
 
   const ids = [
@@ -720,9 +649,11 @@ const root = new URL("../", import.meta.url);
   shareAnswer = { ok: true };
 
   allowRequest = false;
+  nodes.actionMessage.classList.add("bad");
   const declinedFrom = sent.length;
   await nodes.popupMain.children.find((child) => child.id === "upgradeQuestion").children[1].children[0].listeners.click();
   assert.equal(nodes.actionMessage.textContent, Copy.accessCopy(liveState.brand).declined);
+  assert.equal(nodes.actionMessage.classList.contains("bad"), false);
   assert.equal(sent.slice(declinedFrom).some((message) => message.cmd === "shareEverySite"), false);
   allowRequest = true;
 
@@ -740,16 +671,23 @@ const root = new URL("../", import.meta.url);
   await globalThis.SolstonePopup.refresh();
   assert.equal(nodes.currentPageState.textContent, Copy.actionFailure("permissions_unavailable", unavailable.brand));
   assert.equal(nodes.pageSiteAction.hidden, true);
-  assert.doesNotMatch(popupSource, /stays paused/);
 });
 
-test("Safari's iPad popover gets a width of its own instead of shrinking to its words", () => {
-  assert.match(popupSource, /SolstoneCopy\?\.PLACE === "this ipad"\) document\.documentElement\.classList\.add\("ipad"\)/);
-  assert.match(html, /:root\.ipad body \{ width: 360px; \}/);
-});
-
-test("popup: declining the browser's prompt reads plain, and only a policy block is red", () => {
-  assert.equal(globalThis.SolstoneI18n.t("browser.copy.adddenied"), "permission declined. nothing added.");
-  assert.match(popupSource, /showDenied: \(\) => showActionMessage\(globalThis\.SolstoneCopy\.accessCopy\(state\?\.brand\)\.declined\),/);
-  assert.match(popupSource, /showActionMessage\(blocked \|\| t\("browser.copy.adddenied"\), blocked \? "bad" : "ok"\)/);
+test("popup: a touch Mac user agent selects the iPad popover", () => {
+  for (const touches of [0, 5]) {
+    const documentElement = new FakeNode();
+    const context = vm.createContext({
+      navigator: { userAgent: "Macintosh", platform: "MacIntel", maxTouchPoints: touches },
+      document: { documentElement, getElementById: id => new FakeNode(id) },
+      chrome: { runtime: {
+        connect: () => ({ onMessage: { addListener() {} }, onDisconnect: { addListener() {} } }),
+        sendMessage() {},
+      } },
+      SolstoneI18n: globalThis.SolstoneI18n,
+    });
+    for (const file of ["lib/env.js", "lib/copy.js", "popup.js"]) {
+      vm.runInContext(readFileSync(new URL("../extension/" + file, import.meta.url), "utf8"), context);
+    }
+    assert.equal(documentElement.classList.contains("ipad"), touches === 5);
+  }
 });

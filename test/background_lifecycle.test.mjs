@@ -7,8 +7,7 @@ import vm from "node:vm";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
-import "fake-indexeddb/auto";
-import { IDBFactory } from "fake-indexeddb";
+import { IDBFactory, IDBKeyRange } from "fake-indexeddb";
 import { armClick, createMockChrome, pageGestureRequest } from "./mock_chrome.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
@@ -25,7 +24,7 @@ const CONTENT_SCRIPT_FILES = [
   "skim.js", "lib/gate.js", "lib/page_facts.js", "content.js",
 ];
 
-function createSandbox(mockChrome, isWorker = true, clock) {
+function createSandbox(mockChrome, isWorker = true, clock, { idb = new IDBFactory() } = {}) {
   const sandbox = {
     globalThis: null,
     console,
@@ -37,7 +36,7 @@ function createSandbox(mockChrome, isWorker = true, clock) {
     clearTimeout,
     setInterval,
     clearInterval,
-    indexedDB,
+    indexedDB: idb,
     IDBKeyRange,
     TextEncoder,
     TextDecoder,
@@ -78,6 +77,23 @@ test("lifecycle (worker): evaluation registers listeners and inits without insta
   assert.match(port.inst, /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
 });
 
+for (const event of ["onStartup", "onInstalled"]) {
+  test(`lifecycle: ${event} retries a failed background initialization`, async () => {
+    const mock = createMockChrome();
+    const sandbox = createSandbox(mock);
+    let attempts = 0;
+    mock.chrome.alarms.create = async () => {
+      if (++attempts === 1) throw new Error("alarm unavailable");
+    };
+    vm.runInNewContext(readExtFile("background.js"), sandbox);
+    const bg = sandbox.SolstoneBackground;
+    await assert.rejects(bg.ensureInit(), /alarm unavailable/);
+    mock.listeners[event][0]({ reason: "install" });
+    assert.equal(attempts, 2);
+    assert.ok((await bg.ensureInit()).livePort);
+  });
+}
+
 test("lifecycle (ordered scripts): manifest scripts load in order and initialize", async () => {
   const mock = createMockChrome();
   const sandbox = createSandbox(mock, false);
@@ -101,10 +117,16 @@ for (const device of [
   test(`a fresh install on ${device.name} ${device.agreed ? "needs no separate agreement" : "still needs the agreement"}`, async () => {
     const mock = createMockChrome();
     const sandbox = createSandbox(mock, true);
-    sandbox.indexedDB = new IDBFactory();
     sandbox.navigator = device.navigator;
     vm.runInNewContext(readExtFile("background.js"), sandbox);
     const port = await sandbox.SolstoneBackground.ensureInit();
+    let opened = 0;
+    mock.chrome.runtime.openOptionsPage = () => { opened++; };
+    const [installed] = mock.listeners.onInstalled;
+    installed({ reason: "update" });
+    assert.equal(opened, 0);
+    installed({ reason: "install" });
+    assert.equal(opened, device.name === "iPhone" ? 0 : 1);
     assert.equal(port.consentVersion, device.agreed);
   });
 }
@@ -116,7 +138,6 @@ for (const device of [
   test(`the toolbar on ${device.name} ${device.paints ? "shows state" : "keeps its logo whatever the state"}`, async () => {
     const mock = createMockChrome();
     const sandbox = createSandbox(mock, true);
-    sandbox.indexedDB = new IDBFactory();
     sandbox.navigator = device.navigator;
     vm.runInNewContext(readExtFile("background.js"), sandbox);
     const bg = sandbox.SolstoneBackground;
@@ -227,10 +248,6 @@ for (const isWorker of [true, false]) {
   });
 }
 
-
-
-
-
 test("lifecycle: status onConnect rejects content sender and serves trusted extension page", async () => {
   const mock = createMockChrome();
   const sandbox = createSandbox(mock, true);
@@ -290,10 +307,6 @@ test("lifecycle: stale tab query cannot replace a newer unknown projection", asy
   assert.equal(afterStale.known, false);
 });
 
-
-
-
-
 test("lifecycle: init does not connect if inst DB.put fails", async () => {
   const mock = createMockChrome();
   let connectNativeCalled = false;
@@ -331,11 +344,11 @@ test("lifecycle: init does not connect if inst DB.put fails", async () => {
 });
 
 
-async function startWorker(cfg, { noGrants = false } = {}) {
+async function startWorker(cfg, { noGrants = false, idb } = {}) {
   const mock = createMockChrome();
   if (cfg) mock.storageData.cfg = cfg;
   if (noGrants) mock.grantedPermissions.clear();
-  const sandbox = createSandbox(mock);
+  const sandbox = createSandbox(mock, true, undefined, { idb });
   vm.runInNewContext(readExtFile("background.js"), sandbox);
   const bg = sandbox.SolstoneBackground;
   await bg.ensureInit();
@@ -404,10 +417,12 @@ test("lifecycle: authority closes while action painting is stalled, final icon i
 
 
 test("lifecycle: restart loads loss notice and prunes orphan producer text", async () => {
-  const first=await startWorker(), db=first.sandbox.SolstoneDB;
+  const idb = new IDBFactory();
+  const first = await startWorker(undefined, { idb });
+  const db = first.sandbox.SolstoneDB;
   await db.put("meta",{seq:7,reason:"oversize",count:3},"lossNotice");
   await db.put("producer",{contextKey:"orphan",blocks:[{text:"fixture"}]});
-  const second=await startWorker();
+  const second = await startWorker(undefined, { idb });
   assert.equal(second.bg.port.getStatus().lossNotice.seq,7);
   assert.equal(second.bg.port.getStatus().lossNotice.count,3);
   assert.equal((await second.sandbox.SolstoneDB.getAll("producer")).length,0);
@@ -429,11 +444,6 @@ test("lifecycle: doInit retains held outbox batches without recording expiry los
   assert.ok(await DB.get("outbox", batchId));
   assert.equal(await DB.get("meta", "lossNotice"), undefined);
 });
-
-
-
-
-
 
 function openGate(port) {
   port.hostCapture = "permitted";
@@ -866,19 +876,6 @@ test("lifecycle: permission prompt onAdded followed by add completes with matchi
 });
 
 
-for (const reason of ["unreserved", "cancelled", "expired", "unrelated", "broad", "mixed", "withdrawn", "removed", "paused", "no-consent", "no-lease", "pressure", "full"]) {
-  }
-
-
-function authorizeFixture({mock,bg}) {
- const p=bg.port;
- mock.grantedPermissions.clear(); mock.grantedPermissions.add("*://example.com/*");
- p.hostCapture="permitted"; p.capturePermitted=true; p.consentVersion=1;
- p.lease={token:"t",generation:"g",receivedAt:p.now(),freshnessMs:10000};
- const id=mock.chrome.runtime.id;
- return {sender:{id,url:`chrome-extension://${id}/popup.html`},deps:{runtimeId:id,port:p,setCfg:bg.setCfg,removeSiteOrigin:bg.removeSiteOrigin}};
-}
-
 function contentHarness(Gate) {
   let t = 0,
     reads = 0,
@@ -1006,11 +1003,6 @@ function contentHarness(Gate) {
     },
   };
 }
-
-
-
-
-
 
 test("tab facts prune only previously known closed document fingerprints",async()=>{
  const {bg,mock}=await startWorker();const origin="https://gc.example";
@@ -1235,81 +1227,12 @@ test("lifecycle: a surface opened mid-transition shows the settled state, not \"
   }
 });
 
-
-
-
-// Chrome removes every granted pattern a removed pattern contains (measured on
-// Chrome for Testing 153), and reports all of them in onRemoved.
-function chromeContains(removal, granted) {
-  const host = (p) => /^\*:\/\/([^/]+)\/\*$/.exec(p)?.[1];
-  const r = host(removal), g = host(granted);
-  if (!r || !g) return removal === granted;
-  if (r === "*") return true;
-  if (r.startsWith("*.")) { const base = r.slice(2); const gb = g.startsWith("*.") ? g.slice(2) : g; return gb === base || gb.endsWith("." + base); }
-  return r === g;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 async function deliverState(port, extra) {
   port.handshake = "ready";
   await port.handlePortMessage(
     Object.assign({ type: "state", capture: "permitted", delivery: "idle", freshness_ms: 15000, destination_generation: "gen-alpha", period_id: "period-1" }, extra),
     port.opEpoch, port.connectionGeneration, port.connectionToken);
 }
-
-
-
-
-
-
-
-
-// How much of a site is read is stored, and widens only with the site's own
-// whole-site grant. Safari drops a site's own grant when its parent is allowed.
-async function startScoped(cfg, live, { beforeInit } = {}) {
-  const mock = createMockChrome();
-  mock.storageData.cfg = Object.assign({ paused: false, showPageIndicator: false }, cfg);
-  mock.grantedPermissions.clear();
-  for (const pattern of live) mock.grantedPermissions.add(pattern);
-  const sandbox = createSandbox(mock);
-  if (beforeInit) beforeInit(mock);
-  vm.runInNewContext(readExtFile("background.js"), sandbox);
-  const bg = sandbox.SolstoneBackground;
-  await bg.ensureInit();
-  await new Promise((resolve) => setImmediate(resolve));
-  return { mock, sandbox, bg };
-}
-const SUB = "https://x.p2.test";
-const read = (sandbox, bg, origin) => sandbox.SolstoneHosts.originGranted(bg.port, origin);
-
-
-
 
 test("iPhone, no cfg, no consent, getAll []: fence null after doInit, consent not written", async () => {
   const mock = createMockChrome();
@@ -2239,20 +2162,11 @@ test("fenced add joins the fence with no prompt and survives setCfg({paused:true
     return Promise.resolve();
   };
 
-  const sandbox = createSandbox(mock);
-  vm.runInNewContext(readExtFile("background.js"), sandbox);
-  const bg = sandbox.SolstoneBackground;
-  await bg.ensureInit();
-  await new Promise(resolve => setImmediate(resolve));
+  // This is an existing agreement. A first agreement ends the fence.
+  const { bg } = await bootStored(mock, { consent: 1 });
   const port = bg.port;
-
+  assert.equal(port.fence.entries.includes("https://bank.com"), false);
   const optionsSender = { id: mock.chrome.runtime.id, url: `chrome-extension://${mock.chrome.runtime.id}/options.html` };
-  await new Promise(resolve => mock.listeners.onMessage[0](
-    { cmd: "acknowledgeDisclosure", version: 1 },
-    optionsSender,
-    resolve
-  ));
-
   let requestCalls = 0;
   const origRequest = mock.chrome.permissions.request;
   mock.chrome.permissions.request = async (...args) => {
@@ -2798,12 +2712,12 @@ test("pause with the solstone app defaults on when the key is absent", async () 
   assert.equal((await empty.bg.getCfg()).pauseWithApp, true);
   assert.equal(empty.bg.port.pauseWithApp, true);
 
-  const current = await startWorker({ paused: false, showPageIndicator: false, siteGrant: "live", fence: null });
+  const current = await startWorker({ paused: false, siteGrant: "live", fence: null });
   assert.equal((await current.bg.getCfg()).pauseWithApp, true);
   assert.equal(current.bg.port.pauseWithApp, true);
 
   const off = await startWorker({
-    paused: false, showPageIndicator: false, siteGrant: "live", fence: null, pauseWithApp: false,
+    paused: false, siteGrant: "live", fence: null, pauseWithApp: false,
   });
   assert.equal((await off.bg.getCfg()).pauseWithApp, false);
   assert.equal(off.bg.port.pauseWithApp, false);
@@ -2811,7 +2725,7 @@ test("pause with the solstone app defaults on when the key is absent", async () 
 
 test("turning pause with the app off updates an open tab without reloading it", async () => {
   const { mock, sandbox, bg } = await startWorker({
-    siteGrant: "live", fence: null, paused: false, showPageIndicator: false,
+    siteGrant: "live", fence: null, paused: false,
   });
   let reloads = 0;
   mock.chrome.tabs.reload = () => { reloads += 1; };
@@ -3073,37 +2987,6 @@ test("content: a lease renewal keeps the refusal cap", async () => {
   h.tick();
   assert.equal(reads(), 3);
   assert.equal(h.intervalsArmed(), 0);
-});
-
-test("a refused site is not joined when a later all-sites request is granted", async () => {
-  const plain = createMockChrome();
-  await assert.rejects(
-    async () => plain.chrome.permissions.request({ origins: ["*://*.bank.com/*"] }),
-    /user gesture/,
-  );
-
-  const safari = createMockChrome({ safariBroadest: true });
-  safari.grantedPermissions.clear();
-  safari.grantedPermissions.add("*://*.bank.com/*");
-  assert.equal(await safari.chrome.permissions.request({ origins: ["https://login.bank.com/*"] }), true);
-  assert.equal(safari.grantedPermissions.has("https://login.bank.com/*"), false);
-  assert.equal(await safari.chrome.permissions.request({ origins: ["*://*/*"] }), true);
-  assert.equal(safari.grantedPermissions.has("*://*/*"), true);
-  assert.equal(safari.grantedPermissions.has("*://*.bank.com/*"), false);
-
-  const firefox = createMockChrome({ firefoxCoveredRequest: true });
-  firefox.grantedPermissions.clear();
-  firefox.grantedPermissions.add("*://*.bank.com/*");
-  assert.equal(await firefox.chrome.permissions.request({ origins: ["*://*.login.bank.com/*"] }), true);
-  assert.equal(firefox.grantedPermissions.has("*://*.login.bank.com/*"), false);
-
-  const refused = createMockChrome({ safariBroadest: true, refuseSiteRequest: true });
-  refused.grantedPermissions.clear();
-  assert.equal(await refused.chrome.permissions.request({ origins: ["*://*.denied.example/*"] }), false);
-  assert.equal(await refused.chrome.permissions.request({ origins: ["*://*/*"] }), true);
-  const origins = (await refused.chrome.permissions.getAll()).origins;
-  assert.ok(origins.includes("*://*/*"));
-  assert.equal(origins.some((pattern) => String(pattern).includes("denied.example")), false);
 });
 
 function setGrants(mock, patterns) {
@@ -4786,8 +4669,7 @@ function newsFence(patch = {}) {
 }
 
 async function bootStored(mock, { consent, prepare, idb, nav } = {}) {
-  const sandbox = createSandbox(mock, true);
-  sandbox.indexedDB = idb || new IDBFactory();
+  const sandbox = createSandbox(mock, true, undefined, { idb });
   if (nav) sandbox.navigator = nav;
   if (prepare) prepare(sandbox);
   const held = deferred();
@@ -5347,7 +5229,6 @@ function paintable(overrides = {}) {
     fence: null,
     excludedHosts: [],
     appLeftOut: [],
-    showPageIndicator: false,
     updateCheck: "no-update",
     gate: { open: false, reason: "missing-consent" },
     openTabs: { known: false, openOrigins: null, anyGrantedTabOpen: null },
@@ -5981,14 +5862,15 @@ test("lifecycle: a site access dropped with no removal event stops admission at 
   p.consentVersion = 1;
   const epoch = p.opEpoch, gen = p.connectionGeneration, token = p.connectionToken;
   p.handshake = "ready"; p.everConnected = true;
-  const state = { type: "state", capture: "permitted", delivery: "idle", freshness_ms: 15000, destination_generation: "gen-r" };
-  await p.applyCaptureMessage(state, epoch, gen, token);
+  const state = { type: "state", capture: "permitted", delivery: "idle", freshness_ms: 15000, destination_generation: "gen-r", period_id: "p-r" };
+  await p.handlePortMessage(state, epoch, gen, token);
+  assert.equal(p.lease?.generation, "gen-r");
   const H = sandbox.SolstoneHosts;
   assert.equal(H.originGranted(p, "https://example.com"), true);
   // The browser drops the site and says nothing.
   mock.grantedPermissions.delete("*://example.com/*");
   const revision = p.stateRevision;
-  await p.applyCaptureMessage(state, epoch, gen, token);
+  await p.handlePortMessage(state, epoch, gen, token);
   assert.equal(p.stateRevision, revision, "an unchanged renewal");
   for (let i = 0; i < 5; i++) await new Promise((r) => setImmediate(r));
   assert.equal(H.originGranted(p, "https://example.com"), false);
@@ -5999,21 +5881,26 @@ test("lifecycle: a site access dropped with no removal event stops admission at 
   assert.equal(skim.error, "origin_not_granted");
 });
 
-test("lifecycle: an unchanged renewal with an unchanged grant reads nothing more", async () => {
+test("lifecycle: an unchanged renewal checks the grant without a full refresh", async () => {
   const { mock, bg } = await startWorker();
   const p = bg.port;
   const epoch = p.opEpoch, gen = p.connectionGeneration, token = p.connectionToken;
   p.handshake = "ready"; p.everConnected = true;
-  const state = { type: "state", capture: "permitted", delivery: "idle", freshness_ms: 15000, destination_generation: "gen-r" };
-  await p.applyCaptureMessage(state, epoch, gen, token);
-  let saves = 0;
+  const state = { type: "state", capture: "permitted", delivery: "idle", freshness_ms: 15000, destination_generation: "gen-r", period_id: "p-r" };
+  await p.handlePortMessage(state, epoch, gen, token);
+  assert.equal(p.lease?.generation, "gen-r");
+  let saves = 0, checks = 0;
+  const getAll = mock.chrome.permissions.getAll;
+  mock.chrome.permissions.getAll = () => { checks++; return getAll(); };
   const set = mock.chrome.storage.local.set;
   mock.chrome.storage.local.set = async (v) => { saves++; return set(v); };
   const serial = p.readSerial;
   for (let i = 0; i < 5; i++) {
-    await p.applyCaptureMessage(state, epoch, gen, token);
+    await p.handlePortMessage(state, epoch, gen, token);
     await new Promise((r) => setImmediate(r));
   }
+  assert.equal(checks, 5);
+  assert.equal(p.lease?.generation, "gen-r");
   assert.equal(p.readSerial, serial, "no full permission read");
   assert.equal(saves, 0);
 });

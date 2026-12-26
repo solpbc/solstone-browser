@@ -214,230 +214,115 @@ test("runIfPermitted: executes hooks in sequence when decision is open", () => {
   });
 });
 
-test("gate: deferred callbacks stay closed", async () => {
-  let discoverCount = 0;
-  let skimCount = 0;
-  let sentMessages = [];
-  const messageListeners = [];
-  const windowListeners = {};
-  const docListeners = {};
-  let idleCallback = null;
-
-  const fakeLocation = { origin: "https://mail.google.com", host: "mail.google.com" };
-  const fakeDoc = {
-    readyState: "loading",
-    title: "Inbox",
-    addEventListener: (type, fn) => { docListeners[type] = fn; },
-    visibilityState: "visible",
-  };
-  const fakeWin = {
-    addEventListener: (type, fn) => { windowListeners[type] = fn; },
-  };
-
-  const fakeAdapters = {
-    adapterForHost: () => ({ name: "gmail" }),
-    pickRoot: () => {
-      discoverCount++;
-      return { tagName: "DIV", children: [{ nodeType: 3, nodeValue: "msg" }] };
-    },
-  };
-  const fakeSkim = {
-    skim: () => {
-      skimCount++;
-      return [{ id: "1", type: "message", depth: 0, text: "msg" }];
-    },
-  };
-  const fakeIndicator = {
-    show: () => {},
-    remove: () => {},
-  };
-
-  const fakeChrome = {
-    runtime: {
-      id: "fake-runtime-id",
-      sendMessage: (msg, cb) => {
-        sentMessages.push(msg);
-        if (msg.kind === "hello" && typeof cb === "function") {
-          cb({
-            ok: true,
-            lease: { token: "t1", generation: "gen-1", freshnessMs: 10000 },
-            paused: false,
-            consentVersion: 1,
-            grantedOrigins: ["https://mail.google.com"],
-        livePatterns: ["*://mail.google.com/*"],
-            livePatterns: ["*://mail.google.com/*"],
-            showPageIndicator: false,
-            hostCapture: "permitted",
-            capturePermitted: true,
-          });
-        }
-      },
-      onMessage: {
-        addListener: (fn) => messageListeners.push(fn),
-      },
-    },
-  };
-
+function contentPage(incognito = false) {
+  const reads = { discover: 0, skim: 0, dom: 0 };
+  const messages = [], hellos = [], events = {};
+  let time = 1000, receive, mutate, idle, checkRoot, debounce;
   const sandbox = {
-    globalThis: null,
-    console,
-    crypto,
-    performance: { now: () => 1000 },
-    location: fakeLocation,
-    document: fakeDoc,
-    window: fakeWin,
-    chrome: fakeChrome,
-    requestIdleCallback: (cb) => { idleCallback = cb; },
-    setTimeout: (fn, ms) => { if (ms <= 1000) fn(); return 1; },
-    clearTimeout: () => {},
-    setInterval: (fn) => { fn(); return 1; },
-    clearInterval: () => {},
+    console, crypto, performance: { now: () => time },
+    location: { origin: "https://mail.google.com", host: "mail.google.com" },
+    document: new Proxy({ readyState: "complete", title: "Inbox", addEventListener() {} }, {
+      get(target, key) { reads.dom++; return target[key]; },
+    }),
+    window: { addEventListener(type, fn) { events[type] = fn; } },
+    chrome: {
+      extension: { inIncognitoContext: incognito },
+      runtime: {
+        id: "fake-runtime-id",
+        sendMessage(msg, cb) {
+          messages.push(msg.kind);
+          if (msg.kind === "hello") hellos.push(cb);
+        },
+        onMessage: { addListener(fn) { receive = fn; } },
+      },
+    },
+    setInterval(fn) { checkRoot = fn; return 1; },
+    clearInterval() { checkRoot = null; },
+    setTimeout(fn) { debounce = fn; return 1; },
+    clearTimeout() {},
+    requestIdleCallback(fn) { idle = fn; return 1; },
     MutationObserver: class {
+      constructor(fn) { mutate = fn; }
       observe() {}
       disconnect() {}
     },
-    SolstoneAdapters: fakeAdapters,
-    SolstoneSkim: fakeSkim,
-    SolstoneIndicator: fakeIndicator,
+    SolstoneAdapters: {
+      adapterForHost: () => ({ name: "gmail" }),
+      pickRoot() { reads.discover++; return { tagName: "DIV" }; },
+    },
+    SolstoneSkim: { skim() { reads.skim++; return [{ id: "1", text: "Inbox" }]; } },
     SolstoneCaptureGate: Gate,
     SolstoneHosts: globalThis.SolstoneHosts,
-    SolstoneNativeBrowserConstants: globalThis.SolstoneNativeBrowserConstants,
-    SolstoneNativeBrowser: globalThis.SolstoneNativeBrowser,
   };
-  sandbox.globalThis = sandbox;
+  vm.runInNewContext(fs.readFileSync(new URL("../extension/content.js", import.meta.url), "utf8"), sandbox);
+  const grant = {
+    ok: true, lease: { token: "t", generation: "g", freshnessMs: 5000 },
+    consentVersion: 1, livePatterns: ["*://mail.google.com/*"], hostCapture: "permitted",
+    capturePermitted: true, captureEpoch: 1, connectionGeneration: 1, destinationGeneration: "g",
+  };
+  const worker = { id: sandbox.chrome.runtime.id };
+  return {
+    reads, messages, events,
+    reply(at = time) {
+      time = at;
+      assert.equal(hellos.length, 1);
+      hellos.shift()(grant);
+      checkRoot?.();
+    },
+    withdraw() {
+      receive({ kind: "leaseUpdate", lease: null, livePatterns: [], capturePermitted: false, captureEpoch: 2 }, worker);
+    },
+    tabGrant() { receive({ ...grant, kind: "leaseUpdate" }, { ...worker, tab: { id: 99 } }); },
+    queueChange() {
+      debounce = null;
+      mutate([{ type: "childList" }]);
+      debounce();
+      assert.equal(typeof idle, "function");
+      return idle;
+    },
+  };
+}
 
-  const contentCode = fs.readFileSync(new URL("../extension/content.js", import.meta.url), "utf-8");
-  vm.runInNewContext(contentCode, sandbox);
-
-  // Trigger DOMContentLoaded boot
-  if (windowListeners["DOMContentLoaded"]) {
-    windowListeners["DOMContentLoaded"]();
-  } else if (docListeners["DOMContentLoaded"]) {
-    docListeners["DOMContentLoaded"]();
+test("gate: deferred callbacks stay closed", () => {
+  for (const withdraw of [false, true]) {
+    const page = contentPage();
+    page.reply();
+    assert.ok(page.reads.skim > 0);
+    const callback = page.queueChange();
+    page.reads.discover = page.reads.skim = 0;
+    if (withdraw) page.withdraw();
+    callback();
+    assert.equal(page.reads.discover, withdraw ? 0 : 1);
+    assert.equal(page.reads.skim, withdraw ? 0 : 1);
+    if (withdraw) {
+      page.events.resume();
+      page.tabGrant();
+      page.events.resume();
+      assert.deepEqual(page.messages, ["hello", "skim"]);
+      assert.equal(page.reads.discover, 0);
+      assert.equal(page.reads.skim, 0);
+    }
   }
-  await new Promise((r) => queueMicrotask(r));
-
-  assert.ok(discoverCount > 0);
-  assert.ok(skimCount > 0);
-
-  // Reset counters
-  discoverCount = 0;
-  skimCount = 0;
-
-  // Revoke origin through a worker sender (no sender.tab)
-  for (const listener of messageListeners) {
-    listener(
-      {
-        kind: "leaseUpdate",
-        lease: null,
-        paused: false,
-        consentVersion: 1,
-        grantedOrigins: [],
-        livePatterns: [],
-        showIndicator: false,
-        hostCapture: "permitted",
-      },
-      { id: "fake-runtime-id" }, // worker sender: no tab
-      () => {}
-    );
-  }
-
-  // Fire deferred callbacks (idle callback and resume listener)
-  if (idleCallback) idleCallback();
-  if (windowListeners["resume"]) windowListeners["resume"]();
-
-  // Both counters MUST remain 0 because gate is closed!
-  assert.equal(discoverCount, 0);
-  assert.equal(skimCount, 0);
-
-  // A sender that HAS a tab cannot open the gate with leaseUpdate
-  for (const listener of messageListeners) {
-    listener(
-      {
-        kind: "leaseUpdate",
-        lease: { token: "t2", generation: "gen-2", freshnessMs: 10000 },
-        paused: false,
-        consentVersion: 1,
-        grantedOrigins: ["https://mail.google.com"],
-        livePatterns: ["*://mail.google.com/*"],
-        showIndicator: false,
-        hostCapture: "permitted",
-      },
-      { id: "fake-runtime-id", tab: { id: 99 } }, // sender with tab
-      () => {}
-    );
-  }
-
-  if (idleCallback) idleCallback();
-  if (windowListeners["resume"]) windowListeners["resume"]();
-
-  assert.equal(discoverCount, 0);
-  assert.equal(skimCount, 0);
 });
 
-test("gate: withdrawal closes a scheduled hello while getAll is pending", async () => {
-  for (const rejectSnapshot of [false, true]) {
-    let reads = 0;
-    const helloCallbacks = [];
-    const messageListeners = [];
-    let settlePermissions;
-    const permissionSnapshot = new Promise((resolve, reject) => {
-      settlePermissions = {resolve, reject};
-    });
-    const fakeChrome = {
-      runtime: {
-        id: "fake-runtime-id",
-        sendMessage: (msg, cb) => { if (msg.kind === "hello") helloCallbacks.push(cb); },
-        onMessage: { addListener: (fn) => messageListeners.push(fn) },
-      },
-    };
-    const sandbox = {
-      globalThis: null,
-      console,
-      crypto,
-      performance: {now: () => 1000},
-      location: {origin:"https://mail.google.com", host:"mail.google.com"},
-      document: {readyState:"complete", title:"Inbox", addEventListener(){}, visibilityState:"visible"},
-      window: {addEventListener(){}},
-      chrome: fakeChrome,
-      setTimeout: () => 1,
-      clearTimeout() {},
-      setInterval: () => 1,
-      clearInterval() {},
-      MutationObserver: class {observe(){} disconnect(){}},
-      SolstoneAdapters: {adapterForHost:() => ({name:"gmail"}), pickRoot:() => {reads++; return {tagName:"DIV",children:[{}]};}},
-      SolstoneSkim: {skim:() => [{id:"1",type:"text",depth:0,text:"Inbox"}]},
-      SolstoneIndicator: {show(){}, remove(){}},
-      SolstoneCaptureGate: Gate,
-    SolstoneHosts: globalThis.SolstoneHosts,
-    };
-    sandbox.globalThis = sandbox;
-    const contentCode = fs.readFileSync(new URL("../extension/content.js", import.meta.url), "utf-8");
-    vm.runInNewContext(contentCode, sandbox);
-    assert.equal(helloCallbacks.length, 1);
-
-    // Model the background listener's synchronous lease publication before
-    // its permission snapshot resolves or rejects.
-    const removal = (async () => {
-      for (const listener of messageListeners) listener({
-        kind:"leaseUpdate", lease:null, paused:false, consentVersion:1,
-        grantedOrigins:[], showIndicator:false, hostCapture:"permitted", capturePermitted:false,
-        captureEpoch:2,
-      }, {id:"fake-runtime-id"}, () => {});
-      await permissionSnapshot;
-    })();
-    helloCallbacks[0]({
-      ok:true, lease:{token:"old",generation:"g",freshnessMs:10000}, paused:false,
-      consentVersion:1, grantedOrigins:["https://mail.google.com"], hostCapture:"permitted",
-      capturePermitted:true, captureEpoch:1, connectionGeneration:1, destinationGeneration:"g",
-    });
-    assert.equal(reads, 0);
-
-    if (rejectSnapshot) settlePermissions.reject(new Error("permission snapshot unavailable"));
-    else settlePermissions.resolve({origins:[]});
-    await removal.catch(() => {});
-    assert.equal(reads, 0);
+test("gate: withdrawal closes a scheduled hello while getAll is pending", () => {
+  // The worker publishes withdrawal synchronously, before the permission read settles.
+  for (const withdraw of [false, true]) {
+    const page = contentPage();
+    if (withdraw) page.withdraw();
+    page.reply();
+    assert.equal(page.reads.discover > 0, !withdraw);
+    assert.equal(page.reads.skim > 0, !withdraw);
   }
+});
+
+test("content: private windows send no messages and never touch the document", () => {
+  const ordinary = contentPage();
+  assert.deepEqual(ordinary.messages, ["hello"]);
+  assert.ok(ordinary.reads.dom > 0);
+  const privatePage = contentPage(true);
+  assert.deepEqual(privatePage.messages, []);
+  assert.deepEqual(privatePage.reads, { dom: 0, discover: 0, skim: 0 });
 });
 
 test("gate: reopen after pause snapshots", async () => {
@@ -489,78 +374,13 @@ test("gate: reopen after pause snapshots", async () => {
   assert.equal(all[1].records[0].blocks.length, 2);
 });
 
-test("gate: solicited response after grantRequestMono + freshnessMs does not call discover/skim", async () => {
-  let discoverCount = 0;
-  let skimCount = 0;
-  let contentTime = 1000;
-
-  const fakeAdapters = {
-    adapterForHost: () => ({ name: "gmail" }),
-    pickRoot: () => {
-      discoverCount++;
-      return { tagName: "DIV", children: [{ nodeType: 3, nodeValue: "msg" }] };
-    },
-  };
-  const fakeSkim = {
-    skim: () => {
-      skimCount++;
-      return [{ id: "1", type: "message", depth: 0, text: "msg" }];
-    },
-  };
-
-  const fakeChrome = {
-    runtime: {
-      id: "fake-runtime-id",
-      sendMessage: (msg, cb) => {
-        if (msg.kind === "hello" && typeof cb === "function") {
-          // Advance content clock past freshnessMs (freshnessMs = 5000, now = 7000)
-          contentTime = 7000;
-          cb({
-            ok: true,
-            lease: { token: "t1", generation: "gen-1", freshnessMs: 5000 },
-            paused: false,
-            consentVersion: 1,
-            grantedOrigins: ["https://mail.google.com"],
-        livePatterns: ["*://mail.google.com/*"],
-            livePatterns: ["*://mail.google.com/*"],
-            showPageIndicator: false,
-            hostCapture: "permitted",
-            capturePermitted: true,
-          });
-        }
-      },
-      onMessage: { addListener: () => {} },
-    },
-  };
-
-  const sandbox = {
-    globalThis: null,
-    console,
-    crypto,
-    performance: { now: () => contentTime },
-    location: { origin: "https://mail.google.com", host: "mail.google.com" },
-    document: { readyState: "complete", title: "Inbox", addEventListener: () => {}, visibilityState: "visible" },
-    window: { addEventListener: () => {} },
-    chrome: fakeChrome,
-    setTimeout: (fn, ms) => { if (ms <= 1000) fn(); return 1; },
-    clearTimeout: () => {},
-    MutationObserver: class { observe() {} disconnect() {} },
-    SolstoneAdapters: fakeAdapters,
-    SolstoneSkim: fakeSkim,
-    SolstoneIndicator: { show: () => {}, remove: () => {} },
-    SolstoneCaptureGate: Gate,
-    SolstoneHosts: globalThis.SolstoneHosts,
-    SolstoneNativeBrowserConstants: globalThis.SolstoneNativeBrowserConstants,
-    SolstoneNativeBrowser: globalThis.SolstoneNativeBrowser,
-  };
-  sandbox.globalThis = sandbox;
-
-  const contentCode = fs.readFileSync(new URL("../extension/content.js", import.meta.url), "utf-8");
-  vm.runInNewContext(contentCode, sandbox);
-
-  await new Promise((r) => queueMicrotask(r));
-  assert.equal(discoverCount, 0);
-  assert.equal(skimCount, 0);
+test("gate: solicited response after grantRequestMono + freshnessMs does not call discover/skim", () => {
+  for (const arrival of [5999, 6000, 7000]) {
+    const page = contentPage();
+    page.reply(arrival);
+    assert.equal(page.reads.discover > 0, arrival < 6000);
+    assert.equal(page.reads.skim > 0, arrival < 6000);
+  }
 });
 
 test("gate: resnapshot message makes 0 discover/skim calls when closed, 1 when open", async () => {
@@ -608,7 +428,6 @@ test("gate: resnapshot message makes 0 discover/skim calls when closed, 1 when o
     MutationObserver: class { observe() {} disconnect() {} },
     SolstoneAdapters: fakeAdapters,
     SolstoneSkim: fakeSkim,
-    SolstoneIndicator: { show: () => {}, remove: () => {} },
     SolstoneCaptureGate: Gate,
     SolstoneHosts: globalThis.SolstoneHosts,
     SolstoneNativeBrowserConstants: globalThis.SolstoneNativeBrowserConstants,
@@ -637,9 +456,7 @@ test("gate: resnapshot message makes 0 discover/skim calls when closed, 1 when o
       lease: { token: "t1", generation: "gen-1", freshnessMs: 10000 },
       paused: false,
       consentVersion: 1,
-      grantedOrigins: ["https://mail.google.com"],
       livePatterns: ["*://mail.google.com/*"],
-      showIndicator: false,
       hostCapture: "permitted",
       capturePermitted: true,
     },
@@ -653,9 +470,7 @@ test("gate: resnapshot message makes 0 discover/skim calls when closed, 1 when o
     lease: { token: "t1", generation: "gen-1", freshnessMs: 10000 },
     paused: false,
     consentVersion: 1,
-    grantedOrigins: ["https://mail.google.com"],
     livePatterns: ["*://mail.google.com/*"],
-    showPageIndicator: false,
     hostCapture: "permitted",
     capturePermitted: true,
   });
@@ -676,9 +491,7 @@ test("gate: resnapshot message makes 0 discover/skim calls when closed, 1 when o
       lease: { token: "t1", generation: "gen-1", freshnessMs: 10000 },
       paused: false,
       consentVersion: 1,
-      grantedOrigins: ["https://mail.google.com"],
       livePatterns: ["*://mail.google.com/*"],
-      showIndicator: false,
       hostCapture: "paused",
       capturePermitted: false,
     },
@@ -698,9 +511,8 @@ test("the content script reads the page and puts nothing into it", async () => {
   const docListeners = {};
   const created = [];
   let skims = 0;
-  const granted = ["https://mail.google.com"];
   const openState = { lease: { token: "t1", generation: "gen-1", freshnessMs: 10000 }, paused: false, consentVersion: 1,
-    grantedOrigins: granted, livePatterns: ["*://mail.google.com/*"], hostCapture: "permitted", capturePermitted: true };
+    livePatterns: ["*://mail.google.com/*"], hostCapture: "permitted", capturePermitted: true };
   const sandbox = {
     globalThis: null, console, crypto,
     performance: { now: () => 1000 },

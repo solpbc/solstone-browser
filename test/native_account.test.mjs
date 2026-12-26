@@ -82,7 +82,6 @@ test("account: stored bytes count both copies and escapes", async () => {
     adapter: "generic",
     blocks: [{ id: "1", type: "heading", depth: 0, text: textWithControlAndEmoji }],
     nowMs: 1000,
-    monotonicNow: 1000,
   });
 
   assert.equal(res.enqueued, true);
@@ -130,7 +129,6 @@ test("account: oversize diff falls back to one snapshot", async () => {
     adapter: "generic",
     blocks: nextBlocks,
     nowMs: 2000,
-    monotonicNow: 2000,
   });
 
   assert.equal(res2.enqueued, true);
@@ -144,40 +142,27 @@ test("account: oversize diff falls back to one snapshot", async () => {
 
 test("account: oversize remove diff falls back to one snapshot", async () => {
   await resetDB();
-
-  // Seed producer cursor with 1 block
-  const b1 = [{ id: "x".repeat(100), type: "text", depth: 0, text: "Initial" }];
-  await Outbox.enqueueSkim({
-    inst: "inst-seed",
-    ctx: "ctx-seed",
-    destinationGeneration: "gen-1",
-    senderUrl: "https://example.test/page",
-    site: "example.test",
-    title: "Title",
-    adapter: "generic",
-    blocks: b1,
-    nowMs: 1000,
-    monotonicNow: 1000,
-  });
-
-  // Second skim with 1 small block replacing b1
-  const b2 = [{ id: "new-id", type: "text", depth: 0, text: "Replaced" }];
-  const res = await Outbox.enqueueSkim({
-    inst: "inst-seed",
-    ctx: "ctx-seed",
-    destinationGeneration: "gen-1",
-    senderUrl: "https://example.test/page",
-    site: "example.test",
-    title: "Title",
-    adapter: "generic",
-    blocks: b2,
-    nowMs: 2000,
-    monotonicNow: 2000,
-  });
-
-  assert.equal(res.enqueued, true);
-  const all = await Outbox.getAll();
-  assert.equal(all.length, 2);
+  const keep = [{ id: "keep", text: "Remaining" }];
+  const before = [...keep, { id: "one", text: "A" }, { id: "two", text: "B" }];
+  // Scale the record limit so both skims fit the page block limit.
+  try {
+    for (const limit of [2, 1]) {
+      globalThis.SolstoneNativeBrowserConstants = { ...Constants, DELTA_RECORDS_MAX: limit };
+      const page = { inst: "inst-seed", ctx: "remove-" + limit, destinationGeneration: "gen-1",
+        senderUrl: "https://example.test/page", site: "example.test", title: "Title", adapter: "generic" };
+      await Outbox.enqueueSkim({ ...page, blocks: before, nowMs: 1000 });
+      const result = await Outbox.enqueueSkim({ ...page, blocks: keep, nowMs: 2000 });
+      assert.equal(result.enqueued, true);
+      const { records } = await DB.get("outbox", result.batchId);
+      if (limit === 2) {
+        assert.deepEqual(records.map(r => [r.t, r.op]), [["delta", "remove"], ["delta", "remove"]]);
+      } else {
+        assert.equal(records.length, 1);
+        assert.equal(records[0].t, "segment_start");
+        assert.deepEqual(records[0].blocks, keep);
+      }
+    }
+  } finally { globalThis.SolstoneNativeBrowserConstants = Constants; }
 });
 
 test("account: batch-oversize does not advance the cursor", async () => {
@@ -195,7 +180,6 @@ test("account: batch-oversize does not advance the cursor", async () => {
     adapter: "generic",
     blocks: initial,
     nowMs: 1000,
-    monotonicNow: 1000,
   });
 
   const cursorBefore = await DB.get("producer", "inst-oversize\nctx-oversize");
@@ -213,7 +197,6 @@ test("account: batch-oversize does not advance the cursor", async () => {
       adapter: "generic",
       blocks: [{ id: "2", type: "text", depth: 0, text: "x".repeat(34 * 1024 * 1024) }],
       nowMs: 2000,
-    monotonicNow: 2000,
     });
   } catch (err) {
     rejected = true;
@@ -239,7 +222,6 @@ test("account: outbox-full does not advance the cursor", async () => {
     adapter: "generic",
     blocks: initial,
     nowMs: 1000,
-    monotonicNow: 1000,
   });
 
   const cursorBefore = await DB.get("producer", "inst-full\nctx-full");
@@ -269,7 +251,6 @@ test("account: outbox-full does not advance the cursor", async () => {
       adapter: "generic",
       blocks: [{ id: "2", type: "heading", depth: 0, text: "Second" }],
       nowMs: 2000,
-    monotonicNow: 2000,
     });
   } catch (err) {
     rejected = true;
@@ -279,57 +260,6 @@ test("account: outbox-full does not advance the cursor", async () => {
   assert.equal(rejected, true);
   const cursorAfter = await DB.get("producer", "inst-full\nctx-full");
   assert.deepEqual(cursorAfter.blocks, cursorBefore.blocks);
-});
-
-test("account: old queued rows remain without expiry deletion or loss", async () => {
-  await resetDB();
-
-  // Item at t = 1000 (age = 600000 ms at now = 601000)
-  const b1 = await Outbox.enqueueSkim({
-    inst: "inst-exp",
-    ctx: "ctx-exp-1",
-    destinationGeneration: "gen-1",
-    senderUrl: "https://example.test/page",
-    site: "example.test",
-    title: "Title",
-    adapter: "generic",
-    blocks: [{ id: "1", text: "A" }],
-    nowMs: 1000,
-    monotonicNow: 1000,
-  });
-
-  // Descendant at t = 2000
-  const b2 = await Outbox.enqueueSkim({
-    inst: "inst-exp",
-    ctx: "ctx-exp-1",
-    destinationGeneration: "gen-1",
-    senderUrl: "https://example.test/page",
-    site: "example.test",
-    title: "Title",
-    adapter: "generic",
-    blocks: [{ id: "1", text: "A" }, { id: "2", text: "B" }],
-    nowMs: 2000,
-    monotonicNow: 2000,
-  });
-
-  // Other context at t = 1000
-  const bOther = await Outbox.enqueueSkim({
-    inst: "inst-exp",
-    ctx: "ctx-other",
-    destinationGeneration: "gen-1",
-    senderUrl: "https://example.test/other",
-    site: "example.test",
-    title: "Other",
-    adapter: "generic",
-    blocks: [{ id: "o1", text: "Other" }],
-    nowMs: 500000,
-    monotonicNow: 500000,
-  });
-
-  const all = await Outbox.getAll();
-  assert.deepEqual(all.map((x) => x.batchId).sort(), [b1.batchId, b2.batchId, bOther.batchId].sort());
-  assert.equal(all.find((x) => x.batchId === b2.batchId).sendSnapshot, false);
-  assert.equal(await DB.get("meta", "lossNotice"), undefined);
 });
 
 test("account: confirmed generation promotes the oldest held delta and keeps rows", async () => {
@@ -345,7 +275,6 @@ test("account: confirmed generation promotes the oldest held delta and keeps row
     adapter: "generic",
     blocks: [{ id: "1", text: "Base" }],
     nowMs: 1000,
-    monotonicNow: 1000,
   });
   await Outbox.removeBatch(bBase.batchId);
 
@@ -359,7 +288,6 @@ test("account: confirmed generation promotes the oldest held delta and keeps row
     adapter: "generic",
     blocks: [{ id: "1", text: "Base" }, { id: "2", text: "Old delta" }],
     nowMs: 2000,
-    monotonicNow: 2000,
   });
   const bSameGeneration = { ...(await DB.get("outbox", bOld.batchId)),
     batchId: "b".repeat(32), seq: bOld.seq + 1, destinationGeneration: "gen-new", sendSnapshot: false };
@@ -564,93 +492,6 @@ test("skim: boundary block counting respects 1499 edge", () => {
   const res = Skim.skim(mockRoot, Adapters.GENERIC);
   assert.equal(res.blocks.length, 1499);
   assert.equal(res.omitted, false);
-});
-
-test("account: expiry and future-skew old rows remain, including legacy age metadata", async () => {
-  await resetDB();
-
-  // Item 1: floor 300000 with ageSampleWallMs at T=100000
-  const b1 = await Outbox.enqueueSkim({
-    inst: "inst-floor",
-    ctx: "ctx-1",
-    destinationGeneration: "gen-1",
-    senderUrl: "https://example.test/page",
-    site: "example.test",
-    title: "Title",
-    adapter: "generic",
-    blocks: [{ id: "1", text: "A" }],
-    nowMs: 100000,
-    monotonicNow: 100000,
-  });
-
-  // Manually update stored item to simulate a previous run that saved observedAgeMs = 300000
-  await DB.tx("outbox", "readwrite", (store) => {
-    const req = store.get(b1.batchId);
-    req.onsuccess = () => {
-      const item = req.result;
-      item.observedAgeMs = 300000;
-      item.ageSampleWallMs = 100000;
-      store.put(item);
-    };
-  });
-
-  // No outbox expiry pass interprets prior age metadata.
-  const itemAfterR1 = await DB.get("outbox", b1.batchId);
-  assert.ok(itemAfterR1);
-  assert.equal(itemAfterR1.observedAgeMs, 300000);
-  assert.equal(itemAfterR1.ageSampleWallMs, 100000);
-
-  // Future skew test: queuedAtMs > 60000 in future
-  const bFuture = await Outbox.enqueueSkim({
-    inst: "inst-floor",
-    ctx: "ctx-fut",
-    destinationGeneration: "gen-1",
-    senderUrl: "https://example.test/page",
-    site: "example.test",
-    title: "Title",
-    adapter: "generic",
-    blocks: [{ id: "f1", text: "F" }],
-    nowMs: 200000,
-    monotonicNow: 200000,
-  });
-  // Future-skew is a wire predicate, not a local outbox deletion rule.
-  assert.ok(await DB.get("outbox", bFuture.batchId));
-
-  // Missing ageSampleWallMs test: does not use queuedAtMs as sample
-  const bNoSample = await Outbox.enqueueSkim({
-    inst: "inst-floor",
-    ctx: "ctx-nosample",
-    destinationGeneration: "gen-1",
-    senderUrl: "https://example.test/page",
-    site: "example.test",
-    title: "Title",
-    adapter: "generic",
-    blocks: [{ id: "ns1", text: "NS" }],
-    nowMs: 100000,
-    monotonicNow: 100000,
-  });
-  await DB.tx("outbox", "readwrite", (store) => {
-    const req = store.get(bNoSample.batchId);
-    req.onsuccess = () => {
-      const item = req.result;
-      item.observedAgeMs = 50000;
-      delete item.ageSampleWallMs;
-      store.put(item);
-    };
-  });
-  // A manually inserted old row carrying age metadata remains untouched.
-  const itemNoSample = await DB.get("outbox", bNoSample.batchId);
-  assert.equal(itemNoSample.observedAgeMs, 50000);
-  assert.equal(itemNoSample.ageSampleWallMs, undefined);
-  const fresh = await Outbox.enqueueSkim({
-    inst: "inst-floor", ctx: "ctx-fresh", destinationGeneration: "gen-1",
-    senderUrl: "https://example.test/page", site: "example.test", title: "Title", adapter: "generic",
-    blocks: [{ id: "fresh", text: "fresh" }], nowMs: 700000,
-  });
-  const freshRow = await DB.get("outbox", fresh.batchId);
-  assert.equal("observedAgeMs" in freshRow, false);
-  assert.equal("ageSampleWallMs" in freshRow, false);
-  assert.equal(await DB.get("meta", "lossNotice"), undefined);
 });
 
 function settleRowBytes(row) {
@@ -927,7 +768,6 @@ test("account: lone-surrogate enqueue is refused with code lone_surrogate and le
       adapter: "generic",
       blocks: [{ id: "bad", type: "\ud800", text: "Invalid surrogate" }],
       nowMs: 4000,
-    monotonicNow: 4000,
     });
   } catch (err) {
     schemaErr = err;
@@ -1037,15 +877,8 @@ test("account: dismissLoss(oldSeq) does not clear newer notice", async () => {
 function agingFixture(ctx, wall=1000000) {
   return {inst:"fixture",ctx,destinationGeneration:"g",senderUrl:"https://example.test/page",
     site:"example.test",title:"Fixture",adapter:"generic",blocks:[{id:"1",type:"text",depth:0,text:ctx}],
-    nowMs:wall,monotonicNow:0};
+    nowMs:wall};
 }
-
-test("account: elapsed wall time does not delete a queued row", async () => {
-  await resetDB();
-  const item=await Outbox.enqueueSkim(agingFixture("wall"));
-  assert.ok(await DB.get("outbox",item.batchId));
-  assert.equal(await DB.get("meta","lossNotice"),undefined);
-});
 
 test("account: max-width transport stamp fits the stored byte budget without mutation", async () => {
   await resetDB();
@@ -1131,23 +964,6 @@ test("account: pressure persists until capacity actually falls", async () => {
   await p.refreshStorageStatus(); assert.equal(p.pressure.active,false);
 });
 
-
-test("account: elapsed age leaves all queued rows and does not promote a delta", async () => {
-  await resetDB();
-  const W=1000000;
-  const rows=[];
-  for (const [i,wall] of [W-1000,W,W-1000].entries()) {
-    const fixture=agingFixture("clock-jump",wall);
-    fixture.blocks=[{id:"1",type:"text",depth:0,text:String(i)}];
-    rows.push(await Outbox.enqueueSkim(fixture));
-  }
-  const queued=await Outbox.getAll();
-  assert.equal(queued.length,3);
-  assert.deepEqual(queued.map(row=>row.batchId),rows.map(row=>row.batchId));
-  assert.deepEqual(queued.map(row=>row.records[0].t),["segment_start","delta","delta"]);
-  assert.ok(queued.every(row=>row.sendSnapshot===false));
-  assert.equal(await DB.get("meta","lossNotice"),undefined);
-});
 
 test("account: when only the original snapshot fits, store it instead of a delta", async () => {
   await resetDB();

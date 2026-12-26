@@ -66,11 +66,25 @@ test("safari port: a closed relay ends the port once; local disconnect stays sil
   assert.equal(ended, 1);
   assert.throws(() => port.postMessage({ type: "batch" }));
 
-  const second = SafariPort.connect(fakeRuntime(), "h", () => "conn-b");
+  const local = fakeRuntime();
+  const second = SafariPort.connect(local, "h", () => "conn-b");
   let secondEnded = 0;
   second.onDisconnect.addListener(() => secondEnded++);
   second.disconnect();
   assert.equal(secondEnded, 0);
+  assert.deepEqual(local.native.posted, [{ c: "conn-b", close: true }]);
+  assert.equal(local.native.disconnected, true);
+});
+
+test("safari port: native disconnect ends an open port once", () => {
+  const runtime = fakeRuntime();
+  const port = SafariPort.connect(runtime, "h");
+  let ended = 0;
+  port.onDisconnect.addListener(() => ended++);
+  runtime.native.disconnect[0]();
+  runtime.native.disconnect[0]();
+  assert.equal(ended, 1);
+  assert.throws(() => port.postMessage({}), /disconnected/);
 });
 
 test("safari port: Safari is recognised by its extension scheme, not its user agent", () => {

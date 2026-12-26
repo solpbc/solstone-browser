@@ -149,15 +149,13 @@ test("outbox: aborting a delete transaction leaves the record in place", async (
   assert.equal(item.batchId, res.batchId);
 });
 
-test("outbox: first skim enqueues snapshot record", async () => {
-  await resetDB();
-
+function enqueuePage(modified = false) {
   const blocks = [
     { id: "1", type: "heading", depth: 1, text: "Title", attrs: {} },
-    { id: "2", type: "paragraph", depth: 1, text: "Paragraph text", attrs: {} },
+    { id: "2", type: "paragraph", depth: 1, text: modified ? "Updated paragraph text" : "Paragraph text", attrs: {} },
   ];
-
-  const res = await Outbox.enqueueSkim({
+  if (modified) blocks.push({ id: "3", type: "paragraph", depth: 1, text: "New paragraph", attrs: {} });
+  return Outbox.enqueueSkim({
     inst: "00000000-0000-0000-0000-000000000001",
     ctx: "ctx-1",
     destinationGeneration: "gen-1",
@@ -166,9 +164,13 @@ test("outbox: first skim enqueues snapshot record", async () => {
     title: "Inbox",
     adapter: "gmail",
     blocks,
-    nowMs: 1000,
+    nowMs: modified ? 2000 : 1000,
   });
+}
 
+test("outbox: first skim enqueues snapshot record", async () => {
+  await resetDB();
+  const res = await enqueuePage();
   assert.equal(res.enqueued, true);
   assert.equal(res.seq, 1);
 
@@ -181,46 +183,17 @@ test("outbox: first skim enqueues snapshot record", async () => {
 });
 
 test("outbox: subsequent identical skim produces no enqueue", async () => {
-  const blocks = [
-    { id: "1", type: "heading", depth: 1, text: "Title", attrs: {} },
-    { id: "2", type: "paragraph", depth: 1, text: "Paragraph text", attrs: {} },
-  ];
-
-  const res = await Outbox.enqueueSkim({
-    inst: "00000000-0000-0000-0000-000000000001",
-    ctx: "ctx-1",
-    destinationGeneration: "gen-1",
-    senderUrl: "https://mail.google.com/mail/u/0/#inbox",
-    site: "mail.google.com",
-    title: "Inbox",
-    adapter: "gmail",
-    blocks,
-    nowMs: 2000,
-  });
-
+  await resetDB();
+  await enqueuePage();
+  const res = await enqueuePage();
   assert.equal(res.enqueued, false);
   assert.equal(res.disposition, "empty");
 });
 
 test("outbox: subsequent modified skim enqueues deltas", async () => {
-  const modifiedBlocks = [
-    { id: "1", type: "heading", depth: 1, text: "Title", attrs: {} },
-    { id: "2", type: "paragraph", depth: 1, text: "Updated paragraph text", attrs: {} },
-    { id: "3", type: "paragraph", depth: 1, text: "New paragraph", attrs: {} },
-  ];
-
-  const res = await Outbox.enqueueSkim({
-    inst: "00000000-0000-0000-0000-000000000001",
-    ctx: "ctx-1",
-    destinationGeneration: "gen-1",
-    senderUrl: "https://mail.google.com/mail/u/0/#inbox",
-    site: "mail.google.com",
-    title: "Inbox",
-    adapter: "gmail",
-    blocks: modifiedBlocks,
-    nowMs: 3000,
-  });
-
+  await resetDB();
+  await enqueuePage();
+  const res = await enqueuePage(true);
   assert.equal(res.enqueued, true);
   assert.equal(res.seq, 2);
 
@@ -236,6 +209,9 @@ test("outbox: subsequent modified skim enqueues deltas", async () => {
 });
 
 test("outbox: snapshot_required receipt sets sendSnapshot in outbox item without mutating stored records", async () => {
+  await resetDB();
+  await enqueuePage();
+  await enqueuePage(true);
   const all = await Outbox.getAll();
   assert.equal(all.length, 2);
   const deltaBatch = all[1];
@@ -250,6 +226,7 @@ test("outbox: snapshot_required receipt sets sendSnapshot in outbox item without
   const replacedBatch = allAfter.find((b) => b.batchId === deltaBatch.batchId);
   assert.ok(replacedBatch);
   assert.equal(replacedBatch.sendSnapshot, true);
+  assert.deepEqual(replacedBatch.records, deltaBatch.records);
   const wireBatch = Outbox.buildWireBatch(replacedBatch);
   assert.equal(wireBatch.records.length, 1);
   assert.equal(wireBatch.records[0].t, "segment_start");

@@ -2,70 +2,8 @@
 // Copyright (c) 2026 sol pbc
 
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { readFileSync } from "node:fs";
 import { armClick, pageGestureRequest } from "./mock_chrome.mjs";
-
-import {localizeHtmlFixture} from "./i18n_setup.mjs";
-
-const root = new URL("../", import.meta.url);
-const html = localizeHtmlFixture(await readFile(new URL("extension/options.html", root), "utf8"));
-const optionsSource = await readFile(new URL("extension/options.js", root), "utf8");
-const backgroundSource = await readFile(new URL("extension/background.js", root), "utf8");
-
-test("options HTML fixes the region, heading, and layout contract", () => {
-  const ids = ["pageHeader", "welcomeView", "settingsView", "actionMessage", "pageFooter"];
-  const positions = ids.map((id) => html.indexOf(`id="${id}"`));
-  assert.ok(positions.every((position) => position >= 0));
-  assert.deepEqual(positions, positions.slice().sort((a, b) => a - b));
-  assert.match(html, /<title>solstone settings<\/title>/);
-  assert.match(html, /<h1 id="pageTitle">[\s\S]*?solstone<\/span>\s*<span class="desc" id="pageSubTitle">in your browser<\/span>[\s\S]*?<\/h1>/);
-});
-
-test("options consumes shared derivations and removes every retired selector", () => {
-  assert.match(optionsSource, /Status\.derive\(state\)/);
-  assert.match(optionsSource, /Status\.siteRow\(/);
-  assert.match(optionsSource, /View\.addSite\(/);
-  assert.match(optionsSource, /View\.grantSite\(/);
-  assert.doesNotMatch(optionsSource, /cfg\.key|localRegistered|requestSiteAccess/);
-  assert.doesNotMatch(optionsSource, /innerHTML/);
-  assert.match(optionsSource, /document\.createElement\(/);
-  assert.match(optionsSource, /\.textContent\s*=/);
-
-  const retired = [
-    "waitingDetails", "waitingSummary", "waitingBody", "connStatus",
-    "pairStatus", "remoteState", "addStatus", "connForm", "pairForm",
-    "hostname", "segmentSec", "saveBtn", "pairLink", "pairBtn", "unpairBtn", "flushBtn",
-    "destinationChoice", "destinationLocal", "destinationRemote", "localDestination",
-    "remoteDestination", "journalUrl", "registerBtn", "streamLabel", "journalLink",
-  ];
-  for (const id of retired) {
-    assert.doesNotMatch(html, new RegExp(`id=["']${id}["']`), id);
-    assert.doesNotMatch(optionsSource, new RegExp(`\\(["']${id}["']\\)`), id);
-  }
-});
-
-test("options applies the shared accessibility and color layer", () => {
-  assert.match(html, /id="actionMessage"[^>]+aria-live="polite"/);
-  assert.match(html, /\[hidden\]\s*\{\s*display:\s*none !important;/);
-  assert.match(html, /button:focus-visible,\s*input:focus-visible,\s*summary:focus-visible\s*\{[^}]*outline:\s*2px solid var\(--focus\)[^}]*outline-offset:\s*2px/s);
-  assert.doesNotMatch(html, /outline\s*:\s*(?:none|0)\b/i);
-  assert.match(html, /--focus:\s*#B06A1A;/);
-  assert.match(html, /--field-line:\s*#96896F;/);
-  assert.match(html, /\.site button\s*\{[^}]*min-height:\s*24px[^}]*font-size:\s*12px/s);
-  assert.match(html, /\.action-message\.ok\s*\{[^}]*color:\s*var\(--success-ink\)/);
-  assert.match(html, /\.action-message\.bad\s*\{[^}]*color:\s*var\(--bad\)/);
-  assert.match(html, /body\s*\{[^}]*box-sizing:\s*border-box[^}]*overflow-x:\s*hidden/s);
-  assert.match(html, /\.site-host\s*\{[^}]*overflow-wrap:\s*anywhere/s);
-});
-
-test("options source fixes install opening and adds a site from the form", () => {
-  assert.match(optionsSource, /View\.addSite\(/);
-  assert.doesNotMatch(optionsSource, /disclose:|skipSheet|Disclosure\.addSite/);
-  assert.match(backgroundSource, /onInstalled\.addListener\(\(details\) => \{[\s\S]*details\.reason === "install"[\s\S]*openOptionsPage\(\)[\s\S]*init\(\)/);
-  assert.match(backgroundSource, /onStartup\.addListener\(init\)/);
-});
 
 class FakeNode {
   constructor(id = "") {
@@ -157,7 +95,6 @@ function optionsState(overrides = {}) {
     fence: null,
     excludedHosts: [],
     appLeftOut: [],
-    showPageIndicator: false,
     updateCheck: "no-update",
     capturePermitted: true,
     addSiteEligible: true,
@@ -210,6 +147,7 @@ test("the options binder drives Welcome mode, disclosure agreement, and Settings
   let reloadCount = 0;
   let dismissResponse = {ok:true};
   let permissionAnswer = true;
+  let blocked = false;
   let permissionRequests = 0;
   let lastPermissionRequest = null;
   let removeResponse = { ok: true };
@@ -225,12 +163,7 @@ test("the options binder drives Welcome mode, disclosure agreement, and Settings
             heldStateCallback = callback;
           } else callback(liveState);
         }
-        else if (message.cmd === "setConfig") {
-          liveState = optionsState(Object.assign({}, liveState, {
-            showPageIndicator: message.showPageIndicator,
-          }));
-          callback({ ok: true });
-        } else if (message.cmd === "acknowledgeDisclosure") {
+        else if (message.cmd === "acknowledgeDisclosure") {
           if (ackResponse.ok) {
             liveState = optionsState(Object.assign({}, liveState, {
               consentVersion: 2,
@@ -239,6 +172,7 @@ test("the options binder drives Welcome mode, disclosure agreement, and Settings
           }
           callback(ackResponse);
         } else if (message.cmd === "addGrantedOrigin") {
+          if (blocked) return callback({ ok: false, result: "not_added" });
           liveState = optionsState(Object.assign({}, liveState, {
             consentVersion: liveState.consentVersion || 2,
             consentAccepted: true,
@@ -639,6 +573,17 @@ test("the options binder drives Welcome mode, disclosure agreement, and Settings
   assert.equal(nodes.actionMessage.textContent, C.ADD_DENIED);
   assert.equal(nodes.actionMessage.className, "action-message", "a declined prompt is not drawn as a failure");
 
+  liveState = optionsState({ brand: "safari", consentVersion: 1 });
+  await globalThis.SolstoneOptions.refresh();
+  globalThis.chrome.permissions.getAll = async () => ({ origins: ["*://*.team.example.org/*"] });
+  blocked = true;
+  nodes.newHost.value = "example.org";
+  await nodes.addForm.listeners.submit({ preventDefault() {} });
+  assert.ok(nodes.actionMessage.textContent.includes("team.example.org"));
+  assert.equal(nodes.actionMessage.className, "action-message bad");
+  blocked = false;
+  globalThis.chrome.permissions.getAll = async () => ({ origins: [] });
+
   // Removing a site says what happened to it.
   liveState = optionsState({ consentVersion: 1, livePatterns: ["*://*.mail.google.com/*"] });
   await globalThis.SolstoneOptions.refresh();
@@ -808,13 +753,6 @@ test("the options binder drives Welcome mode, disclosure agreement, and Settings
   await nodes.statusActions.children[0].listeners.click();
   assert.equal(reloadCount, 1);
 
-  // 9. Nothing in settings or the welcome offers an icon on the pages owners see
-  assert.doesNotMatch(html, /indicatorCard|ShowPageIndicator|showPageIndicator/);
-});
-
-test("settings reads the browser's grants after a failed add, through its own effects", () => {
-  const source = readFileSync(new URL("../extension/options.js", import.meta.url), "utf8");
-  assert.match(source, /getAllPermissions: \(\) => chrome\.permissions\.getAll\(\)/);
 });
 
 test("options: cleared notice precedes welcome, and the share sentences use accessCopy", async (t) => {
@@ -1136,7 +1074,4 @@ const root = new URL("../", import.meta.url);
   liveState = unchecked;
   await globalThis.SolstoneOptions.refresh();
   assert.equal(nodes.siteModeHelp.textContent, Copy.actionFailure("permissions_unavailable", unchecked.brand));
-
-  assert.doesNotMatch(optionsSource, /adoptedAnnouncement|dismissAdoptionNotices|browserDeniedOrigins|h2\.textContent = sec\.title|FENCE_QUESTION|FENCE_QUIET_LINE|CLEARED_STORAGE_NOTICE/);
-  assert.doesNotMatch(optionsSource, /stays paused/);
 });

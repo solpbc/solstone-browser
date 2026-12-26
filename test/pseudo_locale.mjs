@@ -13,6 +13,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const { version } = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
 const popupUrl = pathToFileURL(path.join(root, "extension", "popup.html")).href;
 const optionsUrl = pathToFileURL(path.join(root, "extension", "options.html")).href;
 const catalogPath = path.join(root, "extension", "i18n", "catalog.js");
@@ -166,6 +167,7 @@ const MOBILE_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleW
 const POPUP_SCENARIOS = [
   {
     name: "popup-on-delivered",
+    expectSelectorPresent: '#verdict[role="status"]',
     state: baseState(),
     tab: { id: 1, url: "https://mail.example/inbox" },
     openDetails: [".about-details"],
@@ -498,8 +500,9 @@ const OPTIONS_SCENARIOS = [
   },
   {
     name: "options-settings-on-selected",
+    expectSelectorPresent: '#actionMessage[aria-live="polite"]',
     state: baseState({
-      version: "0.5.11",
+      version,
       appReportedPaused: true,
       livePatterns: ["*://*.mail.example/*", "*://*.app.example/*"],
       registration: { "https://app.example": "failed" },
@@ -633,11 +636,11 @@ const OPTIONS_SCENARIOS = [
 // after stripping pseudo-locale spans from visible text and attributes.
 const ALLOWED_UNBRACKETED_PATTERNS = [
   /^[a-z0-9.-]+\.example$/i,
-  /^0\.5\.\d+$/,
+  /^\d+\.\d+\.\d+$/,
   /^\d+$/,
   /^solstone\.app$/,
   /^solstone-linux doctor$/,
-  /^0\.5\.\d+\s*·\s*(macos|linux|windows)\s+\d+(?:\.\d+)*\s*·\s*(arm64|x86_64|aarch64)(?:\s+journal\s+\d+(?:\.\d+)+\s*·\s*(macos|linux|windows)\s+\d+(?:\.\d+)*\s*·\s*(arm64|x86_64|aarch64))?(?:\s+\d+)?$/i,
+  /^\d+\.\d+\.\d+\s*·\s*(macos|linux|windows)\s+\d+(?:\.\d+)*\s*·\s*(arm64|x86_64|aarch64)(?:\s+journal\s+\d+(?:\.\d+)+\s*·\s*(macos|linux|windows)\s+\d+(?:\.\d+)*\s*·\s*(arm64|x86_64|aarch64))?(?:\s+\d+)?$/i,
 ];
 
 function isAllowedUnbracketed(text) {
@@ -726,12 +729,12 @@ async function runScenario(browser, url, scenario, kind, outputDir, screenshots)
   await page.route("**/extension/i18n/catalog.js", async (route) => {
     await route.fulfill({ contentType: "application/javascript; charset=utf-8", body: HOOK_SOURCE });
   });
-  await page.addInitScript(({ state, tab, cmdResponses }) => {
+  await page.addInitScript(({ state, tab, cmdResponses, version }) => {
     window.SOLSTONE_LOCALE = "en-US";
     window.chrome = {
       runtime: {
         id: "fgfnkcefedeheoeamppkiiloncfekakf",
-        getManifest: () => ({ version: "0.5.11" }),
+        getManifest: () => ({ version }),
         getURL: (p) => `chrome-extension://fgfnkcefedeheoeamppkiiloncfekakf/${p || ""}`,
         connect: () => ({ onMessage: { addListener() {} }, onDisconnect: { addListener() {} }, disconnect() {} }),
         sendMessage(message, callback) {
@@ -754,7 +757,7 @@ async function runScenario(browser, url, scenario, kind, outputDir, screenshots)
         contains: async () => true,
       },
     };
-  }, { state: scenario.state, tab: scenario.tab || null, cmdResponses: scenario.cmdResponses || null });
+  }, { version, state: scenario.state, tab: scenario.tab || null, cmdResponses: scenario.cmdResponses || null });
 
   await page.goto(url);
   await page.waitForTimeout(120);

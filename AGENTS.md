@@ -33,7 +33,7 @@ make package-check  # verify already-built artifacts
 
 The shipped runtime is plain scripts with no npm runtime dependency. `make ci` does not launch a browser, install a native host or demonstrate app/journal delivery. Keep deterministic transition and contract tests in routine CI. Exercise real permissions, lifecycle races, native processes and network behavior with caller-owned integration runs on isolated profiles and test journals.
 
-`make smoke` is a DOM-skim diagnostic requiring a real Chrome; `make popup-check` is a browser layout diagnostic requiring Playwright Chromium. `make e2e-deps` installs Playwright Chromium for the layout diagnostic. These diagnostics are separate from `make ci`. There is no relay end-to-end target.
+`make smoke` is a DOM-skim diagnostic requiring a real Chrome. `make e2e-deps` installs Playwright Chromium for `make pseudo-locale`. These diagnostics are separate from `make ci`. There is no relay end-to-end target.
 
 For permission tests, use the real owner gesture and browser prompt. A fixture manifest with pregranted host access cannot prove the production grant flow. Instrument before the first page-script statement when claiming zero reads; inspecting only later mutations misses bootstrap work. Runtime egress checks must detect attempted calls even when CSP blocks the request, and must fail under a deliberate leak mutation.
 

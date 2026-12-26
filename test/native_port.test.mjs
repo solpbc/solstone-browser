@@ -742,9 +742,9 @@ test("port: aged held batches survive null pairing and a fresh controller posts 
       blocks: [{ id: "1", type: "text", depth: 0, text }], nowMs,
     }));
   }
-  // doInit clears producer cursors on a cold controller start; the outbox stays durable.
+  // The old page is gone. Only the held rows remain.
   await DB.clear("producer");
-  let wallNow = 602000;
+  const wallNow = 30 * 86400000;
   const mockPort = new MockPort();
   const controller = new PortController({
     inst, runtimeId: "fgfnkcefedeheoeamppkiiloncfekakf", connectNative: () => mockPort,
@@ -756,6 +756,8 @@ test("port: aged held batches survive null pairing and a fresh controller posts 
     type: "hello_ack", capture: "not_paired", delivery: "idle", freshness_ms: 0,
     destination_generation: null, period_id: null,
   });
+  await controller.poll();
+  assert.equal(controller.lossNotice, null);
   assert.equal(mockPort.sent.filter(message => message.type === "batch").length, 0);
   assert.equal((await Outbox.getAll()).length, 2);
 
@@ -1035,6 +1037,8 @@ test("port: snapshot_required replaces deltas with saved snapshot", async () => 
     schedule: () => 0,
   });
 
+  controller.consentVersion = 1;
+  controller.livePatterns = ["*://mail.google.com/*"];
   controller.connect();
   await mockPort.receive({
     type: "hello_ack",
@@ -1062,7 +1066,7 @@ test("port: snapshot_required replaces deltas with saved snapshot", async () => 
   assert.equal(sentB2.batch_id, b2.batchId);
   assert.equal(sentB2.records[0].t, "delta");
 
-  // While that batch is inflight, send accepted with result: "rejected", reason: "snapshot_required", class: "retryable"
+  assert.equal(controller.getStatus().gate.open, true);
   await mockPort.receive({
     type: "accepted",
     result: "rejected",
@@ -1074,6 +1078,7 @@ test("port: snapshot_required replaces deltas with saved snapshot", async () => 
   });
 
   assert.equal(mockPort.sent.length, 3);
+  assert.equal(controller.getStatus().gate.open, true);
   mono += controller.retryDelayMs;
   await controller.drain();
 
@@ -1089,12 +1094,7 @@ test("port: snapshot_required replaces deltas with saved snapshot", async () => 
   // hostDelivery is not delivered
   assert.notEqual(controller.hostDelivery, "delivered");
 
-  // No skim hook runs
-  let skimHookRan = false;
-  Gate.runIfPermitted(controller.getStatus().gate, {
-    skim: () => { skimHookRan = true; },
-  });
-  assert.equal(skimHookRan, false);
+  assert.equal(controller.getStatus().gate.open, true);
 });
 
 test("port: boundary during retry keeps sendable records as deltas and sets producer snapshotRequired", async () => {
@@ -1197,47 +1197,53 @@ test("router: caller mutation after route does not affect stored records", async
     period_id: "p-1",
   });
 
-  globalThis.chrome = { permissions: { contains: async () => true, getAll: async () => ({ origins: ["*://*/*"] }) } };
-  const extSender = {
-    id: "fgfnkcefedeheoeamppkiiloncfekakf",
-    url: "chrome-extension://fgfnkcefedeheoeamppkiiloncfekakf/popup.html",
-  };
+  const previous = globalThis.chrome;
+  try {
+    globalThis.chrome = { permissions: { contains: async () => true, getAll: async () => ({ origins: ["*://*/*"] }) } };
+    const extSender = {
+      id: "fgfnkcefedeheoeamppkiiloncfekakf",
+      url: "chrome-extension://fgfnkcefedeheoeamppkiiloncfekakf/popup.html",
+    };
 
-  await Router.route({ cmd: "acknowledgeDisclosure", version: 1 }, extSender, { runtimeId: "fgfnkcefedeheoeamppkiiloncfekakf", port, confirmRealm: async () => true });
-  await Router.route({ cmd: "addGrantedOrigin", origin: "https://mail.google.com" }, extSender, { runtimeId: "fgfnkcefedeheoeamppkiiloncfekakf", port, confirmRealm: async () => true });
+    await Router.route({ cmd: "acknowledgeDisclosure", version: 1 }, extSender, { runtimeId: "fgfnkcefedeheoeamppkiiloncfekakf", port, confirmRealm: async () => true });
+    await Router.route({ cmd: "addGrantedOrigin", origin: "https://mail.google.com" }, extSender, { runtimeId: "fgfnkcefedeheoeamppkiiloncfekakf", port, confirmRealm: async () => true });
 
-  const contentSender = {
-    id: "fgfnkcefedeheoeamppkiiloncfekakf",
-    tab: { id: 101 },
-    frameId: 0,
-    url: "https://mail.google.com/mail/u/0",
-    origin: "https://mail.google.com",
-  };
+    const contentSender = {
+      id: "fgfnkcefedeheoeamppkiiloncfekakf",
+      tab: { id: 101 },
+      frameId: 0,
+      url: "https://mail.google.com/mail/u/0",
+      origin: "https://mail.google.com",
+    };
 
-  const helloRes = await Router.route({ kind: "hello", realmToken: "realm-mut", documentKey: "1234567890abcdef1234567890abcdef" }, contentSender, { runtimeId: "fgfnkcefedeheoeamppkiiloncfekakf", port, confirmRealm: async () => true });
-  assert.equal(helloRes.ok, true);
+    const helloRes = await Router.route({ kind: "hello", realmToken: "realm-mut", documentKey: "1234567890abcdef1234567890abcdef" }, contentSender, { runtimeId: "fgfnkcefedeheoeamppkiiloncfekakf", port, confirmRealm: async () => true });
+    assert.equal(helloRes.ok, true);
 
-  const blockObj = { id: "b1", type: "heading", depth: 0, text: "Original Text" };
-  const skimRes = await Router.route(
-    {
-      kind: "skim", captureEpoch: port.captureEpoch, connectionGeneration: port.connectionGeneration, destinationGeneration: port.destinationGeneration, leaseToken: port.lease?.token,
-      realmToken: "realm-mut",
-      documentKey: "1234567890abcdef1234567890abcdef",
-      meta: { title: "Inbox", adapter: "gmail" },
-      blocks: [blockObj],
-    },
-    contentSender,
-    { runtimeId: "fgfnkcefedeheoeamppkiiloncfekakf", port, confirmRealm: async () => true }
-  );
-  assert.equal(skimRes.ok, true);
+    const blockObj = { id: "b1", type: "heading", depth: 0, text: "Original Text" };
+    const skimRes = await Router.route(
+      {
+        kind: "skim", captureEpoch: port.captureEpoch, connectionGeneration: port.connectionGeneration, destinationGeneration: port.destinationGeneration, leaseToken: port.lease?.token,
+        realmToken: "realm-mut",
+        documentKey: "1234567890abcdef1234567890abcdef",
+        meta: { title: "Inbox", adapter: "gmail" },
+        blocks: [blockObj],
+      },
+      contentSender,
+      { runtimeId: "fgfnkcefedeheoeamppkiiloncfekakf", port, confirmRealm: async () => true }
+    );
+    assert.equal(skimRes.ok, true);
 
-  // After route resolves, mutate the block object's text
-  blockObj.text = "Mutated Text";
+    // After route resolves, mutate the block object's text
+    blockObj.text = "Mutated Text";
 
-  const allOutbox = await Outbox.getAll();
-  assert.equal(allOutbox.length, 1);
-  assert.equal(allOutbox[0].records[0].blocks[0].text, "Original Text");
-  assert.equal(allOutbox[0].snapshotRecords[0].blocks[0].text, "Original Text");
+    const allOutbox = await Outbox.getAll();
+    assert.equal(allOutbox.length, 1);
+    assert.equal(allOutbox[0].records[0].blocks[0].text, "Original Text");
+    assert.equal(allOutbox[0].snapshotRecords[0].blocks[0].text, "Original Text");
+  } finally {
+    if (previous === undefined) delete globalThis.chrome;
+    else globalThis.chrome = previous;
+  }
 });
 
 test("handshake: unavailable hello_ack does not persist everConnected", async () => {
@@ -1375,11 +1381,14 @@ test("port: hello_ack stalled inside everConnected put does not install lease on
   const mockPort2 = new MockPort();
   let connectCount = 0;
 
-  let resolveDbPut = null;
+  let enter, release;
+  const entered = new Promise(resolve => { enter = resolve; });
+  const blocked = new Promise(resolve => { release = resolve; });
   const originalPut = DB.put;
   DB.put = async (storeName, val, key) => {
     if (storeName === "meta" && key === "everConnected") {
-      await new Promise((r) => { resolveDbPut = r; });
+      enter(val);
+      await blocked;
     }
     return originalPut.call(DB, storeName, val, key);
   };
@@ -1409,13 +1418,15 @@ test("port: hello_ack stalled inside everConnected put does not install lease on
       period_id: "p-1",
     });
 
+    // Finishing before the write is a failed fixture, not a successful fence.
+    assert.equal(await Promise.race([entered, receivePromise]), true);
     // While stalled, disconnect and reconnect to port 2
     controller.connect();
     assert.equal(controller.livePort, mockPort2);
     assert.equal(controller.lease, null);
 
     // Now resolve the stalled put from connection 1
-    if (resolveDbPut) resolveDbPut();
+    release();
     await receivePromise;
 
     // Stalled continuation must have been fenced off by epoch/gen/token check
@@ -1424,6 +1435,7 @@ test("port: hello_ack stalled inside everConnected put does not install lease on
     assert.equal(controller.lease, null);
     assert.equal(mockPort2.sent.length, 1); // only initial hello
   } finally {
+    release();
     DB.put = originalPut;
   }
 });
@@ -1480,21 +1492,6 @@ test("port: hello_ack put rejection leaves everConnected false and port up", asy
   } finally {
     DB.put = originalPut;
   }
-});
-
-test("port: poll connects without expiry retirement or creating a loss notice", async () => {
-  await resetDB();
-  const events = [];
-  const mockPort = new MockPort();
-  const controller = new PortController({
-    inst: "00000000-0000-0000-0000-000000000001",
-    runtimeId: "fgfnkcefedeheoeamppkiiloncfekakf",
-    connectNative: () => { events.push("connect"); return mockPort; },
-  });
-  await controller.poll(1000);
-  assert.deepEqual(events, ["connect"]);
-  assert.equal(controller.lossNotice, null);
-  assert.equal(await DB.get("meta", "lossNotice"), undefined);
 });
 
 function enqueueClipped(port, origin, documentId) {
@@ -1896,7 +1893,7 @@ test("port: digest material in enqueueObservedSkim ignores pageContext", async (
   const origin = "https://example.test";
   const base = {
     inst, ctx: "ctx-digest", destinationGeneration: "gen-1", senderUrl: "https://example.test/", site: "example.test",
-    title: "Digest Test", adapter: "generic", blocks, nowMs: 1000, monotonicNow: 1000,
+    title: "Digest Test", adapter: "generic", blocks, nowMs: 1000,
   };
   await controller.enqueueObservedSkim(
     { ...base, pageContext: { lang: "en", tab: { id: 1, front: true } } },
@@ -2390,7 +2387,7 @@ test("port: AC8 migration sends one at a time at 1s pacing and does not retry re
   controller.now = () => nowTime;
   controller.handshakeStartedAt = nowTime;
   controller.leftOutCapable = true;
-  controller.excludedHosts = Array.from({ length: 80 }, (_, i) => `site${i}.example`);
+  controller.excludedHosts = ["one.example", "two.example"];
   mockPort.sent.length = 0;
   await mockPort.receive({
     ...state("hello_ack"),
@@ -2415,11 +2412,24 @@ test("port: AC8 migration sends one at a time at 1s pacing and does not retry re
   });
 
   assert.equal(mockPort.sent.length, 1);
-  nowTime += 1000;
+  nowTime += 499;
+  controller.pumpMigration();
+  assert.equal(mockPort.sent.length, 1);
+  nowTime++;
   controller.pumpMigration();
   assert.equal(mockPort.sent.length, 2);
   const secondRule = mockPort.sent[1];
   assert.notEqual(secondRule.host, firstRule.host);
+
+  // The app accepts the second site. Only the refused one is still missing.
+  const next = { ...state("state"), left_out: [secondRule.host], left_out_epoch: "E1", left_out_rev: 2 };
+  await mockPort.receive({ ...next, site_rule_ack: secondRule.id });
+  nowTime += 1000;
+  await mockPort.receive(next);
+  controller.pumpMigration();
+  assert.ok(controller.excludedHosts.includes(firstRule.host));
+  assert.equal(controller.handshake, "ready");
+  assert.equal(mockPort.sent.length, 2);
 });
 
 test("port: AC8 nothing is sent on a connection whose frames lack left_out", async () => {

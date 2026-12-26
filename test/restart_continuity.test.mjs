@@ -36,9 +36,10 @@ function sessionArea() {
 }
 
 // One background lifetime over a database and session storage that outlive it.
-async function boot({ idb, session, tabs, iphone, wake, safari }) {
+async function boot({ idb, session, tabs, iphone, wake, safari, native }) {
   const mock = createMockChrome();
   if (session) mock.chrome.storage.session = session;
+  if (native) mock.chrome.runtime.connectNative = () => native;
   if (tabs) mock.tabsList.splice(0, mock.tabsList.length, ...tabs);
   const sandbox = {
     console, crypto, URL, TextEncoder, TextDecoder, structuredClone, IDBKeyRange,
@@ -115,6 +116,60 @@ async function firstLife(session, { safari } = {}) {
   await delivered(life);
   return { idb, ctx: page.ctx, inst: life.port.inst };
 }
+
+test("restart mid-send replays the batch and a duplicate receipt frees the next one", async () => {
+  const idb = new IDBFactory(), session = sessionArea();
+  async function connect() {
+    const batches = [];
+    let receive;
+    const native = {
+      postMessage(frame) { if (frame.type === "batch") batches.push(structuredClone(frame)); },
+      onMessage: { addListener(fn) { receive = fn; } },
+      onDisconnect: { addListener() {} },
+      disconnect() {},
+    };
+    const { port, sandbox } = await boot({ idb, session, native });
+    const ready = () => receive({ type: "hello_ack", capture: "permitted", delivery: "idle",
+      destination_generation: "generation", period_id: "period", freshness_ms: 15000 });
+    return { batches, port, sandbox, ready, receive };
+  }
+
+  const first = await connect();
+  const page = { inst: first.port.inst, ctx: "ctx", destinationGeneration: "generation",
+    senderUrl: ORIGIN + "/page", site: "example.com", title: "Example", adapter: "generic" };
+  const outbox = first.sandbox.SolstoneNativeOutbox;
+  const initial = await outbox.enqueueSkim({ ...page, blocks: PAGE, nowMs: 1000 });
+  const next = await outbox.enqueueSkim({ ...page, blocks: PAGE.slice(0, 1), nowMs: 2000 });
+  await first.ready();
+  assert.deepEqual(first.batches.map(b => b.batch_id), [initial.batchId]);
+  assert.equal(first.port.inflightBatch.batchId, initial.batchId);
+
+  // Lose the first worker before its receipt arrives. Only browser storage survives.
+  const restarted = await connect();
+  await restarted.ready();
+  const { batches, port, sandbox } = restarted;
+  assert.equal(batches.length, 1);
+  const [replayed] = batches;
+  assert.equal(replayed.inst, first.batches[0].inst);
+  assert.equal(replayed.inst, page.inst);
+  assert.equal(replayed.batch_id, initial.batchId);
+  assert.deepEqual(replayed.records, first.batches[0].records);
+  const queue = sandbox.SolstoneNativeOutbox;
+  const ids = async () => Array.from(await queue.getAll(), row => row.batchId);
+  assert.deepEqual(await ids(), [initial.batchId, next.batchId]);
+
+  // Set the capacity to exactly what the two held batches occupy.
+  const { totalBytes } = await queue.getCapacityStatus();
+  sandbox.SolstoneNativeBrowserConstants = { ...sandbox.SolstoneNativeBrowserConstants, OUTBOX_BYTES_MAX: totalBytes };
+  await port.refreshStorageStatus();
+  assert.equal(port.pressure.active, true);
+  await restarted.receive({ type: "accepted", result: "duplicate", inst: replayed.inst,
+    batch_id: replayed.batch_id, destination_generation: replayed.destination_generation, period_id: "period" });
+  assert.deepEqual(await ids(), [next.batchId]);
+  assert.equal(port.pressure.active, false);
+  assert.deepEqual(batches.map(b => b.batch_id), [initial.batchId, next.batchId]);
+  assert.equal(port.inflightBatch.batchId, next.batchId);
+});
 
 test("after a background restart, an unchanged page sends nothing again", async () => {
   const session = sessionArea();

@@ -41,7 +41,6 @@ function state(overrides = {}) {
     fence: null,
     excludedHosts: [],
     appLeftOut: [],
-    showPageIndicator: false,
     updateCheck: "no-update",
     capturePermitted: true,
     addSiteEligible: true,
@@ -557,15 +556,6 @@ test("on a phone the popup is one site, one action and one row: the rest needs t
   const onMac = mac.arrange(null, state, page);
   assert.equal(section(onMac, "verdict").quiet, false);
   assert.equal(section(onMac, "page").siteSecondary.id, "leave-out");
-});
-
-test("a phone add uses grantSite and does not pass through a sheet", () => {
-  const popup = readFileSync(new URL("../extension/popup.js", import.meta.url), "utf8");
-  const options = readFileSync(new URL("../extension/options.js", import.meta.url), "utf8");
-  assert.match(popup, /View\.addSite\(/);
-  assert.match(options, /View\.addSite\(/);
-  assert.doesNotMatch(popup, /disclose:|skipSheet/);
-  assert.doesNotMatch(options, /disclose:|skipSheet/);
 });
 
 test("popup_view: fenced every-site, upgrade questions, and permissionsUnavailable", () => {

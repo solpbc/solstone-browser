@@ -44,7 +44,6 @@ function mockStatus(overrides = {}) {
     fence: null,
     excludedHosts: [],
     appLeftOut: [],
-    showPageIndicator: false,
     updateCheck: "no-update",
     capturePermitted: true,
     addSiteEligible: true,

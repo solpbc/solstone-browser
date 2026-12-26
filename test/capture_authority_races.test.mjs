@@ -108,7 +108,6 @@ function harness() {
         return [{ id: "1", type: "text", depth: 0, text: "Hello" }];
       },
     },
-    SolstoneIndicator: { show() {}, remove() {} },
   };
   vm.runInNewContext(
     fs.readFileSync(root + "/extension/content.js", "utf8"),

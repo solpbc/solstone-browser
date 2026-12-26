@@ -48,7 +48,7 @@ test("iPhone and iPad start on the normal logo, because they never repaint it; e
   assert.equal(ios.action.default_popup, manifest.action.default_popup);
 });
 
-test("Safari verification enforces literal <=40-char name (ITMS-90849) and brand-name parity across all 10 locales", async () => {
+test("Safari verification enforces literal <=40-char name (ITMS-90849) and brand-name parity in every catalog language", async () => {
   const { safariManifest, verifySafariArtifact } = await import("../scripts/verify-package.mjs");
   const tmpRoot = mkdtempSync(join(tmpdir(), "solstone-safari-verify-"));
   try {
@@ -134,12 +134,13 @@ test("Safari verification enforces literal <=40-char name (ITMS-90849) and brand
       /diverges from literal Safari name/,
     );
 
-    // All 10 catalog locales (including Burmese `my`, omitted from _locales/) render "solstone".
+    // Every catalog language (including Burmese `my`, omitted from _locales/) renders "solstone".
     const sandbox = { globalThis: {} };
     sandbox.globalThis = sandbox;
     vm.runInNewContext(readFileSync(join(repoRoot, "extension", "i18n", "catalog.js"), "utf8"), sandbox);
     const bundle = sandbox.globalThis.SolstoneI18nBundles.browser;
-    const expectedLocales = ["de", "en-US", "es-419", "fr", "hi", "it", "my", "te", "th", "zh-Hans"];
+    const expectedLocales = JSON.parse(readFileSync(join(repoRoot, "i18n", "compiler.json"), "utf8")).locales;
+    assert.ok(expectedLocales.length > 1);
     for (const locale of expectedLocales) {
       assert.equal(
         bundle.render(locale, "browser.brand.name"),

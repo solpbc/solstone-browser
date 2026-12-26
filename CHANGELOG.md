@@ -6,6 +6,10 @@ Notable changes to the extension. The version is `manifest.json`'s `version`;
 
 ## [Unreleased]
 
+### Added
+
+- the solstone extension now comes in Indonesian.
+
 ## [0.5.13] (2026-12-26)
 
 ### Fixed

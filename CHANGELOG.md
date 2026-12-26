@@ -8,6 +8,7 @@ Notable changes to the extension. The version is `manifest.json`'s `version`;
 
 ### Fixed
 
+- in Simplified Chinese, the instructions for adding a site no longer have an extra space between sentences.
 - buttons in the popup move to a new row when their labels don't fit side by side, so a long label no longer runs into the edge of its button.
 - on a narrow screen, the status at the top of settings now moves to its own line instead of squeezing the text beside it.
 

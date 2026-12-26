@@ -388,7 +388,10 @@ test("lifecycle: authority closes while action painting is stalled, final icon i
   };
   const {permitted,closed}=states(bg);
   const old=bg.updateBadge(permitted);
+  // The paint waits on a timer that doesn't keep Node running, and Node 22 exits first.
+  const awake=setTimeout(()=>{},5000);
   await entered.promise;
+  clearTimeout(awake);
   const current=bg.updateBadge(closed);
   assert.equal(mock.sentTabMessages.at(-1).msg.capturePermitted,false);
   stalled.resolve(); await Promise.all([old,current]);

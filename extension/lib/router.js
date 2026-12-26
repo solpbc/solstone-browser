@@ -53,6 +53,14 @@
     return `${tabId}:${frameId || 0}`;
   }
 
+  // The last page to say hello at the top of a tab. It can be gone by now: a
+  // page back from the browser's cache leaves the second time with no goodbye.
+  function topBinding(tabId) {
+    const prefix = `${tabId}:0:`;
+    for (const [key, binding] of frameBindings) if (key.startsWith(prefix)) return binding;
+    return null;
+  }
+
   // A document keeps its context across a restart of the background, so a page
   // that hasn't changed sends nothing again. The browser's session storage
   // holds which context each document had; it is gone after the browser or the
@@ -908,6 +916,30 @@
       case "skim": {
         if (!binding) {
           return { ok: false, error: "challenge_mismatch" };
+        }
+        // In Safari an open page's script outlives the site's permission, and
+        // the grants kept here can be older than that. Ask again before using
+        // anything from the page. With every site allowed, Safari has already
+        // checked this read, and the nonce below is its proof.
+        if (port.brand === "safari" && !H.broadLive(port.livePatterns)) {
+          // A site turned off under a wider allowed one stays in the browser's
+          // list, but Safari blanks the address of a tab showing it. A frame of
+          // an allowed site in a page that isn't allowed sees a blank as well,
+          // so a frame needs more: it saw its own site's address there before,
+          // or its site's top page was turned off. While the tab loads, the
+          // address can be the next page's, so the last answer stands.
+          const top = topBinding(tabId);
+          const topDenied = top?.denied === true && top.origin === senderOrigin;
+          if (sender.tab.status !== "loading") {
+            binding.denied = sender.tab.url === "" && (frameId === 0 || binding.sawOwnSite === true || topDenied);
+            if (sender.tab.url?.startsWith(`${senderOrigin}/`)) binding.sawOwnSite = true;
+          } else if (topDenied) {
+            binding.denied = true;
+          }
+          const denied = binding.denied === true;
+          // Asked even for a denied page: a changed list is what tells it to stop.
+          const inForce = await deps.grantInForce?.();
+          if (inForce !== true || denied) return { ok: false, error: "origin_not_granted" };
         }
         if (H.broadLive(port.livePatterns)) {
           if (!msg.readNonce || binding.readNonce !== msg.readNonce) {

@@ -935,25 +935,33 @@ function beginRead() {
   return run;
 }
 
+// Asks the browser now whether the grant in force is still its own. A list
+// that can't be read is a no. A list that differs is read in full, which tells
+// the open pages, and is a no as well: a page still allowed asks again.
+async function grantInForce() {
+  let origins = null;
+  try {
+    origins = (await chrome.permissions.getAll())?.origins;
+  } catch (_e) {
+    /* unreadable */
+  }
+  if (!port || !Array.isArray(origins)) return false;
+  const live = origins.filter((p) => !port.tombstones?.has(p));
+  if (sameStringSet(live, port.livePatterns)) return true;
+  await beginRead();
+  return false;
+}
+
 // The app renews an unchanged grant every few seconds and pages no longer say
 // hello for it. A browser can drop a site's access with no removal event
-// (Safari), so each renewal still looks at the browser's grant, and a grant
-// that differs from the one in force is read in full.
+// (Safari), so each renewal still looks at the browser's grant. Renewals share
+// a look already under way; the next one, or the minute's read, tries again.
 let renewalGrantCheck = null;
 function checkGrantOnRenewal() {
   if (!port || renewalGrantCheck) return renewalGrantCheck;
-  renewalGrantCheck = (async () => {
-    try {
-      const perms = await chrome.permissions.getAll();
-      if (!port || !Array.isArray(perms?.origins)) return;
-      const live = perms.origins.filter((p) => !port.tombstones?.has(p));
-      if (!sameStringSet(live, port.livePatterns)) await beginRead();
-    } catch (_e) {
-      /* the next renewal or the minute's read tries again */
-    } finally {
-      renewalGrantCheck = null;
-    }
-  })();
+  renewalGrantCheck = grantInForce().catch(() => {}).finally(() => {
+    renewalGrantCheck = null;
+  });
   return renewalGrantCheck;
 }
 
@@ -1259,6 +1267,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       broadcastLeaseUpdate,
       getBrowserIdentity,
       beginRead,
+      grantInForce,
     };
     return Router.route(msg, sender, deps);
   }).then(sendResponse, (err) => {

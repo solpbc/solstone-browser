@@ -6035,3 +6035,241 @@ test("lifecycle: an unchanged renewal with an unchanged grant reads nothing more
   assert.equal(p.readSerial, serial, "no full permission read");
   assert.equal(saves, 0);
 });
+
+// Safari can turn a site off while a page from it is open. The page's script
+// keeps running, and the background may hear no event. Safari's own answers at
+// that moment: the grant list no longer names a site turned off by itself, a
+// site turned off under a wider allowed one leaves that list as it was, and the
+// tab's address is blank for either. While the tab loads, the address and the
+// blank belong to the page it is going to.
+const SAFARI_DEVICES = [
+  { name: "iPhone", navigator: { userAgent: "Mozilla/5.0 (iPhone)", platform: "iPhone", maxTouchPoints: 5 }, standing: true },
+  { name: "Mac", navigator: { userAgent: "Mozilla/5.0 (Macintosh)", platform: "MacIntel", maxTouchPoints: 0 }, standing: false },
+];
+const OPEN_PAGE = "https://example.com";
+
+async function openPageIn(device, { grants = ["*://*.example.com/*", "*://other.example/*"], safari = true } = {}) {
+  const mock = createMockChrome();
+  setGrants(mock, grants);
+  mock.storageData.cfg = { siteGrant: "live", fence: null, paused: false };
+  if (safari) mock.chrome.runtime.getURL = (path) => `safari-web-extension://6f4d5042-ab48-42e5-a191-38327b4ea30b/${path}`;
+  mock.chrome.runtime.sendNativeMessage = () => new Promise(() => {});
+  const calls = { getAll: 0, registered: 0, injected: 0, drains: 0 };
+  const sandbox = createSandbox(mock, true);
+  sandbox.indexedDB = new IDBFactory();
+  sandbox.navigator = device.navigator;
+  vm.runInNewContext(readExtFile("background.js"), sandbox);
+  const port = await sandbox.SolstoneBackground.ensureInit();
+  port.consentVersion = 1;
+  port.handshake = "ready";
+  port.everConnected = true;
+  await port.applyCaptureMessage(
+    { type: "state", capture: "permitted", delivery: "idle", freshness_ms: 15000, destination_generation: "gen-s", period_id: "period-1" },
+    port.opEpoch, port.connectionGeneration, port.connectionToken);
+  assert.equal(port.lease?.standing === true, safari && device.standing);
+  assert.ok(port.lease, "the page may be read");
+  port.drain = async () => { calls.drains++; };
+  const leaseUpdates = answerAndCount(mock);
+
+  const page = {
+    device, mock, sandbox, port, calls, leaseUpdates,
+    send(msg, { origin = OPEN_PAGE, frameId = 0, tabUrl = OPEN_PAGE + "/page", status = "complete" } = {}) {
+      const tab = { id: 7, url: tabUrl, status };
+      const sender = { id: mock.chrome.runtime.id, tab, frameId, url: origin + "/page", origin };
+      return new Promise((resolve) => mock.listeners.onMessage[0]({ realmToken: "r", documentKey: SAFARI_DOC, ...msg }, sender, resolve));
+    },
+    skim(from) {
+      return page.send({
+        kind: "skim",
+        captureEpoch: port.captureEpoch,
+        connectionGeneration: port.connectionGeneration,
+        destinationGeneration: port.destinationGeneration,
+        leaseToken: port.lease?.token,
+        blocks: [{ id: "1", type: "text", depth: 0, text: "Synthetic page text" }],
+      }, from);
+    },
+    async stored() { return (await sandbox.SolstoneNativeOutbox.getAll()).length; },
+    async assertNothingTaken(reply, kept = 0) {
+      assert.equal(reply.ok, false, JSON.stringify(reply));
+      assert.equal(await page.stored(), kept);
+      assert.equal(calls.drains, kept);
+    },
+    // Counting starts once the page is open and reading.
+    count() {
+      const { permissions, scripting } = mock.chrome;
+      const { getAll } = permissions;
+      const { getRegisteredContentScripts, executeScript } = scripting;
+      permissions.getAll = () => { calls.getAll++; return getAll(); };
+      scripting.getRegisteredContentScripts = (...args) => { calls.registered++; return getRegisteredContentScripts(...args); };
+      scripting.executeScript = (...args) => { calls.injected++; return executeScript(...args); };
+    },
+  };
+  const hello = await page.send({ kind: "hello" });
+  assert.equal(hello.ok, true, JSON.stringify(hello));
+  return page;
+}
+
+for (const device of SAFARI_DEVICES) {
+  // Safari blanks the address too; with it left visible, the list alone decides.
+  for (const tabUrl of ["", OPEN_PAGE + "/page"]) {
+    test(`Safari on ${device.name}: a site turned off with no event stops its open page before anything is stored (address ${tabUrl ? "visible" : "blank"})`, async () => {
+      const page = await openPageIn(device);
+      page.mock.grantedPermissions.delete("*://*.example.com/*");
+      await page.assertNothingTaken(await page.skim({ tabUrl }));
+      const told = page.leaseUpdates.at(-1);
+      assert.ok(told, "the open page is told");
+      assert.equal(page.sandbox.SolstoneHosts.originGranted(told, OPEN_PAGE), false);
+      assert.equal(page.sandbox.SolstoneHosts.originGranted(told, "https://other.example"), true);
+    });
+  }
+
+  test(`Safari on ${device.name}: a site turned off under a wider allowed one is refused, its own frames too`, async () => {
+    const page = await openPageIn(device);
+    assert.equal((await page.send({ kind: "hello" }, { frameId: 3 })).ok, true);
+    await page.assertNothingTaken(await page.skim({ tabUrl: "" }));
+    await page.assertNothingTaken(await page.skim({ frameId: 3, tabUrl: "" }));
+    // It stays refused as the owner leaves it for an allowed page.
+    await page.assertNothingTaken(await page.skim({ tabUrl: "https://www.example.com/next", status: "loading" }));
+    // Allowed again, Safari lists the site by itself and the page is read.
+    page.mock.grantedPermissions.add("*://*.sub.example.com/*");
+    await page.assertNothingTaken(await page.skim());
+    assert.equal((await page.send({ kind: "hello" })).ok, true);
+    assert.equal((await page.send({ kind: "hello" }, { frameId: 3 })).ok, true);
+    assert.equal((await page.skim({ frameId: 3 })).ok, true, "its frame may be the first to ask");
+    assert.equal((await page.skim()).ok, true);
+    assert.equal(await page.stored(), 2);
+  });
+
+  test(`Safari on ${device.name}: a frame stops with its own site's page even while that page stays quiet`, async () => {
+    const page = await openPageIn(device);
+    assert.equal((await page.send({ kind: "hello" }, { frameId: 3 })).ok, true);
+    assert.equal((await page.skim({ frameId: 3 })).ok, true);
+    await page.assertNothingTaken(await page.skim({ frameId: 3, tabUrl: "" }), 1);
+  });
+
+  test(`Safari on ${device.name}: a frame stops with its own site's page as the owner leaves it`, async () => {
+    const page = await openPageIn(device);
+    assert.equal((await page.send({ kind: "hello" }, { frameId: 3 })).ok, true);
+    assert.equal((await page.skim({ frameId: 3 })).ok, true);
+    await page.assertNothingTaken(await page.skim({ tabUrl: "" }), 1);
+    await page.assertNothingTaken(await page.skim({ frameId: 3, tabUrl: "https://www.example.com/next", status: "loading" }), 1);
+  });
+
+  test(`Safari on ${device.name}: an allowed page's read is kept while the tab loads a site that isn't allowed`, async () => {
+    const page = await openPageIn(device);
+    assert.equal((await page.skim({ tabUrl: "", status: "loading" })).ok, true);
+    assert.equal(await page.stored(), 1);
+  });
+
+  test(`Safari on ${device.name}: an allowed site inside a page Safari doesn't allow is still read`, async () => {
+    const page = await openPageIn(device);
+    const inside = { origin: "https://other.example", frameId: 4, tabUrl: "" };
+    assert.equal((await page.send({ kind: "hello" }, inside)).ok, true);
+    assert.equal((await page.skim({ ...inside, tabUrl: OPEN_PAGE + "/page" })).ok, true);
+    await page.assertNothingTaken(await page.skim({ tabUrl: "" }), 1);
+    assert.equal((await page.skim(inside)).ok, true, "a page that was read, then was turned off");
+    page.sandbox.SolstoneRouter.destroyBinding(7);
+    assert.equal((await page.send({ kind: "hello" }, inside)).ok, true);
+    assert.equal((await page.skim(inside)).ok, true, "a page that never said hello");
+    assert.equal(await page.stored(), 2);
+  });
+
+  test(`Safari on ${device.name}: an allowed page that left with no goodbye doesn't stop its site's frame in the next page`, async () => {
+    const page = await openPageIn(device);
+    assert.equal((await page.skim()).ok, true);
+    // Left, back from the browser's cache, and left again: a page says goodbye once.
+    assert.equal((await page.send({ kind: "bye" })).ok, true);
+    assert.equal((await page.send({ kind: "hello" })).ok, true);
+    assert.equal((await page.skim()).ok, true);
+    const before = await page.stored();
+    const inside = { frameId: 4, tabUrl: "" };
+    assert.equal((await page.send({ kind: "hello" }, inside)).ok, true);
+    assert.equal((await page.skim(inside)).ok, true);
+    assert.equal((await page.skim(inside)).ok, true);
+    assert.ok(await page.stored() > before);
+  });
+
+  for (const failure of ["getAllThrows", "getAllNonArray"]) {
+    test(`Safari on ${device.name}: a grant list that can't be read stores nothing (${failure})`, async () => {
+      const page = await openPageIn(device);
+      page.mock.options[failure] = true;
+      await page.assertNothingTaken(await page.skim());
+      page.mock.options[failure] = false;
+      assert.equal((await page.skim()).ok, true);
+      assert.equal(await page.stored(), 1);
+    });
+  }
+
+  test(`Safari on ${device.name}: a changed grant list stores nothing even when it can't be read again`, async () => {
+    const page = await openPageIn(device);
+    const { permissions } = page.mock.chrome;
+    let asked = 0;
+    permissions.getAll = async () => {
+      if (asked++ > 0) throw new Error("synthetic");
+      return { origins: ["*://other.example/*"] };
+    };
+    await page.assertNothingTaken(await page.skim());
+    assert.equal(asked, 2);
+  });
+
+  test(`Safari on ${device.name}: a grant list asked for before the site was turned off doesn't let its page through`, async () => {
+    const page = await openPageIn(device);
+    const { permissions } = page.mock.chrome;
+    const current = permissions.getAll;
+    let answerEarlier;
+    permissions.getAll = () => new Promise((resolve) => {
+      answerEarlier = () => resolve({ origins: ["*://*.example.com/*", "*://other.example/*"] });
+    });
+    page.port.onRenewal();
+    permissions.getAll = current;
+    page.mock.grantedPermissions.delete("*://*.example.com/*");
+    const skim = page.skim();
+    await flushTick();
+    answerEarlier();
+    await page.assertNothingTaken(await skim);
+    await flushTick();
+    assert.equal(page.sandbox.SolstoneHosts.originGranted(page.port, OPEN_PAGE), false);
+  });
+
+  test(`Safari on ${device.name}: another site turned off asks this page again, then reads it`, async () => {
+    const page = await openPageIn(device);
+    page.mock.grantedPermissions.delete("*://other.example/*");
+    const epoch = page.port.captureEpoch;
+    await page.assertNothingTaken(await page.skim());
+    assert.notEqual(page.port.captureEpoch, epoch);
+    assert.equal(page.leaseUpdates.at(-1).captureEpoch, page.port.captureEpoch);
+    assert.equal((await page.send({ kind: "hello" })).ok, true);
+    assert.equal((await page.skim()).ok, true);
+    assert.equal(await page.stored(), 1);
+  });
+
+  test(`Safari on ${device.name}: an unchanged grant in another order costs one look and nothing else`, async () => {
+    const page = await openPageIn(device);
+    setGrants(page.mock, [...page.mock.grantedPermissions].reverse());
+    page.count();
+    const serial = page.port.readSerial;
+    assert.equal((await page.skim()).ok, true);
+    assert.equal(await page.stored(), 1);
+    assert.equal(page.port.readSerial, serial, "no full permission read");
+    assert.deepEqual([page.calls.getAll, page.calls.registered, page.calls.injected], [1, 0, 0]);
+  });
+}
+
+test("Safari on Mac: a page's read is refused when nothing can ask for the grant list", async () => {
+  const page = await openPageIn(SAFARI_DEVICES[1]);
+  const sender = { id: page.mock.chrome.runtime.id, tab: { id: 7, url: OPEN_PAGE, status: "complete" }, frameId: 0, url: OPEN_PAGE + "/page", origin: OPEN_PAGE };
+  const { port } = page;
+  await page.assertNothingTaken(await page.sandbox.SolstoneRouter.route({
+    kind: "skim", realmToken: "r", documentKey: SAFARI_DOC, captureEpoch: port.captureEpoch,
+    connectionGeneration: port.connectionGeneration, destinationGeneration: port.destinationGeneration,
+    leaseToken: port.lease.token, blocks: [{ id: "1", type: "text", depth: 0, text: "Synthetic page text" }],
+  }, sender, { port, runtimeId: page.mock.chrome.runtime.id }));
+});
+
+test("outside Safari a page's read doesn't ask for the grant list", async () => {
+  const page = await openPageIn(SAFARI_DEVICES[1], { safari: false });
+  page.count();
+  assert.equal((await page.skim({ tabUrl: "" })).ok, true);
+  assert.equal(await page.stored(), 1);
+  assert.equal(page.calls.getAll, 0);
+});

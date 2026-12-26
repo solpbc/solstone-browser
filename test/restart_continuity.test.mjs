@@ -73,7 +73,7 @@ function openGate(life) {
 }
 
 async function hello(life) {
-  const deps = { runtimeId: life.mock.chrome.runtime.id, port: life.port, confirmRealm: async () => true };
+  const deps = { runtimeId: life.mock.chrome.runtime.id, port: life.port, confirmRealm: async () => true, grantInForce: async () => true };
   const sender = { id: deps.runtimeId, tab: { id: TAB }, frameId: 0, url: `${ORIGIN}/page`, origin: ORIGIN };
   const reply = await life.sandbox.SolstoneRouter.route({ kind: "hello", ...DOCUMENT }, sender, deps);
   assert.equal(reply.ok, true, JSON.stringify(reply));

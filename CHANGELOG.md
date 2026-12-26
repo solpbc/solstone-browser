@@ -13,6 +13,7 @@ Notable changes to the extension. The version is `manifest.json`'s `version`;
 
 ### Fixed
 
+- in Safari, when you turn the solstone extension off for a website, a page already open from that site is no longer taken in. before, if you allowed websites one at a time, a page left open could still go into your journal after you turned that site off.
 - in the popup, a very long site name on a remove or stop-leaving-out button now wraps inside the button instead of running past the edge.
 - on a narrow screen, a long status label at the top of settings now wraps onto a second line instead of running past the card.
 - in Simplified Chinese, notes in the popup and in settings in Safari no longer have an extra space between sentences.

@@ -788,3 +788,8 @@ browser.status.waitedweek = { $place ->
 }
 
 browser.status.waitedweekheadline = beberapa halaman sudah menunggu lebih dari seminggu
+
+browser.status.fencednotgranted = { $surface ->
+   *[default] belum ada situs di daftar Anda yang memiliki izin sendiri di browser ini. izinkan situs tersebut di pengaturan browser, atau buka situs baru yang ingin Anda bagikan lalu pilih tambahkan situs ini.
+    [safari-mobile] belum ada situs di daftar Anda yang memiliki izin sendiri di browser ini. izinkan situs tersebut di Pengaturan, di bawah App, Safari, Ekstensi, solstone, atau buka situs baru yang ingin Anda bagikan lalu pilih tambahkan situs ini.
+}

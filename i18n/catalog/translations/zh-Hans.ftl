@@ -788,3 +788,8 @@ browser.copy.step3desktop = { $browser ->
 browser.copy.step3ipad = 打开你想分享的网站，从 Safari 地址栏中的扩展按钮打开 solstone，然后选择“添加此网站”。Safari 会要求你允许它。
 
 browser.copy.step3iphone = 打开你想分享的网站，从 Safari 的页面菜单打开 solstone，然后选择“添加此网站”。Safari 会要求你允许它。
+
+browser.status.fencednotgranted = { $surface ->
+   *[default] 你列表中的网站还没有在当前浏览器里获得各自的权限。在浏览器设置中允许它们，或打开你想分享的新网站并选择“添加此网站”。
+    [safari-mobile] 你列表中的网站还没有在当前浏览器里获得各自的权限。在“设置”>“App”>“Safari 浏览器”>“扩展”> solstone 中允许它们，或打开你想分享的新网站并选择“添加此网站”。
+}

@@ -810,3 +810,8 @@ browser.copy.step3desktop = { $browser ->
 browser.copy.step3ipad = ouvre un site que tu veux partager, ouvre solstone depuis le bouton des extensions dans la barre d’adresse de Safari, puis choisis "ajouter ce site". Safari te demandera de l’autoriser.
 
 browser.copy.step3iphone = ouvre un site que tu veux partager, ouvre solstone depuis le menu de la page de Safari, puis choisis "ajouter ce site". Safari te demandera de l’autoriser.
+
+browser.status.fencednotgranted = { $surface ->
+   *[default] aucun des sites de ta liste n’a encore sa propre autorisation dans ce navigateur. autorise-les dans les paramètres du navigateur, ou ouvre un nouveau site que tu veux partager et choisis "ajouter ce site".
+    [safari-mobile] aucun des sites de ta liste n’a encore sa propre autorisation dans ce navigateur. autorise-les dans Réglages, sous Apps, Safari, Extensions, solstone, ou ouvre un nouveau site que tu veux partager et choisis "ajouter ce site".
+}

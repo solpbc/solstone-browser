@@ -347,9 +347,9 @@ browser.copy.step2pending = lo accetterai una volta completato il passaggio qui 
 
 browser.copy.stepextensionsleft = in Estensioni, a sinistra, scegli solstone.
 
-browser.copy.stepforother = in "Quando visito altri siti web", scegli Consenti.
+browser.copy.stepforother = in "Per altri siti web", scegli Consenti.
 
-browser.copy.stepotherwebsites = in "Quando visito altri siti web", scegli Consenti.
+browser.copy.stepotherwebsites = in "Per altri siti web", scegli Consenti.
 
 browser.copy.stepsafariwebsites = in Safari scegli Safari › Impostazioni, poi Siti web.
 
@@ -402,7 +402,7 @@ browser.extension.onlysitessafarialready = sono attivi solo i siti che Safari gi
 
 browser.extension.safaristillisnt = Safari non consente ancora tutti i siti. scegli Consenti in "Tutti i siti web" o "Altri siti web".
 
-browser.extension.safaristillisnt2 = Safari non consente ancora tutti i siti. scegli Consenti in "Quando visito altri siti web".
+browser.extension.safaristillisnt2 = Safari non consente ancora tutti i siti. scegli Consenti in "Per altri siti web".
 
 browser.extension.setallwebsitesother = scegli Consenti in "Tutti i siti web" o "Altri siti web".
 
@@ -412,7 +412,7 @@ browser.extension.sharethemtoo = condividi anche questi
 
 browser.extension.sharingeverysiteincludes = condividere ogni sito include i messaggi sui siti di posta e di chat, e parole che hai scritto ma non hai inviato, e tutto va nel tuo diario.
 
-browser.extension.sitesetdenythere = un sito impostato lì su Deny resta disattivato.
+browser.extension.sitesetdenythere = un sito impostato lì su Rifiuta resta disattivato.
 
 browser.extension.solstoneextensionleavesout = l'estensione di solstone lo lascia fuori. senza Accessibilità l'app di solstone non può lasciare fuori siti.
 
@@ -420,7 +420,7 @@ browser.extension.stopsharingeverysite = smetti di condividere ogni sito
 
 browser.extension.stopsharingeverysite2 = per smettere di condividere tutti i siti, scegli Chiedi per "Tutti i siti web" o "Altri siti web" in Impostazioni › App › Safari › Estensioni › solstone.
 
-browser.extension.stopsharingeverysite3 = per smettere di condividere tutti i siti, scegli Chiedi in "Quando visito altri siti web" nelle impostazioni dei siti web di Safari.
+browser.extension.stopsharingeverysite3 = per smettere di condividere tutti i siti, scegli Chiedi in "Per altri siti web" nelle impostazioni dei siti web di Safari.
 
 browser.failure.raw = qualcosa è andato storto: { $raw }
 

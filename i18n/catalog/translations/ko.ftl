@@ -368,9 +368,9 @@ browser.copy.step3iphone = 공유할 사이트를 열고, Safari의 페이지 �
 
 browser.copy.stepextensionsleft = 왼쪽의 확장 프로그램 아래에서 solstone을 선택하세요.
 
-browser.copy.stepforother = "다른 웹사이트에서" 항목을 허용으로 설정하세요.
+browser.copy.stepforother = "다른 웹사이트" 항목을 허용으로 설정하세요.
 
-browser.copy.stepotherwebsites = "다른 웹사이트에서" 항목을 허용으로 설정하세요.
+browser.copy.stepotherwebsites = "다른 웹사이트" 항목을 허용으로 설정하세요.
 
 browser.copy.stepsafariwebsites = Safari에서 Safari › 설정을 선택한 다음 웹사이트를 선택하세요.
 
@@ -423,7 +423,7 @@ browser.extension.onlysitessafarialready = Safari에서 이미 허용하는 사�
 
 browser.extension.safaristillisnt = Safari에서 여전히 모든 웹사이트를 허용하고 있지는 않습니다. "모든 웹사이트"(또는 "기타 웹사이트")를 허용으로 설정하세요.
 
-browser.extension.safaristillisnt2 = Safari에서 여전히 모든 웹사이트를 허용하고 있지는 않습니다. "다른 웹사이트에서" 항목을 허용으로 설정하세요.
+browser.extension.safaristillisnt2 = Safari에서 여전히 모든 웹사이트를 허용하고 있지는 않습니다. "다른 웹사이트" 항목을 허용으로 설정하세요.
 
 browser.extension.setallwebsitesother = "모든 웹사이트"(또는 "기타 웹사이트")를 허용으로 설정하세요.
 
@@ -441,7 +441,7 @@ browser.extension.stopsharingeverysite = 모든 사이트 공유 중지
 
 browser.extension.stopsharingeverysite2 = 모든 사이트 공유를 중지하려면 설정의 앱 › Safari › 확장 프로그램 › solstone에서 "모든 웹사이트"(또는 "기타 웹사이트")를 묻기로 설정하세요.
 
-browser.extension.stopsharingeverysite3 = 모든 사이트 공유를 중지하려면 Safari의 웹사이트 설정에서 "다른 웹사이트에서" 항목을 묻기로 설정하세요.
+browser.extension.stopsharingeverysite3 = 모든 사이트 공유를 중지하려면 Safari의 웹사이트 설정에서 "다른 웹사이트" 항목을 묻기로 설정하세요.
 
 browser.failure.raw = 문제가 발생했습니다: { $raw }
 

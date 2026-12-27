@@ -337,9 +337,9 @@ browser.copy.step2pending = 完成上一步后，就可以在这里选择是否�
 
 browser.copy.stepextensionsleft = 在左侧的“扩展”下，选择 solstone。
 
-browser.copy.stepforother = 将“访问其他网站时”设为“允许”。
+browser.copy.stepforother = 将“对于其他网站”设为“允许”。
 
-browser.copy.stepotherwebsites = 将“访问其他网站时”设为“允许”。
+browser.copy.stepotherwebsites = 将“对于其他网站”设为“允许”。
 
 browser.copy.stepsafariwebsites = 在 Safari 浏览器中，选取“Safari 浏览器”>“设置”，然后点按“网站”。
 
@@ -392,7 +392,7 @@ browser.extension.onlysitessafarialready = 只有 Safari 已经允许的网站�
 
 browser.extension.safaristillisnt = Safari 仍然没有允许每一个网站。将“所有网站”（或“其他网站”）设为“允许”。
 
-browser.extension.safaristillisnt2 = Safari 仍然没有允许每一个网站。将“访问其他网站时”设为“允许”。
+browser.extension.safaristillisnt2 = Safari 仍然没有允许每一个网站。将“对于其他网站”设为“允许”。
 
 browser.extension.setallwebsitesother = 将“所有网站”（或“其他网站”）设为“允许”。
 
@@ -410,7 +410,7 @@ browser.extension.stopsharingeverysite = 停止分享每一个网站
 
 browser.extension.stopsharingeverysite2 = 要停止分享每一个网站，在“设置”>“App”>“Safari 浏览器”>“扩展”> solstone 中，将“所有网站”（或“其他网站”）设为“询问”。
 
-browser.extension.stopsharingeverysite3 = 要停止分享每一个网站，在 Safari 的网站设置中将“访问其他网站时”设为“询问”。
+browser.extension.stopsharingeverysite3 = 要停止分享每一个网站，在 Safari 的网站设置中将“对于其他网站”设为“询问”。
 
 browser.failure.raw = 出了问题：{ $raw }
 

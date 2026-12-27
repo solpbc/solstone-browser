@@ -35,18 +35,18 @@ browser.chrome.inyourbrowser = ブラウザ内
 browser.chrome.itgoesto = 送り先
 
 browser.copy.accessdeniedhelp = { $surface ->
-   *[safari-desktop] サイトを含めるには、Safariのsolstone用の「Webサイト」設定で、そのサイトを「許可」にしてください。
+   *[safari-desktop] サイトを含めるには、Safariのsolstone用の「ウェブサイト」設定で、そのサイトを「許可」にしてください。
     [safari-mobile] サイトを含めるには、設定で「アプリ」、「Safari」、「機能拡張」、「solstone」の順に開き、そのサイトを「許可」にしてください。
 }
 
 browser.copy.accessgrantedjoin = { $granted }
 
 browser.copy.accessgrantednote = { $surface ->
-   *[safari-desktop] Safariの「Webサイト」設定で「拒否」にしたサイトは、オフのままです。
+   *[safari-desktop] Safariの「ウェブサイト」設定で「拒否」にしたサイトは、オフのままです。
     [safari-mobile] 設定の「アプリ」、「Safari」、「機能拡張」、「solstone」で「拒否」にしたサイトは、オフのままです。
 }
 
-browser.copy.addblockedbelow = Safariは、{ $under }を許可している間、{ $arg1 }について確認を求めません。{ $arg3 }を追加するには、Safariの「Webサイト」設定で「許可」にしてください。
+browser.copy.addblockedbelow = Safariは、{ $under }を許可している間、{ $arg1 }について確認を求めません。{ $arg3 }を追加するには、Safariの「ウェブサイト」設定で「許可」にしてください。
 
 browser.copy.adddenied = 許可されませんでした。何も追加していません。
 
@@ -153,7 +153,7 @@ browser.copy.declinedipad = 許可されませんでした。オンになって�
 browser.copy.declinediphone = 許可されませんでした。オンになっているのは、Safariがすでに許可しているサイトだけです。サイトを追加するには、そのサイトを開き、Safariのページメニューからsolstoneを開いて、「このサイトを追加」を選んでください。
 
 browser.copy.deniednote = { $surface ->
-   *[safari-desktop] このサイトを含めるには、Safariの「Webサイト」設定で「許可」にしてください。
+   *[safari-desktop] このサイトを含めるには、Safariの「ウェブサイト」設定で「許可」にしてください。
     [safari-mobile] このサイトを含めるには、設定で「アプリ」、「Safari」、「機能拡張」、「solstone」の順に開き、「許可」にしてください。
 }
 
@@ -365,11 +365,11 @@ browser.copy.step3iphone = 共有したいサイトを開き、Safariのペー�
 
 browser.copy.stepextensionsleft = 左側の「機能拡張」の下にある「solstone」を選びます。
 
-browser.copy.stepforother = 「その他のWebサイト」を「許可」にします。
+browser.copy.stepforother = 「その他のウェブサイト」を「許可」にします。
 
-browser.copy.stepotherwebsites = 「その他のWebサイト」を「許可」にします。
+browser.copy.stepotherwebsites = 「その他のウェブサイト」を「許可」にします。
 
-browser.copy.stepsafariwebsites = Safariで「Safari」 › 「設定」を選び、「Webサイト」を開きます。
+browser.copy.stepsafariwebsites = Safariで「Safari」 › 「設定」を選び、「ウェブサイト」を開きます。
 
 browser.copy.stepsettingsapps = 設定で「アプリ」、「Safari」、「機能拡張」、「solstone」の順に開きます。
 
@@ -384,7 +384,7 @@ browser.copy.truncation = このサイトで共有したものの一部は、長
 browser.copy.tryagain = 再試行
 
 browser.copy.unknownnote = { $surface ->
-   *[safari-desktop] Safariの「Webサイト」設定で「拒否」になっている場合は、受け取りません。
+   *[safari-desktop] Safariの「ウェブサイト」設定で「拒否」になっている場合は、受け取りません。
     [safari-mobile] 設定の「アプリ」、「Safari」、「機能拡張」、「solstone」で「拒否」になっている場合は、受け取りません。
 }
 
@@ -418,11 +418,11 @@ browser.extension.onlysitesallowopen = 許可したサイトだけです。サ�
 
 browser.extension.onlysitessafarialready = オンになっているのは、Safariがすでに許可しているサイトだけです。すべてのサイトを共有するには:
 
-browser.extension.safaristillisnt = Safariは、まだすべてのウェブサイトを許可する設定になっていません。「すべてのWebサイト」（または「その他のWebサイト」）を「許可」にしてください。
+browser.extension.safaristillisnt = Safariは、まだすべてのウェブサイトを許可する設定になっていません。「すべてのウェブサイト」（または「ほかのウェブサイト」）を「許可」にしてください。
 
-browser.extension.safaristillisnt2 = Safariは、まだすべてのウェブサイトを許可する設定になっていません。「その他のWebサイト」を「許可」にしてください。
+browser.extension.safaristillisnt2 = Safariは、まだすべてのウェブサイトを許可する設定になっていません。「その他のウェブサイト」を「許可」にしてください。
 
-browser.extension.setallwebsitesother = 「すべてのWebサイト」（または「その他のWebサイト」）を「許可」にします。
+browser.extension.setallwebsitesother = 「すべてのウェブサイト」（または「ほかのウェブサイト」）を「許可」にします。
 
 browser.extension.shareall = 全体を共有
 
@@ -436,9 +436,9 @@ browser.extension.solstoneextensionleavesout = solstoneの拡張機能は、こ�
 
 browser.extension.stopsharingeverysite = すべてのサイトの共有をやめる
 
-browser.extension.stopsharingeverysite2 = すべてのサイトの共有をやめるには、設定で「アプリ」、「Safari」、「機能拡張」、「solstone」の順に開き、「すべてのWebサイト」（または「その他のWebサイト」）を「確認」にしてください。
+browser.extension.stopsharingeverysite2 = すべてのサイトの共有をやめるには、設定で「アプリ」、「Safari」、「機能拡張」、「solstone」の順に開き、「すべてのウェブサイト」（または「ほかのウェブサイト」）を「確認」にしてください。
 
-browser.extension.stopsharingeverysite3 = すべてのサイトの共有をやめるには、Safariの「Webサイト」設定で、「その他のWebサイト」を「確認」にしてください。
+browser.extension.stopsharingeverysite3 = すべてのサイトの共有をやめるには、Safariの「ウェブサイト」設定で、「その他のウェブサイト」を「確認」にしてください。
 
 browser.failure.raw = 問題が発生しました: { $raw }
 

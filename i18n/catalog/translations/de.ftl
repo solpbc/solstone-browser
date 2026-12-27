@@ -45,8 +45,8 @@ browser.copy.accessdeniedhelp = { $surface ->
 browser.copy.accessgrantedjoin = { $granted }
 
 browser.copy.accessgrantednote = { $surface ->
-   *[safari-desktop] eine Website, die in den Website-Einstellungen von Safari auf Ablehnen steht, bleibt aus.
-    [safari-mobile] in den Einstellungen unter Apps, Safari, Erweiterungen, solstone bleibt eine Website, die auf Ablehnen steht, aus.
+   *[safari-desktop] eine Website, die in den Website-Einstellungen von Safari auf "Nicht erlauben" steht, bleibt aus.
+    [safari-mobile] in den Einstellungen unter Apps, Safari, Erweiterungen, solstone bleibt eine Website, die auf "Nicht erlauben" steht, aus.
 }
 
 browser.copy.addblockedbelow = Safari fragt nicht nach { $arg1 }, solange Safari { $under } erlaubt. um { $arg3 } hinzuzufügen, stell die Website in den Website-Einstellungen von Safari auf Erlauben.
@@ -342,9 +342,9 @@ browser.copy.step2pending = du stimmst dem zu, sobald der Schritt oben erledigt 
 
 browser.copy.stepextensionsleft = unter Erweiterungen links solstone wählen.
 
-browser.copy.stepforother = Beim Besuch anderer Websites auf Erlauben stellen.
+browser.copy.stepforother = "Für andere Websites" auf Erlauben stellen.
 
-browser.copy.stepotherwebsites = "Beim Besuch anderer Websites" auf Erlauben stellen.
+browser.copy.stepotherwebsites = "Für andere Websites" auf Erlauben stellen.
 
 browser.copy.stepsafariwebsites = in Safari: Safari › Einstellungen, dann Websites.
 
@@ -361,8 +361,8 @@ browser.copy.truncation = ein Teil dessen, was du auf dieser Website geteilt has
 browser.copy.tryagain = erneut versuchen
 
 browser.copy.unknownnote = { $surface ->
-   *[safari-desktop] wenn sie in den Website-Einstellungen von Safari auf Ablehnen steht, wird sie nicht entgegengenommen.
-    [safari-mobile] wenn sie in den Einstellungen unter Apps, Safari, Erweiterungen, solstone auf Ablehnen steht, wird sie nicht entgegengenommen.
+   *[safari-desktop] wenn sie in den Website-Einstellungen von Safari auf "Nicht erlauben" steht, wird sie nicht entgegengenommen.
+    [safari-mobile] wenn sie in den Einstellungen unter Apps, Safari, Erweiterungen, solstone auf "Nicht erlauben" steht, wird sie nicht entgegengenommen.
 }
 
 browser.copy.unknownstate = diese Erweiterung kann diese Seite nicht erreichen
@@ -397,7 +397,7 @@ browser.extension.onlysitessafarialready = nur die Websites, die Safari bereits 
 
 browser.extension.safaristillisnt = Safari erlaubt noch nicht jede Website. stelle "Alle Websites" (oder "Andere Websites") auf Erlauben.
 
-browser.extension.safaristillisnt2 = Safari erlaubt noch nicht jede Website. stelle "Beim Besuch anderer Websites" auf Erlauben.
+browser.extension.safaristillisnt2 = Safari erlaubt noch nicht jede Website. stelle "Für andere Websites" auf Erlauben.
 
 browser.extension.setallwebsitesother = Alle Websites (oder Andere Websites) auf Erlauben stellen.
 
@@ -407,7 +407,7 @@ browser.extension.sharethemtoo = sie auch teilen
 
 browser.extension.sharingeverysiteincludes = das Teilen jeder Website umfasst Nachrichten auf Mail- und Chat-Websites und Wörter, die du getippt, aber nicht gesendet hast, und alles davon geht in dein Journal.
 
-browser.extension.sitesetdenythere = eine Website, die dort auf Ablehnen steht, bleibt aus.
+browser.extension.sitesetdenythere = eine Website, die dort auf "Nicht erlauben" steht, bleibt aus.
 
 browser.extension.solstoneextensionleavesout = die solstone-Erweiterung lässt es aus. die solstone-App kann Websites nicht auslassen, bis sie Zugriff auf die Bedienungshilfen hat.
 
@@ -415,7 +415,7 @@ browser.extension.stopsharingeverysite = nicht mehr jede Website teilen
 
 browser.extension.stopsharingeverysite2 = um nicht mehr jede Website zu teilen, stelle Alle Websites (oder Andere Websites) in den Einstellungen unter Apps, Safari, Erweiterungen, solstone auf Fragen.
 
-browser.extension.stopsharingeverysite3 = um nicht mehr jede Website zu teilen, stelle "Beim Besuch anderer Websites" in den Website-Einstellungen von Safari auf Fragen.
+browser.extension.stopsharingeverysite3 = um nicht mehr jede Website zu teilen, stelle "Für andere Websites" in den Website-Einstellungen von Safari auf Fragen.
 
 browser.failure.raw = da ist etwas schiefgelaufen: { $raw }
 

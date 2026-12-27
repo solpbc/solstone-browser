@@ -6,6 +6,10 @@ Notable changes to the extension. The version is `manifest.json`'s `version`;
 
 ## [Unreleased]
 
+### Fixed
+
+- in German, Italian, Japanese, Korean, Simplified Chinese and Spanish, the steps for Safari now call its settings by the names Safari shows.
+
 ## [0.5.14] (2026-12-27)
 
 Safari gets these changes through an update to the solstone app on your mac, iphone or ipad.

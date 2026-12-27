@@ -48,8 +48,8 @@ browser.copy.accessdeniedhelp = { $surface ->
 browser.copy.accessgrantedjoin = { $granted }
 
 browser.copy.accessgrantednote = { $surface ->
-   *[safari-desktop] si un sitio está en Denegar en la configuración de sitios web de Safari, sigue desactivado.
-    [safari-mobile] si un sitio está en Denegar en Configuración > Apps > Safari > Extensiones > solstone, sigue desactivado.
+   *[safari-desktop] si un sitio está en "No permitir" en la configuración de sitios web de Safari, sigue desactivado.
+    [safari-mobile] si un sitio está en "No permitir" en Configuración > Apps > Safari > Extensiones > solstone, sigue desactivado.
 }
 
 browser.copy.addblockedbelow = Safari no preguntará por { $arg1 } mientras permite { $under }. para agregar { $arg3 }, ponlo en Permitir en la configuración de sitios web de Safari.
@@ -347,11 +347,11 @@ browser.copy.step2pending = vas a aceptar esto cuando el paso de arriba esté li
 
 browser.copy.stepextensionsleft = en Extensiones, a la izquierda, elige solstone.
 
-browser.copy.stepforother = en "Al visitar otros sitios web", elige Permitir.
+browser.copy.stepforother = pon "En otros sitios web" en Permitir.
 
-browser.copy.stepotherwebsites = en "Al visitar otros sitios web", elige Permitir.
+browser.copy.stepotherwebsites = pon "En otros sitios web" en Permitir.
 
-browser.copy.stepsafariwebsites = en Safari: Safari › Configuración › Sitios web.
+browser.copy.stepsafariwebsites = en Safari: Safari › Configuración › Sitios.
 
 browser.copy.stepsettingsapps = abre Configuración › Apps › Safari › Extensiones › solstone.
 
@@ -366,8 +366,8 @@ browser.copy.truncation = parte de lo que compartiste en este sitio era demasiad
 browser.copy.tryagain = reintentar
 
 browser.copy.unknownnote = { $surface ->
-   *[safari-desktop] si está en Denegar en la configuración de sitios web de Safari, no se recibe.
-    [safari-mobile] si está en Denegar en Configuración › Apps › Safari › Extensiones › solstone, no se recibe.
+   *[safari-desktop] si está en "No permitir" en la configuración de sitios web de Safari, no se recibe.
+    [safari-mobile] si está en "No permitir" en Configuración › Apps › Safari › Extensiones › solstone, no se recibe.
 }
 
 browser.copy.unknownstate = esta extensión no puede conectar con esta página
@@ -400,11 +400,11 @@ browser.extension.onlysitesallowopen = solo los sitios que permites. abre un sit
 
 browser.extension.onlysitessafarialready = solo están activados los sitios que Safari ya permite. para compartir todos los sitios:
 
-browser.extension.safaristillisnt = Safari todavía no está permitiendo todos los sitios web. pon "Todos los sitios web" (u "Otros sitios web") en Permitir.
+browser.extension.safaristillisnt = Safari todavía no está permitiendo todos los sitios web. pon "Todos los sitios" (u "Otros sitios") en Permitir.
 
-browser.extension.safaristillisnt2 = Safari todavía no permite todos los sitios. elige Permitir en "Al visitar otros sitios web".
+browser.extension.safaristillisnt2 = Safari todavía no permite todos los sitios. pon "En otros sitios web" en Permitir.
 
-browser.extension.setallwebsitesother = pon "Todos los sitios web" (u "Otros sitios web") en Permitir.
+browser.extension.setallwebsitesother = pon "Todos los sitios" (u "Otros sitios") en Permitir.
 
 browser.extension.shareall = compartir todo
 
@@ -412,15 +412,15 @@ browser.extension.sharethemtoo = compartirlos también
 
 browser.extension.sharingeverysiteincludes = compartir todos los sitios incluye mensajes en sitios de correo y de chat, y palabras que escribiste pero no enviaste, y todo va a tu diario.
 
-browser.extension.sitesetdenythere = un sitio que ahí esté en Denegar sigue desactivado.
+browser.extension.sitesetdenythere = un sitio que ahí esté en "No permitir" sigue desactivado.
 
 browser.extension.solstoneextensionleavesout = la extensión de solstone lo deja fuera. la app de solstone no puede dejar sitios web fuera hasta que tenga el permiso de Accesibilidad.
 
 browser.extension.stopsharingeverysite = dejar de compartir todos los sitios
 
-browser.extension.stopsharingeverysite2 = para dejar de compartir todos los sitios, elige Preguntar en "Todos los sitios web" u "Otros sitios web", en Configuración › Apps › Safari › Extensiones › solstone.
+browser.extension.stopsharingeverysite2 = para dejar de compartir todos los sitios, elige Preguntar en "Todos los sitios" u "Otros sitios", en Configuración › Apps › Safari › Extensiones › solstone.
 
-browser.extension.stopsharingeverysite3 = para dejar de compartir todos los sitios, selecciona Preguntar en "Al visitar otros sitios web", en la configuración de sitios web de Safari.
+browser.extension.stopsharingeverysite3 = para dejar de compartir todos los sitios, pon "En otros sitios web" en Preguntar, en la configuración de sitios web de Safari.
 
 browser.failure.raw = algo salió mal: { $raw }
 

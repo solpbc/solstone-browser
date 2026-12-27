@@ -21,7 +21,7 @@ Safari gets these changes through an update to the solstone app on your mac, iph
 - after an update, the extension could say it was on when your browser no longer allowed any of the sites you'd added. it now shows that no new pages are going into your journal.
 - removing a site from the popup now works on local addresses such as localhost:5015. on a subdomain of a local site you've left out, the popup now shows that it's left out too.
 - on your mac, the solstone extension could say browser pages were off when there was no room for more pages. it now says there's no room instead.
-- long site names, addresses and status labels in the popup and settings now wrap instead of running off the edge or needing a sideways scroll.
+- in the popup and settings, long text on buttons, status labels and the messages after you add or remove a site now wraps instead of running off the edge or needing a sideways scroll.
 - in Simplified Chinese, some notes in the popup no longer have an extra space between sentences, and neither does the settings text in Safari.
 
 ## [0.5.13] (2026-12-26)

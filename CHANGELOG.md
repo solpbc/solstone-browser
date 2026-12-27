@@ -8,6 +8,7 @@ Notable changes to the extension. The version is `manifest.json`'s `version`;
 
 ### Fixed
 
+- the last changes to a page could be missing from your journal if you closed the tab or went to another page.
 - long site names now wrap in the note about what you're leaving out and in the question you see after an update.
 - in German, Italian, Japanese, Korean, Simplified Chinese and Spanish, the steps for Safari now call its settings by the names Safari shows.
 

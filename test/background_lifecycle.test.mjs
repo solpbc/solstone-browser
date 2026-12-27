@@ -5978,6 +5978,79 @@ async function openPageIn(device, { grants = ["*://*.example.com/*", "*://other.
   return page;
 }
 
+test("tab age survives a final read and is then forgotten", async () => {
+  const page = await openPageIn(SAFARI_DEVICES[0]);
+  const { mock, sandbox, port } = page;
+  const session = {};
+  mock.chrome.storage.session = {
+    get: async key => ({ [key]: session[key] }),
+    set: async data => Object.assign(session, data),
+  };
+  port.wallNow = () => 10000;
+  await sandbox.SolstoneTabAge.noteCreated({ id: 7 }, 2000);
+  let release;
+  const waiting = new Promise(entered => {
+    mock.chrome.tabs.get = () => new Promise(resolve => { release = resolve; entered(); });
+  });
+  const last = page.skim();
+  await waiting;
+  mock.listeners.onRemovedTab[0](7);
+  await new Promise(resolve => setImmediate(resolve));
+  release(null);
+  assert.equal((await last).ok, true);
+  const [row] = await sandbox.SolstoneNativeOutbox.getAll();
+  assert.equal(row.records[0].tab.age_ms, 8000);
+  assert.equal(session.tabFirstSeenEpochMs["7"], undefined);
+});
+
+for (const departure of ["closing a tab", "navigating"]) {
+  test(`${departure} during a final read keeps a dismissed notice dismissed`, async () => {
+    const page = await openPageIn(SAFARI_DEVICES[0]);
+    const { port, mock } = page;
+    const skim = (documentKey = SAFARI_DOC) => page.send({ documentKey,
+      kind: "skim", omitted: true, clips: ["text"],
+      captureEpoch: port.captureEpoch, connectionGeneration: port.connectionGeneration,
+      destinationGeneration: port.destinationGeneration, leaseToken: port.lease.token,
+      blocks: [{ id: "1", type: "text", depth: 0, text: "Synthetic page text" }],
+    });
+    assert.equal((await skim()).ok, true);
+    const notice = () => port.truncationByOrigin[OPEN_PAGE];
+    assert.equal((await port.dismissTruncation(OPEN_PAGE, notice().newestId)).dismissed, true);
+    let release, entered;
+    const waiting = new Promise(resolve => { entered = resolve; });
+    mock.chrome.tabs.get = () => new Promise(resolve => { release = resolve; entered(); });
+    const last = skim();
+    await waiting;
+    assert.equal((await page.send({ kind: "bye" })).ok, true);
+    const nextDoc = "b".repeat(32);
+    let next;
+    if (departure === "closing a tab") {
+      mock.listeners.onRemovedTab[0](7);
+      await port.truncationChain;
+    } else {
+      assert.equal((await page.send({ kind: "hello", documentKey: nextDoc })).ok, true);
+      const fetched = new Promise(resolve => {
+        mock.chrome.tabs.get = async () => { resolve(); return null; };
+      });
+      next = skim(nextDoc);
+      await fetched;
+      await new Promise(resolve => setImmediate(resolve)); // Let the new page finish its metadata lookup.
+    }
+    release(null);
+    const reply = await last;
+    assert.equal(reply.ok, true, JSON.stringify(reply));
+    await port.truncationChain;
+    if (next) {
+      assert.equal((await next).ok, true);
+      assert.equal(notice().count, 1);
+      assert.equal(notice().documents["7:0"].documentId, nextDoc);
+    } else {
+      assert.equal(notice().count, 0);
+      assert.equal(notice().documents["7:0"], undefined);
+    }
+  });
+}
+
 for (const device of SAFARI_DEVICES) {
   // Safari blanks the address too; with it left visible, the list alone decides.
   for (const tabUrl of ["", OPEN_PAGE + "/page"]) {
@@ -6046,7 +6119,7 @@ for (const device of SAFARI_DEVICES) {
   test(`Safari on ${device.name}: an allowed page that left with no goodbye doesn't stop its site's frame in the next page`, async () => {
     const page = await openPageIn(device);
     assert.equal((await page.skim()).ok, true);
-    // Left, back from the browser's cache, and left again: a page says goodbye once.
+    // Simulate a dropped goodbye on the second departure.
     assert.equal((await page.send({ kind: "bye" })).ok, true);
     assert.equal((await page.send({ kind: "hello" })).ok, true);
     assert.equal((await page.skim()).ok, true);

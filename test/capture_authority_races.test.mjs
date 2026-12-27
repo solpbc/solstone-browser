@@ -62,7 +62,7 @@ function harness() {
         return null;
       },
     },
-    window: { addEventListener() {} },
+    window: new EventTarget(),
     chrome: {
       runtime: {
         id: "ext",
@@ -115,6 +115,7 @@ function harness() {
   );
   return {
     requests,
+    window: ctx.window,
     sent,
     executeRead(read) { return ctx.__solstoneAuthorizedRead(read.realmToken, read.documentKey, read); },
     finishRead() { readReply?.({ok:true}); },
@@ -243,6 +244,50 @@ async function reset() {
   for (const store of ["outbox", "producer", "meta"]) await D.clear(store);
   R.frameBindings.clear();
   R.frameChallenges.clear();
+}
+
+test("content: each departure flushes after a cached return", () => {
+  const h = harness();
+  for (let i = 0; i < 2; i++) {
+    if (i) h.window.dispatchEvent(Object.assign(new Event("pageshow"), { persisted: true }));
+    h.requests[i](grant);
+    h.sent.length = 0;
+    h.window.dispatchEvent(new Event("pagehide"));
+    assert.deepEqual(h.sent.map(m => m.kind), ["skim", "bye"]);
+  }
+});
+
+for (const close of ["bye", "tab removal", "pause after bye", "replacement"]) {
+  test(`router: a final skim across ${close}`, async () => {
+    await reset();
+    const p = port();
+    let drains = 0;
+    p.drain = () => drains++;
+    let release;
+    const held = new Promise(resolve => { release = resolve; });
+    const deps = { runtimeId: "ext", port: p, confirmRealm: async () => true,
+      getBrowserIdentity: () => held };
+    const { ctx } = await R.route(hello("A"), sender, deps);
+    const first = R.route({ ...skim("A"), reason: "hidden" }, sender, deps);
+    const last = R.route({ ...skim("A"), reason: "pagehide" }, sender, deps);
+    if (close === "tab removal") R.destroyBinding(sender.tab.id);
+    else if (close === "replacement") await R.route(hello("B"), sender, deps);
+    else assert.equal((await R.route({ ...hello("A"), kind: "bye" }, sender, deps)).ok, true);
+    if (close === "pause after bye") p.paused = true;
+    release(null);
+    const [a, b] = await Promise.all([first, last]);
+    assert.equal((await R.route(skim("A"), sender, deps)).ok, false);
+    const kept = close === "bye" || close === "tab removal";
+    assert.equal(a.ok, kept, JSON.stringify(a));
+    assert.equal(b.ok, kept, JSON.stringify(b));
+    if (kept) {
+      assert.equal(a.result.enqueued, true);
+      assert.equal(b.result.disposition, "empty");
+    }
+    assert.equal(drains, kept ? 1 : 0);
+    assert.deepEqual((await D.getAll("outbox")).map(row => row.ctx), kept ? [ctx] : []);
+    assert.deepEqual(await D.getAll("producer"), []);
+  });
 }
 
 test("router: remaining lease and live realm confirmation bound every skim", async () => {

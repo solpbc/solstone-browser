@@ -7206,7 +7206,7 @@
         "surface": "default"
       },
       "locale": "de",
-      "logical_expected": "none of the sites on your list have their own permission in this browser yet. allow them in browser settings, or open a new site you want to share and choose add this site.",
+      "logical_expected": "noch keine der Websites auf deiner Liste hat in diesem Browser eine eigene Berechtigung. erlaube sie in den Browser-Einstellungen, oder öffne eine neue Website, die du teilen willst, und wähle \"diese Website hinzufügen\".",
       "message_id": "browser.status.fencednotgranted",
       "own_reader": "fluent-js",
       "own_reader_call": "render(\"de\", \"browser.status.fencednotgranted\", [[\"surface\", \"default\"]])",
@@ -25154,7 +25154,7 @@
         "surface": "default"
       },
       "locale": "es-419",
-      "logical_expected": "none of the sites on your list have their own permission in this browser yet. allow them in browser settings, or open a new site you want to share and choose add this site.",
+      "logical_expected": "ninguno de los sitios de tu lista tiene todavía su propio permiso en este navegador. permítelos en la configuración del navegador o abre un sitio nuevo que quieras compartir y elige agregar este sitio.",
       "message_id": "browser.status.fencednotgranted",
       "own_reader": "fluent-js",
       "own_reader_call": "render(\"es-419\", \"browser.status.fencednotgranted\", [[\"surface\", \"default\"]])",
@@ -34128,7 +34128,7 @@
         "surface": "default"
       },
       "locale": "fr",
-      "logical_expected": "none of the sites on your list have their own permission in this browser yet. allow them in browser settings, or open a new site you want to share and choose add this site.",
+      "logical_expected": "aucun des sites de ta liste n’a encore sa propre autorisation dans ce navigateur. autorise-les dans les paramètres du navigateur, ou ouvre un nouveau site que tu veux partager et choisis \"ajouter ce site\".",
       "message_id": "browser.status.fencednotgranted",
       "own_reader": "fluent-js",
       "own_reader_call": "render(\"fr\", \"browser.status.fencednotgranted\", [[\"surface\", \"default\"]])",
@@ -43102,7 +43102,7 @@
         "surface": "default"
       },
       "locale": "hi",
-      "logical_expected": "none of the sites on your list have their own permission in this browser yet. allow them in browser settings, or open a new site you want to share and choose add this site.",
+      "logical_expected": "आपकी सूची की किसी भी साइट को अभी तक इस ब्राउज़र में अपनी अलग अनुमति नहीं मिली है। उन्हें ब्राउज़र सेटिंग्स में अनुमति दें, या जिस नई साइट को साझा करना है उसे खोलकर \"यह साइट जोड़ें\" चुनें।",
       "message_id": "browser.status.fencednotgranted",
       "own_reader": "fluent-js",
       "own_reader_call": "render(\"hi\", \"browser.status.fencednotgranted\", [[\"surface\", \"default\"]])",
@@ -52076,7 +52076,7 @@
         "surface": "default"
       },
       "locale": "id",
-      "logical_expected": "none of the sites on your list have their own permission in this browser yet. allow them in browser settings, or open a new site you want to share and choose add this site.",
+      "logical_expected": "belum ada situs di daftar Anda yang memiliki izin sendiri di browser ini. izinkan situs tersebut di pengaturan browser, atau buka situs baru yang ingin Anda bagikan lalu pilih tambahkan situs ini.",
       "message_id": "browser.status.fencednotgranted",
       "own_reader": "fluent-js",
       "own_reader_call": "render(\"id\", \"browser.status.fencednotgranted\", [[\"surface\", \"default\"]])",
@@ -61050,7 +61050,7 @@
         "surface": "default"
       },
       "locale": "it",
-      "logical_expected": "none of the sites on your list have their own permission in this browser yet. allow them in browser settings, or open a new site you want to share and choose add this site.",
+      "logical_expected": "nessuno dei siti nel tuo elenco ha ancora un proprio permesso in questo browser. consentili nelle impostazioni del browser, oppure apri un nuovo sito che vuoi condividere e scegli aggiungi questo sito.",
       "message_id": "browser.status.fencednotgranted",
       "own_reader": "fluent-js",
       "own_reader_call": "render(\"it\", \"browser.status.fencednotgranted\", [[\"surface\", \"default\"]])",
@@ -87972,7 +87972,7 @@
         "surface": "default"
       },
       "locale": "my",
-      "logical_expected": "none of the sites on your list have their own permission in this browser yet. allow them in browser settings, or open a new site you want to share and choose add this site.",
+      "logical_expected": "သင့်စာရင်းထဲရှိ ဝဘ်ဆိုက်တစ်ခုမျှ ဤဘရောက်ဇာတွင် သီးသန့် ခွင့်ပြုချက် မရသေးပါ။ ဘရောက်ဇာ ဆက်တင်များတွင် ခွင့်ပြုပါ၊ သို့မဟုတ် မျှဝေလိုသည့် ဝဘ်ဆိုက်အသစ်ကို ဖွင့်ပြီး \"ဤဝဘ်ဆိုက် ထည့်\" ကို ရွေးပါ။",
       "message_id": "browser.status.fencednotgranted",
       "own_reader": "fluent-js",
       "own_reader_call": "render(\"my\", \"browser.status.fencednotgranted\", [[\"surface\", \"default\"]])",
@@ -96946,7 +96946,7 @@
         "surface": "default"
       },
       "locale": "pt-BR",
-      "logical_expected": "none of the sites on your list have their own permission in this browser yet. allow them in browser settings, or open a new site you want to share and choose add this site.",
+      "logical_expected": "nenhum dos sites da sua lista tem permissão própria neste navegador ainda. permita-os nas configurações do navegador ou abra um novo site que você quer compartilhar e escolha adicionar este site.",
       "message_id": "browser.status.fencednotgranted",
       "own_reader": "fluent-js",
       "own_reader_call": "render(\"pt-BR\", \"browser.status.fencednotgranted\", [[\"surface\", \"default\"]])",
@@ -105920,7 +105920,7 @@
         "surface": "default"
       },
       "locale": "te",
-      "logical_expected": "none of the sites on your list have their own permission in this browser yet. allow them in browser settings, or open a new site you want to share and choose add this site.",
+      "logical_expected": "మీ జాబితాలోని ఏ సైట్‌కూ ఈ బ్రౌజర్‌లో ఇంకా సొంత అనుమతి లేదు. బ్రౌజర్ సెట్టింగ్‌లలో అనుమతించండి, లేదా పంచుకోవాలనుకునే కొత్త సైట్ తెరిచి \"ఈ సైట్‌ను చేర్చండి\" ఎంచుకోండి.",
       "message_id": "browser.status.fencednotgranted",
       "own_reader": "fluent-js",
       "own_reader_call": "render(\"te\", \"browser.status.fencednotgranted\", [[\"surface\", \"default\"]])",
@@ -114894,7 +114894,7 @@
         "surface": "default"
       },
       "locale": "th",
-      "logical_expected": "none of the sites on your list have their own permission in this browser yet. allow them in browser settings, or open a new site you want to share and choose add this site.",
+      "logical_expected": "ยังไม่มีเว็บไซต์ในรายการของคุณที่มีสิทธิ์ของตัวเองในเบราว์เซอร์นี้ อนุญาตได้ในการตั้งค่าเบราว์เซอร์ หรือเปิดเว็บไซต์ใหม่ที่ต้องการแชร์แล้วเลือก \"เพิ่มเว็บไซต์นี้\"",
       "message_id": "browser.status.fencednotgranted",
       "own_reader": "fluent-js",
       "own_reader_call": "render(\"th\", \"browser.status.fencednotgranted\", [[\"surface\", \"default\"]])",
@@ -123868,7 +123868,7 @@
         "surface": "default"
       },
       "locale": "zh-Hans",
-      "logical_expected": "none of the sites on your list have their own permission in this browser yet. allow them in browser settings, or open a new site you want to share and choose add this site.",
+      "logical_expected": "你列表中的网站还没有在当前浏览器里获得各自的权限。在浏览器设置中允许它们，或打开你想分享的新网站并选择“添加此网站”。",
       "message_id": "browser.status.fencednotgranted",
       "own_reader": "fluent-js",
       "own_reader_call": "render(\"zh-Hans\", \"browser.status.fencednotgranted\", [[\"surface\", \"default\"]])",

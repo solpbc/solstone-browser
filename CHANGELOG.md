@@ -8,6 +8,7 @@ Notable changes to the extension. The version is `manifest.json`'s `version`;
 
 ### Fixed
 
+- long site names now wrap in the note about what you're leaving out and in the question you see after an update.
 - in German, Italian, Japanese, Korean, Simplified Chinese and Spanish, the steps for Safari now call its settings by the names Safari shows.
 
 ## [0.5.14] (2026-12-27)

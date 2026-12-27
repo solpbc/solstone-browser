@@ -6,6 +6,8 @@ Notable changes to the extension. The version is `manifest.json`'s `version`;
 
 ## [Unreleased]
 
+## [0.5.14] (2026-12-27)
+
 ### Added
 
 - the solstone extension now comes in Japanese and Korean.

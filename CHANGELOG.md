@@ -10,20 +10,17 @@ Notable changes to the extension. The version is `manifest.json`'s `version`;
 
 ### Added
 
-- the solstone extension now comes in Japanese and Korean.
-- the solstone extension now comes in Indonesian.
+- the solstone extension now comes in Japanese, Korean and Indonesian.
 
 ### Fixed
 
-- in Safari, when you turn the solstone extension off for a website, a page already open from that site is no longer taken in. before, if you allowed websites one at a time, a page left open could still go into your journal after you turned that site off.
-- when you let one site back in, another site you'd left out on your mac could come back in too. it now stays out.
-- after an update, the extension could say it was on when your browser no longer allowed any of the sites you'd added. it now shows that it's taking in nothing.
-- removing a site from the popup now works on local addresses such as localhost:5015. if you leave out a local site, the popup now shows that its subdomains are left out too.
-- on your mac, the solstone extension could say browser pages were off when there was no room for more pages. it now tells you when that space is full.
-- when you add or remove a site in the solstone extension, long addresses now wrap in the confirmation so you can read the whole address without scrolling sideways.
-- in the popup, a very long site name on a remove or stop-leaving-out button now wraps inside the button instead of running past the edge.
-- on a narrow screen, a long status label at the top of settings now wraps onto a second line instead of running past the card.
-- in Simplified Chinese, notes in the popup and in settings in Safari no longer have an extra space between sentences.
+- in Safari, when you turn the solstone extension off for a website, a page already open from that site is no longer taken in. before, if you allowed websites one at a time, a page left open could still go into your journal after you turned that site off. Safari gets this through an update to the solstone app on your mac, iphone or ipad.
+- when you let one site back in, another site you'd left out in the solstone app on your mac could start going into your journal again. it now stays out.
+- after an update, the extension could say it was on when your browser no longer allowed any of the sites you'd added. it now shows that no new pages are going into your journal.
+- removing a site from the popup now works on local addresses such as localhost:5015. on a subdomain of a local site you've left out, the popup now shows that it's left out too.
+- on your mac, the solstone extension could say browser pages were off when there was no room for more pages. it now says there's no room instead.
+- long site names, addresses and status labels in the popup and settings now wrap instead of running off the edge or needing a sideways scroll.
+- in Simplified Chinese, some notes in the popup no longer have an extra space between sentences, and neither does the settings text in Safari.
 
 ## [0.5.13] (2026-12-26)
 

@@ -18234,6 +18234,13 @@
       ]
     },
     {
+      "id": "browser.status.fencednotgranted",
+      "source": "cd50dd54d53ab772a7c92cb60d89aee998840030c30860e47d3ace553e08060e",
+      "contract": "a8cacec57f1a919b55b35fb18908ce92d1652af8c2924208e54503aa5a429bdc",
+      "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "locales": []
+    },
+    {
       "id": "browser.status.finishsetup",
       "source": "5356bd62ee5b7a469bc343b2b4497a6dde1b40a56a79fee861b78571ca0d334a",
       "contract": "8a5ccf516e1ddd1e6845a51578bf3090e7732eef71f84117434e952b20202586",

@@ -7179,6 +7179,44 @@
     {
       "bundle": "browser",
       "call_contract": {
+        "arguments": [
+          {
+            "name": "surface",
+            "type": "string",
+            "value": "default"
+          }
+        ],
+        "bundle": "browser",
+        "entry": "render(locale, dotted_id, named_args)",
+        "enum_argument": "default",
+        "format_passes": 1,
+        "gettext_lookup_key": "browser.status.fencednotgranted.default\u0004m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74",
+        "gettext_plural_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74_plural",
+        "gettext_unsigned_quantity": null,
+        "locale": "de",
+        "message_id": "browser.status.fencednotgranted",
+        "resource_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74",
+        "signed_quantity": null
+      },
+      "cardinal": "en",
+      "expectation_kind": "native-reader-required",
+      "expected": null,
+      "folder": null,
+      "inputs": {
+        "surface": "default"
+      },
+      "locale": "de",
+      "logical_expected": "none of the sites on your list have their own permission in this browser yet. allow them in browser settings, or open a new site you want to share and choose add this site.",
+      "message_id": "browser.status.fencednotgranted",
+      "own_reader": "fluent-js",
+      "own_reader_call": "render(\"de\", \"browser.status.fencednotgranted\", [[\"surface\", \"default\"]])",
+      "platform_reader": "pending",
+      "resource_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564",
+      "target": "classic"
+    },
+    {
+      "bundle": "browser",
+      "call_contract": {
         "arguments": [],
         "bundle": "browser",
         "entry": "render(locale, dotted_id, named_args)",
@@ -16110,6 +16148,44 @@
       "own_reader_call": "render(\"en-US\", \"browser.status.connecting\", [])",
       "platform_reader": "pending",
       "resource_key": "m62726f777365722e7374617475732e636f6e6e656374696e67",
+      "target": "classic"
+    },
+    {
+      "bundle": "browser",
+      "call_contract": {
+        "arguments": [
+          {
+            "name": "surface",
+            "type": "string",
+            "value": "default"
+          }
+        ],
+        "bundle": "browser",
+        "entry": "render(locale, dotted_id, named_args)",
+        "enum_argument": "default",
+        "format_passes": 1,
+        "gettext_lookup_key": "browser.status.fencednotgranted.default\u0004m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74",
+        "gettext_plural_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74_plural",
+        "gettext_unsigned_quantity": null,
+        "locale": "en-US",
+        "message_id": "browser.status.fencednotgranted",
+        "resource_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74",
+        "signed_quantity": null
+      },
+      "cardinal": "en",
+      "expectation_kind": "native-reader-required",
+      "expected": null,
+      "folder": null,
+      "inputs": {
+        "surface": "default"
+      },
+      "locale": "en-US",
+      "logical_expected": "none of the sites on your list have their own permission in this browser yet. allow them in browser settings, or open a new site you want to share and choose add this site.",
+      "message_id": "browser.status.fencednotgranted",
+      "own_reader": "fluent-js",
+      "own_reader_call": "render(\"en-US\", \"browser.status.fencednotgranted\", [[\"surface\", \"default\"]])",
+      "platform_reader": "pending",
+      "resource_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564",
       "target": "classic"
     },
     {
@@ -25051,6 +25127,44 @@
     {
       "bundle": "browser",
       "call_contract": {
+        "arguments": [
+          {
+            "name": "surface",
+            "type": "string",
+            "value": "default"
+          }
+        ],
+        "bundle": "browser",
+        "entry": "render(locale, dotted_id, named_args)",
+        "enum_argument": "default",
+        "format_passes": 1,
+        "gettext_lookup_key": "browser.status.fencednotgranted.default\u0004m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74",
+        "gettext_plural_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74_plural",
+        "gettext_unsigned_quantity": null,
+        "locale": "es-419",
+        "message_id": "browser.status.fencednotgranted",
+        "resource_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74",
+        "signed_quantity": null
+      },
+      "cardinal": "one-many",
+      "expectation_kind": "native-reader-required",
+      "expected": null,
+      "folder": null,
+      "inputs": {
+        "surface": "default"
+      },
+      "locale": "es-419",
+      "logical_expected": "none of the sites on your list have their own permission in this browser yet. allow them in browser settings, or open a new site you want to share and choose add this site.",
+      "message_id": "browser.status.fencednotgranted",
+      "own_reader": "fluent-js",
+      "own_reader_call": "render(\"es-419\", \"browser.status.fencednotgranted\", [[\"surface\", \"default\"]])",
+      "platform_reader": "pending",
+      "resource_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564",
+      "target": "classic"
+    },
+    {
+      "bundle": "browser",
+      "call_contract": {
         "arguments": [],
         "bundle": "browser",
         "entry": "render(locale, dotted_id, named_args)",
@@ -33982,6 +34096,44 @@
       "own_reader_call": "render(\"fr\", \"browser.status.connecting\", [])",
       "platform_reader": "pending",
       "resource_key": "m62726f777365722e7374617475732e636f6e6e656374696e67",
+      "target": "classic"
+    },
+    {
+      "bundle": "browser",
+      "call_contract": {
+        "arguments": [
+          {
+            "name": "surface",
+            "type": "string",
+            "value": "default"
+          }
+        ],
+        "bundle": "browser",
+        "entry": "render(locale, dotted_id, named_args)",
+        "enum_argument": "default",
+        "format_passes": 1,
+        "gettext_lookup_key": "browser.status.fencednotgranted.default\u0004m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74",
+        "gettext_plural_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74_plural",
+        "gettext_unsigned_quantity": null,
+        "locale": "fr",
+        "message_id": "browser.status.fencednotgranted",
+        "resource_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74",
+        "signed_quantity": null
+      },
+      "cardinal": "one-zero-many",
+      "expectation_kind": "native-reader-required",
+      "expected": null,
+      "folder": null,
+      "inputs": {
+        "surface": "default"
+      },
+      "locale": "fr",
+      "logical_expected": "none of the sites on your list have their own permission in this browser yet. allow them in browser settings, or open a new site you want to share and choose add this site.",
+      "message_id": "browser.status.fencednotgranted",
+      "own_reader": "fluent-js",
+      "own_reader_call": "render(\"fr\", \"browser.status.fencednotgranted\", [[\"surface\", \"default\"]])",
+      "platform_reader": "pending",
+      "resource_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564",
       "target": "classic"
     },
     {
@@ -42923,6 +43075,44 @@
     {
       "bundle": "browser",
       "call_contract": {
+        "arguments": [
+          {
+            "name": "surface",
+            "type": "string",
+            "value": "default"
+          }
+        ],
+        "bundle": "browser",
+        "entry": "render(locale, dotted_id, named_args)",
+        "enum_argument": "default",
+        "format_passes": 1,
+        "gettext_lookup_key": "browser.status.fencednotgranted.default\u0004m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74",
+        "gettext_plural_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74_plural",
+        "gettext_unsigned_quantity": null,
+        "locale": "hi",
+        "message_id": "browser.status.fencednotgranted",
+        "resource_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74",
+        "signed_quantity": null
+      },
+      "cardinal": "one-zero",
+      "expectation_kind": "native-reader-required",
+      "expected": null,
+      "folder": null,
+      "inputs": {
+        "surface": "default"
+      },
+      "locale": "hi",
+      "logical_expected": "none of the sites on your list have their own permission in this browser yet. allow them in browser settings, or open a new site you want to share and choose add this site.",
+      "message_id": "browser.status.fencednotgranted",
+      "own_reader": "fluent-js",
+      "own_reader_call": "render(\"hi\", \"browser.status.fencednotgranted\", [[\"surface\", \"default\"]])",
+      "platform_reader": "pending",
+      "resource_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564",
+      "target": "classic"
+    },
+    {
+      "bundle": "browser",
+      "call_contract": {
         "arguments": [],
         "bundle": "browser",
         "entry": "render(locale, dotted_id, named_args)",
@@ -51854,6 +52044,44 @@
       "own_reader_call": "render(\"id\", \"browser.status.connecting\", [])",
       "platform_reader": "pending",
       "resource_key": "m62726f777365722e7374617475732e636f6e6e656374696e67",
+      "target": "classic"
+    },
+    {
+      "bundle": "browser",
+      "call_contract": {
+        "arguments": [
+          {
+            "name": "surface",
+            "type": "string",
+            "value": "default"
+          }
+        ],
+        "bundle": "browser",
+        "entry": "render(locale, dotted_id, named_args)",
+        "enum_argument": "default",
+        "format_passes": 1,
+        "gettext_lookup_key": "browser.status.fencednotgranted.default\u0004m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74",
+        "gettext_plural_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74_plural",
+        "gettext_unsigned_quantity": null,
+        "locale": "id",
+        "message_id": "browser.status.fencednotgranted",
+        "resource_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74",
+        "signed_quantity": null
+      },
+      "cardinal": "other",
+      "expectation_kind": "native-reader-required",
+      "expected": null,
+      "folder": null,
+      "inputs": {
+        "surface": "default"
+      },
+      "locale": "id",
+      "logical_expected": "none of the sites on your list have their own permission in this browser yet. allow them in browser settings, or open a new site you want to share and choose add this site.",
+      "message_id": "browser.status.fencednotgranted",
+      "own_reader": "fluent-js",
+      "own_reader_call": "render(\"id\", \"browser.status.fencednotgranted\", [[\"surface\", \"default\"]])",
+      "platform_reader": "pending",
+      "resource_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564",
       "target": "classic"
     },
     {
@@ -60795,6 +61023,44 @@
     {
       "bundle": "browser",
       "call_contract": {
+        "arguments": [
+          {
+            "name": "surface",
+            "type": "string",
+            "value": "default"
+          }
+        ],
+        "bundle": "browser",
+        "entry": "render(locale, dotted_id, named_args)",
+        "enum_argument": "default",
+        "format_passes": 1,
+        "gettext_lookup_key": "browser.status.fencednotgranted.default\u0004m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74",
+        "gettext_plural_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74_plural",
+        "gettext_unsigned_quantity": null,
+        "locale": "it",
+        "message_id": "browser.status.fencednotgranted",
+        "resource_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74",
+        "signed_quantity": null
+      },
+      "cardinal": "one-many",
+      "expectation_kind": "native-reader-required",
+      "expected": null,
+      "folder": null,
+      "inputs": {
+        "surface": "default"
+      },
+      "locale": "it",
+      "logical_expected": "none of the sites on your list have their own permission in this browser yet. allow them in browser settings, or open a new site you want to share and choose add this site.",
+      "message_id": "browser.status.fencednotgranted",
+      "own_reader": "fluent-js",
+      "own_reader_call": "render(\"it\", \"browser.status.fencednotgranted\", [[\"surface\", \"default\"]])",
+      "platform_reader": "pending",
+      "resource_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564",
+      "target": "classic"
+    },
+    {
+      "bundle": "browser",
+      "call_contract": {
         "arguments": [],
         "bundle": "browser",
         "entry": "render(locale, dotted_id, named_args)",
@@ -69726,6 +69992,44 @@
       "own_reader_call": "render(\"ja\", \"browser.status.connecting\", [])",
       "platform_reader": "pending",
       "resource_key": "m62726f777365722e7374617475732e636f6e6e656374696e67",
+      "target": "classic"
+    },
+    {
+      "bundle": "browser",
+      "call_contract": {
+        "arguments": [
+          {
+            "name": "surface",
+            "type": "string",
+            "value": "default"
+          }
+        ],
+        "bundle": "browser",
+        "entry": "render(locale, dotted_id, named_args)",
+        "enum_argument": "default",
+        "format_passes": 1,
+        "gettext_lookup_key": "browser.status.fencednotgranted.default\u0004m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74",
+        "gettext_plural_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74_plural",
+        "gettext_unsigned_quantity": null,
+        "locale": "ja",
+        "message_id": "browser.status.fencednotgranted",
+        "resource_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74",
+        "signed_quantity": null
+      },
+      "cardinal": "other",
+      "expectation_kind": "native-reader-required",
+      "expected": null,
+      "folder": null,
+      "inputs": {
+        "surface": "default"
+      },
+      "locale": "ja",
+      "logical_expected": "none of the sites on your list have their own permission in this browser yet. allow them in browser settings, or open a new site you want to share and choose add this site.",
+      "message_id": "browser.status.fencednotgranted",
+      "own_reader": "fluent-js",
+      "own_reader_call": "render(\"ja\", \"browser.status.fencednotgranted\", [[\"surface\", \"default\"]])",
+      "platform_reader": "pending",
+      "resource_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564",
       "target": "classic"
     },
     {
@@ -78667,6 +78971,44 @@
     {
       "bundle": "browser",
       "call_contract": {
+        "arguments": [
+          {
+            "name": "surface",
+            "type": "string",
+            "value": "default"
+          }
+        ],
+        "bundle": "browser",
+        "entry": "render(locale, dotted_id, named_args)",
+        "enum_argument": "default",
+        "format_passes": 1,
+        "gettext_lookup_key": "browser.status.fencednotgranted.default\u0004m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74",
+        "gettext_plural_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74_plural",
+        "gettext_unsigned_quantity": null,
+        "locale": "ko",
+        "message_id": "browser.status.fencednotgranted",
+        "resource_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74",
+        "signed_quantity": null
+      },
+      "cardinal": "other",
+      "expectation_kind": "native-reader-required",
+      "expected": null,
+      "folder": null,
+      "inputs": {
+        "surface": "default"
+      },
+      "locale": "ko",
+      "logical_expected": "none of the sites on your list have their own permission in this browser yet. allow them in browser settings, or open a new site you want to share and choose add this site.",
+      "message_id": "browser.status.fencednotgranted",
+      "own_reader": "fluent-js",
+      "own_reader_call": "render(\"ko\", \"browser.status.fencednotgranted\", [[\"surface\", \"default\"]])",
+      "platform_reader": "pending",
+      "resource_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564",
+      "target": "classic"
+    },
+    {
+      "bundle": "browser",
+      "call_contract": {
         "arguments": [],
         "bundle": "browser",
         "entry": "render(locale, dotted_id, named_args)",
@@ -87598,6 +87940,44 @@
       "own_reader_call": "render(\"my\", \"browser.status.connecting\", [])",
       "platform_reader": "pending",
       "resource_key": "m62726f777365722e7374617475732e636f6e6e656374696e67",
+      "target": "classic"
+    },
+    {
+      "bundle": "browser",
+      "call_contract": {
+        "arguments": [
+          {
+            "name": "surface",
+            "type": "string",
+            "value": "default"
+          }
+        ],
+        "bundle": "browser",
+        "entry": "render(locale, dotted_id, named_args)",
+        "enum_argument": "default",
+        "format_passes": 1,
+        "gettext_lookup_key": "browser.status.fencednotgranted.default\u0004m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74",
+        "gettext_plural_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74_plural",
+        "gettext_unsigned_quantity": null,
+        "locale": "my",
+        "message_id": "browser.status.fencednotgranted",
+        "resource_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74",
+        "signed_quantity": null
+      },
+      "cardinal": "other",
+      "expectation_kind": "native-reader-required",
+      "expected": null,
+      "folder": null,
+      "inputs": {
+        "surface": "default"
+      },
+      "locale": "my",
+      "logical_expected": "none of the sites on your list have their own permission in this browser yet. allow them in browser settings, or open a new site you want to share and choose add this site.",
+      "message_id": "browser.status.fencednotgranted",
+      "own_reader": "fluent-js",
+      "own_reader_call": "render(\"my\", \"browser.status.fencednotgranted\", [[\"surface\", \"default\"]])",
+      "platform_reader": "pending",
+      "resource_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564",
       "target": "classic"
     },
     {
@@ -96539,6 +96919,44 @@
     {
       "bundle": "browser",
       "call_contract": {
+        "arguments": [
+          {
+            "name": "surface",
+            "type": "string",
+            "value": "default"
+          }
+        ],
+        "bundle": "browser",
+        "entry": "render(locale, dotted_id, named_args)",
+        "enum_argument": "default",
+        "format_passes": 1,
+        "gettext_lookup_key": "browser.status.fencednotgranted.default\u0004m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74",
+        "gettext_plural_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74_plural",
+        "gettext_unsigned_quantity": null,
+        "locale": "pt-BR",
+        "message_id": "browser.status.fencednotgranted",
+        "resource_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74",
+        "signed_quantity": null
+      },
+      "cardinal": "one-zero-many",
+      "expectation_kind": "native-reader-required",
+      "expected": null,
+      "folder": null,
+      "inputs": {
+        "surface": "default"
+      },
+      "locale": "pt-BR",
+      "logical_expected": "none of the sites on your list have their own permission in this browser yet. allow them in browser settings, or open a new site you want to share and choose add this site.",
+      "message_id": "browser.status.fencednotgranted",
+      "own_reader": "fluent-js",
+      "own_reader_call": "render(\"pt-BR\", \"browser.status.fencednotgranted\", [[\"surface\", \"default\"]])",
+      "platform_reader": "pending",
+      "resource_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564",
+      "target": "classic"
+    },
+    {
+      "bundle": "browser",
+      "call_contract": {
         "arguments": [],
         "bundle": "browser",
         "entry": "render(locale, dotted_id, named_args)",
@@ -105470,6 +105888,44 @@
       "own_reader_call": "render(\"te\", \"browser.status.connecting\", [])",
       "platform_reader": "pending",
       "resource_key": "m62726f777365722e7374617475732e636f6e6e656374696e67",
+      "target": "classic"
+    },
+    {
+      "bundle": "browser",
+      "call_contract": {
+        "arguments": [
+          {
+            "name": "surface",
+            "type": "string",
+            "value": "default"
+          }
+        ],
+        "bundle": "browser",
+        "entry": "render(locale, dotted_id, named_args)",
+        "enum_argument": "default",
+        "format_passes": 1,
+        "gettext_lookup_key": "browser.status.fencednotgranted.default\u0004m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74",
+        "gettext_plural_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74_plural",
+        "gettext_unsigned_quantity": null,
+        "locale": "te",
+        "message_id": "browser.status.fencednotgranted",
+        "resource_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74",
+        "signed_quantity": null
+      },
+      "cardinal": "en",
+      "expectation_kind": "native-reader-required",
+      "expected": null,
+      "folder": null,
+      "inputs": {
+        "surface": "default"
+      },
+      "locale": "te",
+      "logical_expected": "none of the sites on your list have their own permission in this browser yet. allow them in browser settings, or open a new site you want to share and choose add this site.",
+      "message_id": "browser.status.fencednotgranted",
+      "own_reader": "fluent-js",
+      "own_reader_call": "render(\"te\", \"browser.status.fencednotgranted\", [[\"surface\", \"default\"]])",
+      "platform_reader": "pending",
+      "resource_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564",
       "target": "classic"
     },
     {
@@ -114411,6 +114867,44 @@
     {
       "bundle": "browser",
       "call_contract": {
+        "arguments": [
+          {
+            "name": "surface",
+            "type": "string",
+            "value": "default"
+          }
+        ],
+        "bundle": "browser",
+        "entry": "render(locale, dotted_id, named_args)",
+        "enum_argument": "default",
+        "format_passes": 1,
+        "gettext_lookup_key": "browser.status.fencednotgranted.default\u0004m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74",
+        "gettext_plural_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74_plural",
+        "gettext_unsigned_quantity": null,
+        "locale": "th",
+        "message_id": "browser.status.fencednotgranted",
+        "resource_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74",
+        "signed_quantity": null
+      },
+      "cardinal": "other",
+      "expectation_kind": "native-reader-required",
+      "expected": null,
+      "folder": null,
+      "inputs": {
+        "surface": "default"
+      },
+      "locale": "th",
+      "logical_expected": "none of the sites on your list have their own permission in this browser yet. allow them in browser settings, or open a new site you want to share and choose add this site.",
+      "message_id": "browser.status.fencednotgranted",
+      "own_reader": "fluent-js",
+      "own_reader_call": "render(\"th\", \"browser.status.fencednotgranted\", [[\"surface\", \"default\"]])",
+      "platform_reader": "pending",
+      "resource_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564",
+      "target": "classic"
+    },
+    {
+      "bundle": "browser",
+      "call_contract": {
         "arguments": [],
         "bundle": "browser",
         "entry": "render(locale, dotted_id, named_args)",
@@ -123342,6 +123836,44 @@
       "own_reader_call": "render(\"zh-Hans\", \"browser.status.connecting\", [])",
       "platform_reader": "pending",
       "resource_key": "m62726f777365722e7374617475732e636f6e6e656374696e67",
+      "target": "classic"
+    },
+    {
+      "bundle": "browser",
+      "call_contract": {
+        "arguments": [
+          {
+            "name": "surface",
+            "type": "string",
+            "value": "default"
+          }
+        ],
+        "bundle": "browser",
+        "entry": "render(locale, dotted_id, named_args)",
+        "enum_argument": "default",
+        "format_passes": 1,
+        "gettext_lookup_key": "browser.status.fencednotgranted.default\u0004m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74",
+        "gettext_plural_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74_plural",
+        "gettext_unsigned_quantity": null,
+        "locale": "zh-Hans",
+        "message_id": "browser.status.fencednotgranted",
+        "resource_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564_v64656661756c74",
+        "signed_quantity": null
+      },
+      "cardinal": "other",
+      "expectation_kind": "native-reader-required",
+      "expected": null,
+      "folder": null,
+      "inputs": {
+        "surface": "default"
+      },
+      "locale": "zh-Hans",
+      "logical_expected": "none of the sites on your list have their own permission in this browser yet. allow them in browser settings, or open a new site you want to share and choose add this site.",
+      "message_id": "browser.status.fencednotgranted",
+      "own_reader": "fluent-js",
+      "own_reader_call": "render(\"zh-Hans\", \"browser.status.fencednotgranted\", [[\"surface\", \"default\"]])",
+      "platform_reader": "pending",
+      "resource_key": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564",
       "target": "classic"
     },
     {

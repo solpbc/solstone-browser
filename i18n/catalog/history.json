@@ -4014,6 +4014,34 @@
       "selector": null
     },
     {
+      "id": "browser.status.fencednotgranted",
+      "resource": "m62726f777365722e7374617475732e66656e6365646e6f746772616e746564",
+      "namespace": "browser.status",
+      "owner": "browser",
+      "tombstone": false,
+      "replacement": null,
+      "format_intent": "enum",
+      "arguments": [
+        {
+          "name": "surface",
+          "type": "string",
+          "numeric_style": null,
+          "min": null,
+          "max": null
+        }
+      ],
+      "protected_slots": [],
+      "selector": {
+        "name": "surface",
+        "type": "string",
+        "enum_values": [
+          "default",
+          "safari-mobile"
+        ],
+        "enum_default": "default"
+      }
+    },
+    {
       "id": "browser.status.finishsetup",
       "resource": "m62726f777365722e7374617475732e66696e6973687365747570",
       "namespace": "browser.status",

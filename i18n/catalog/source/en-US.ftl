@@ -552,6 +552,11 @@ browser.status.changingsites = changing your sites
 
 browser.status.connecting = connecting to the solstone app
 
+browser.status.fencednotgranted = { $surface ->
+   *[default] none of the sites on your list have their own permission in this browser yet. allow them in browser settings, or open a new site you want to share and choose add this site.
+    [safari-mobile] none of the sites on your list have their own permission in this browser yet. allow them in Settings, under Apps, Safari, Extensions, solstone, or open a new site you want to share and choose add this site.
+}
+
 browser.status.finishsetup = finish setting up
 
 browser.status.foundsolstoneapp = found the solstone app

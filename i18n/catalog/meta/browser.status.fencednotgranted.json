@@ -1,0 +1,30 @@
+{
+  "description": "Browser extension copy. none of the sites on your list have their own permission in this browser yet.",
+  "context": "status reason when the owner has saved sites in the extension list but none have their own permission in this browser yet. One enum select; safari-mobile names the iOS Settings path and default names browser settings.",
+  "surfaces": [
+    "status"
+  ],
+  "bundles": [
+    "browser"
+  ],
+  "arguments": [
+    {
+      "name": "surface",
+      "type": "string"
+    }
+  ],
+  "format_intent": "enum",
+  "max_length": 206,
+  "source_revision": "cd50dd54d53ab772a7c92cb60d89aee998840030c30860e47d3ace553e08060e",
+  "risk": "routine",
+  "auto_merge": true,
+  "selector": {
+    "name": "surface",
+    "type": "string",
+    "enum_values": [
+      "default",
+      "safari-mobile"
+    ],
+    "enum_default": "default"
+  }
+}

@@ -18244,6 +18244,12 @@
           "source": "cd50dd54d53ab772a7c92cb60d89aee998840030c30860e47d3ace553e08060e",
           "contract": "a8cacec57f1a919b55b35fb18908ce92d1652af8c2924208e54503aa5a429bdc",
           "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+        },
+        {
+          "locale": "ko",
+          "source": "cd50dd54d53ab772a7c92cb60d89aee998840030c30860e47d3ace553e08060e",
+          "contract": "a8cacec57f1a919b55b35fb18908ce92d1652af8c2924208e54503aa5a429bdc",
+          "protected": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
         }
       ]
     },

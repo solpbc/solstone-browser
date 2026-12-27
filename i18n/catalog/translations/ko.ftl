@@ -631,6 +631,11 @@ browser.status.changingsites = 사이트 변경 중
 
 browser.status.connecting = solstone 앱에 연결 중
 
+browser.status.fencednotgranted = { $surface ->
+   *[default] 목록에 있는 사이트 중 이 브라우저에서 개별 권한이 있는 곳이 아직 없습니다. 브라우저 설정에서 허용하거나, 공유할 새 사이트를 열고 이 사이트 추가를 선택하세요.
+    [safari-mobile] 목록에 있는 사이트 중 이 브라우저에서 개별 권한이 있는 곳이 아직 없습니다. 설정의 앱 › Safari › 확장 프로그램 › solstone에서 허용하거나, 공유할 새 사이트를 열고 이 사이트 추가를 선택하세요.
+}
+
 browser.status.finishsetup = 초기 설정 마치기
 
 browser.status.foundsolstoneapp = solstone 앱을 찾았습니다

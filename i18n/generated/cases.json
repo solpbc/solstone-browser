@@ -78998,7 +78998,7 @@
         "surface": "default"
       },
       "locale": "ko",
-      "logical_expected": "none of the sites on your list have their own permission in this browser yet. allow them in browser settings, or open a new site you want to share and choose add this site.",
+      "logical_expected": "목록에 있는 사이트 중 이 브라우저에서 개별 권한이 있는 곳이 아직 없습니다. 브라우저 설정에서 허용하거나, 공유할 새 사이트를 열고 이 사이트 추가를 선택하세요.",
       "message_id": "browser.status.fencednotgranted",
       "own_reader": "fluent-js",
       "own_reader_call": "render(\"ko\", \"browser.status.fencednotgranted\", [[\"surface\", \"default\"]])",

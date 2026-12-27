@@ -70024,7 +70024,7 @@
         "surface": "default"
       },
       "locale": "ja",
-      "logical_expected": "none of the sites on your list have their own permission in this browser yet. allow them in browser settings, or open a new site you want to share and choose add this site.",
+      "logical_expected": "リストにあるどのサイトにも、このブラウザではまだ個別の許可がありません。ブラウザの設定でリストのサイトを許可するか、共有したい新しいサイトを開いて「このサイトを追加」を選んでください。",
       "message_id": "browser.status.fencednotgranted",
       "own_reader": "fluent-js",
       "own_reader_call": "render(\"ja\", \"browser.status.fencednotgranted\", [[\"surface\", \"default\"]])",

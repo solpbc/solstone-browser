@@ -628,6 +628,10 @@ browser.status.changingsites = サイトを変更しています
 
 browser.status.connecting = solstoneアプリに接続しています
 
+browser.status.fencednotgranted = { $surface ->
+   *[default] リストにあるどのサイトにも、このブラウザではまだ個別の許可がありません。ブラウザの設定でリストのサイトを許可するか、共有したい新しいサイトを開いて「このサイトを追加」を選んでください。
+    [safari-mobile] リストにあるどのサイトにも、このブラウザではまだ個別の許可がありません。設定で「アプリ」、「Safari」、「機能拡張」、「solstone」の順に開いてリストのサイトを許可するか、共有したい新しいサイトを開いて「このサイトを追加」を選んでください。
+}
 browser.status.finishsetup = セットアップを完了
 
 browser.status.foundsolstoneapp = solstoneアプリが見つかりました

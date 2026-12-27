@@ -13,6 +13,7 @@ Notable changes to the extension. The version is `manifest.json`'s `version`;
 
 ### Fixed
 
+- when you add or remove a site in the solstone extension, long addresses now wrap in the confirmation so you can read the whole address without scrolling sideways.
 - on your mac, the solstone extension could say browser pages were off when there was no room for more pages. it now tells you when that space is full.
 - when you let one site back in, another site you'd left out on your mac could come back in too. it now stays out.
 - removing a site from the popup now works on local addresses such as localhost:5015. if you leave out a local site, the popup now shows that its subdomains are left out too.

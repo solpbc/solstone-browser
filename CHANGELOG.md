@@ -8,13 +8,15 @@ Notable changes to the extension. The version is `manifest.json`'s `version`;
 
 ## [0.5.14] (2026-12-27)
 
+Safari gets these changes through an update to the solstone app on your mac, iphone or ipad.
+
 ### Added
 
 - the solstone extension now comes in Japanese, Korean and Indonesian.
 
 ### Fixed
 
-- in Safari, when you turn the solstone extension off for a website, a page already open from that site is no longer taken in. before, if you allowed websites one at a time, a page left open could still go into your journal after you turned that site off. Safari gets this through an update to the solstone app on your mac, iphone or ipad.
+- in Safari, when you turn the solstone extension off for a website, a page already open from that site is no longer taken in. before, if you allowed websites one at a time, a page left open could still go into your journal after you turned that site off.
 - when you let one site back in, another site you'd left out in the solstone app on your mac could start going into your journal again. it now stays out.
 - after an update, the extension could say it was on when your browser no longer allowed any of the sites you'd added. it now shows that no new pages are going into your journal.
 - removing a site from the popup now works on local addresses such as localhost:5015. on a subdomain of a local site you've left out, the popup now shows that it's left out too.

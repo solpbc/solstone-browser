@@ -12,7 +12,7 @@ Safari gets these changes through an update to the solstone app on your mac, iph
 
 ### Fixed
 
-- the last changes to a page could be missing from your journal if you closed the tab or went to another page.
+- what the solstone extension had just read from a page could be missing from your journal if you closed the tab or went to another page.
 - in the popup, long site names now wrap in the note about what you're leaving out and in the question you see after an update.
 - after an update, when your browser doesn't allow any of the sites on your list, the popup and settings now say how to allow them.
 - in German, Italian, Japanese, Korean, Simplified Chinese and Spanish, the steps for Safari now call its settings by the names Safari shows.

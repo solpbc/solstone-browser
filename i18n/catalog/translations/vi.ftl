@@ -110,7 +110,7 @@ browser.copy.appleftoutsiteson = không đưa vào nhật ký của bạn, kể 
 
 browser.copy.appleftoutunreadable = tiện ích mở rộng solstone không đưa trang này vào. ứng dụng solstone hiện không đọc được địa chỉ trang của { $value1 }, nên { $value1 } tạm thời không nằm trong phần ứng dụng nhận từ màn hình cho đến khi đọc được lại.
 
-browser.copy.apponlyleftout = không đưa vào trong ứng dụng solstone
+browser.copy.apponlyleftout = ứng dụng solstone không đưa vào
 
 browser.copy.browsername = { $brand ->
     [firefox] Firefox
@@ -179,13 +179,13 @@ browser.copy.desktopscreenon = tiện ích mở rộng solstone không nhận tr
 
 browser.copy.disclosure = { $place ->
    *[computer] nơi dữ liệu đi tới: không có gì rời khỏi trình duyệt này ngoài phần gửi tới ứng dụng solstone trên máy tính này. từ đó, dữ liệu đi vào nhật ký của bạn qua kết nối mà ứng dụng solstone đang dùng.
-    [iphone] nơi dữ liệu đi tới: không có gì rời khỏi trình duyệt này ngoài phần gửi tới ứng dụng solstone trên iPhone này. từ đó, dữ liệu đi vào nhật ký của bạn qua kết nối mà ứng dụng solstone đang dùng. tiện ích mở rộng solstone vẫn tiếp tục nhận các trang web bạn cho phép ngay cả khi ứng dụng solstone đã đóng. phần đã nhận chờ trên iPhone này và đi vào nhật ký của bạn lần tiếp theo bạn mở ứng dụng solstone.
-    [ipad] nơi dữ liệu đi tới: không có gì rời khỏi trình duyệt này ngoài phần gửi tới ứng dụng solstone trên iPad này. từ đó, dữ liệu đi vào nhật ký của bạn qua kết nối mà ứng dụng solstone đang dùng. tiện ích mở rộng solstone vẫn tiếp tục nhận các trang web bạn cho phép ngay cả khi ứng dụng solstone đã đóng. phần đã nhận chờ trên iPad này và đi vào nhật ký của bạn lần tiếp theo bạn mở ứng dụng solstone.
+    [iphone] nơi dữ liệu đi tới: không có gì rời khỏi trình duyệt này ngoài phần gửi tới ứng dụng solstone trên iphone này. từ đó, dữ liệu đi vào nhật ký của bạn qua kết nối mà ứng dụng solstone đang dùng. tiện ích mở rộng solstone vẫn tiếp tục nhận các trang web bạn cho phép ngay cả khi ứng dụng solstone đã đóng. phần đã nhận chờ trên iphone này và đi vào nhật ký của bạn lần tiếp theo bạn mở ứng dụng solstone.
+    [ipad] nơi dữ liệu đi tới: không có gì rời khỏi trình duyệt này ngoài phần gửi tới ứng dụng solstone trên ipad này. từ đó, dữ liệu đi vào nhật ký của bạn qua kết nối mà ứng dụng solstone đang dùng. tiện ích mở rộng solstone vẫn tiếp tục nhận các trang web bạn cho phép ngay cả khi ứng dụng solstone đã đóng. phần đã nhận chờ trên ipad này và đi vào nhật ký của bạn lần tiếp theo bạn mở ứng dụng solstone.
 }
 
 browser.copy.disclosurepause = { $surface ->
-   *[desktop] tạm dừng lúc nào cũng được trong tiện ích mở rộng solstone. tạm dừng ứng dụng solstone cũng tạm dừng tiện ích mở rộng này, trừ khi bạn tắt tùy chọn đó trong cài đặt. tạm dừng không giữ lại những gì đã nhận trước đó. nếu bạn gỡ một trang web, không có gì mới từ trang đó đi vào; những gì đã ở trong nhật ký của bạn vẫn còn đó.
-    [mobile] tạm dừng lúc nào cũng được trong tiện ích mở rộng solstone. tạm dừng không giữ lại những gì đã nhận trước đó. nếu bạn gỡ một trang web, không có gì mới từ trang đó đi vào; những gì đã ở trong nhật ký của bạn vẫn còn đó.
+   *[desktop] tạm dừng lúc nào cũng được trong tiện ích mở rộng solstone. tạm dừng ứng dụng solstone cũng tạm dừng tiện ích mở rộng này, trừ khi bạn tắt tùy chọn đó trong cài đặt. tạm dừng không ngăn những gì đã nhận trước đó đi vào nhật ký của bạn. nếu bạn gỡ một trang web, không có gì mới từ trang đó đi vào; những gì đã ở trong nhật ký của bạn vẫn còn đó.
+    [mobile] tạm dừng lúc nào cũng được trong tiện ích mở rộng solstone. tạm dừng không ngăn những gì đã nhận trước đó đi vào nhật ký của bạn. nếu bạn gỡ một trang web, không có gì mới từ trang đó đi vào; những gì đã ở trong nhật ký của bạn vẫn còn đó.
 }
 
 browser.copy.disclosureprivate = { $surface ->
@@ -195,13 +195,13 @@ browser.copy.disclosureprivate = { $surface ->
 
 browser.copy.disclosurerest = các trang web bạn cho phép trong trình duyệt chính là các trang web tiện ích mở rộng solstone nhận, và có thể là mọi trang web. trên những trang web đó, tiện ích nhận văn bản và bố cục sơ bộ của trang mỗi khi tab đang mở, và tất cả đi vào nhật ký của bạn:
     - văn bản hiển thị trên trang, văn bản khi cuộn xuống, văn bản trong tab nền, một số nhãn dành cho trình đọc màn hình và chú giải công cụ, và văn bản có trong trang nhưng không hiện ra
-    - địa chỉ từng trang (bỏ phần sau dấu ? hoặc #), tiêu đề, thời điểm bạn mở trang, và các trang web mà liên kết trên trang trỏ tới
+    - địa chỉ từng trang (bỏ phần sau dấu ? hoặc #), tiêu đề, thời điểm bạn ở trên trang, và các trang web mà liên kết trên trang trỏ tới
     - tab có ở phía trước không, cửa sổ có đang được chọn không, có đang phát âm thanh hoặc video không, ngôn ngữ của trang, tên trình duyệt, và thời gian tab đã mở
     - trên trang email hoặc trò chuyện, tin nhắn của bạn
     - một số từ bạn đã gõ nhưng chưa gửi, và bất cứ thứ gì trang web hiển thị, kể cả thông tin riêng tư như mã trong email{ $blank }không bao giờ lấy điểm ảnh. không bao giờ lấy HTML gốc. các trang web bạn không đưa vào sẽ không được nhận, nhưng các trang web khác hiện bên trong những trang đó vẫn được nhận.{ $blank }không phân tích dữ liệu sử dụng. không dữ liệu đo từ xa. không gửi gì về sol pbc. không đếm ai cả.
 
 browser.copy.everysiteexcluded = { $count ->
-   *[other] mọi trang web · không đưa vào { $count } trang
+   *[other] mọi trang web · { $count } trang không được đưa vào
 }
 
 browser.copy.extensionleftout = tiện ích mở rộng solstone không đưa trang này vào.
@@ -246,7 +246,7 @@ browser.copy.isnolongerleftout = đã đưa { $value1 } vào lại.
 
 browser.copy.isntallowingeverywebsite = { $value1 } chưa cho phép mọi trang web
 
-browser.copy.leaveouthelp = không đưa bank.com vào sẽ không đưa tất cả trang web và trang của bank.com vào, như www.bank.com và login.bank.com, kể cả bên trong một trang khác. các trang web khác hiện bên trong trang của bank.com vẫn được chia sẻ, trừ khi bạn cũng không đưa những trang đó vào.
+browser.copy.leaveouthelp = khi không đưa bank.com vào, mọi trang web và trang của bank.com đều không được đưa vào, như www.bank.com và login.bank.com, kể cả bên trong một trang khác. các trang web khác hiện bên trong trang của bank.com vẫn được chia sẻ, trừ khi bạn cũng không đưa những trang đó vào.
 
 browser.copy.leaveoutneedsaccess = để không đưa trang web vào, cấp quyền Trợ năng trong cài đặt ứng dụng solstone.
 
@@ -257,17 +257,17 @@ browser.copy.leaveoutnote = { $scope ->
 
 browser.copy.leftoutannouncement = { $scope ->
    *[exact] đã không đưa { $host } vào. các trang web khác hiện bên trong trang của { $host } vẫn được chia sẻ.
-    [whole] đã không đưa tất cả trang web và trang của { $host } vào. các trang web khác hiện bên trong các trang đó vẫn được chia sẻ.
+    [whole] tất cả trang web và trang của { $host } giờ đều không được đưa vào. các trang web khác hiện bên trong các trang đó vẫn được chia sẻ.
 }
 
 browser.copy.leftoutsummary = { $count ->
-   *[other] không đưa vào { $count } trang web
+   *[other] { $count } trang web không được đưa vào
 }
 
 browser.copy.linuxcantreach = { $place ->
    *[computer] khởi chạy ứng dụng solstone trên máy tính này. nếu ứng dụng đang chạy, lệnh { $doctor } sẽ cho biết đang lỗi gì.
-    [iphone] khởi chạy ứng dụng solstone trên iPhone này. nếu ứng dụng đang chạy, lệnh { $doctor } sẽ cho biết đang lỗi gì.
-    [ipad] khởi chạy ứng dụng solstone trên iPad này. nếu ứng dụng đang chạy, lệnh { $doctor } sẽ cho biết đang lỗi gì.
+    [iphone] khởi chạy ứng dụng solstone trên iphone này. nếu ứng dụng đang chạy, lệnh { $doctor } sẽ cho biết đang lỗi gì.
+    [ipad] khởi chạy ứng dụng solstone trên ipad này. nếu ứng dụng đang chạy, lệnh { $doctor } sẽ cho biết đang lỗi gì.
 }
 
 browser.copy.linuxintakeoff = bật lại bằng lệnh { $cmd }.
@@ -276,8 +276,8 @@ browser.copy.linuxstep1intake = bật bằng lệnh { $cmd }.
 
 browser.copy.linuxupdate = { $place ->
    *[computer] tiện ích mở rộng này cần phiên bản mới hơn của ứng dụng solstone trên máy tính này. chạy { $cmd } để tải bản mới.
-    [iphone] tiện ích mở rộng này cần phiên bản mới hơn của ứng dụng solstone trên iPhone này. chạy { $cmd } để tải bản mới.
-    [ipad] tiện ích mở rộng này cần phiên bản mới hơn của ứng dụng solstone trên iPad này. chạy { $cmd } để tải bản mới.
+    [iphone] tiện ích mở rộng này cần phiên bản mới hơn của ứng dụng solstone trên iphone này. chạy { $cmd } để tải bản mới.
+    [ipad] tiện ích mở rộng này cần phiên bản mới hơn của ứng dụng solstone trên ipad này. chạy { $cmd } để tải bản mới.
 }
 
 browser.copy.nowallowseverywebsiteevery = { $value1 } giờ đã cho phép mọi trang web. mọi trang web đều đang bật, trừ những trang bạn không đưa vào.
@@ -317,7 +317,7 @@ browser.copy.sharegoesin = { $arg1 } những gì bạn chia sẻ ở đó giờ 
 browser.copy.sharegoesinnow = { $arg1 } những gì bạn chia sẻ ở đó giờ đi vào nhật ký của bạn.
 
 browser.copy.sharingallcount = { $count ->
-   *[other] không đưa vào { $count } trang web
+   *[other] { $count } trang web không được đưa vào
 }
 
 browser.copy.sharingevery = mọi trang web
@@ -331,22 +331,22 @@ browser.copy.sownsettingsdont = cài đặt riêng của { $value1 } không hi�
 
 browser.copy.step1cantreach = { $place ->
    *[computer] tiện ích mở rộng solstone hoạt động cùng ứng dụng solstone trên máy tính này, và không nhận gì nếu thiếu ứng dụng. nếu máy tính này chưa có ứng dụng solstone, tải tại { $site }. trang này sẽ tự chuyển sang bước tiếp theo khi ứng dụng solstone phản hồi.
-    [iphone] tiện ích mở rộng solstone hoạt động cùng ứng dụng solstone trên iPhone này, và không nhận gì nếu thiếu ứng dụng. nếu iPhone này chưa có ứng dụng solstone, tải tại { $site }. trang này sẽ tự chuyển sang bước tiếp theo khi ứng dụng solstone phản hồi.
-    [ipad] tiện ích mở rộng solstone hoạt động cùng ứng dụng solstone trên iPad này, và không nhận gì nếu thiếu ứng dụng. nếu iPad này chưa có ứng dụng solstone, tải tại { $site }. trang này sẽ tự chuyển sang bước tiếp theo khi ứng dụng solstone phản hồi.
+    [iphone] tiện ích mở rộng solstone hoạt động cùng ứng dụng solstone trên iphone này, và không nhận gì nếu thiếu ứng dụng. nếu iphone này chưa có ứng dụng solstone, tải tại { $site }. trang này sẽ tự chuyển sang bước tiếp theo khi ứng dụng solstone phản hồi.
+    [ipad] tiện ích mở rộng solstone hoạt động cùng ứng dụng solstone trên ipad này, và không nhận gì nếu thiếu ứng dụng. nếu ipad này chưa có ứng dụng solstone, tải tại { $site }. trang này sẽ tự chuyển sang bước tiếp theo khi ứng dụng solstone phản hồi.
 }
 
 browser.copy.step1intakeoff = bật trong mục nguồn của cài đặt ứng dụng solstone. trang này sẽ tự chuyển sang bước tiếp theo.
 
 browser.copy.step1notpaired = { $place ->
    *[computer] ghép nối ứng dụng solstone trên máy tính này với nhật ký của bạn. trang này sẽ tự chuyển sang bước tiếp theo khi ghép nối xong.
-    [iphone] ghép nối ứng dụng solstone trên iPhone này với nhật ký của bạn và xác nhận dấu nhận biết của nhật ký. trang này sẽ tự chuyển sang bước tiếp theo khi xong.
-    [ipad] ghép nối ứng dụng solstone trên iPad này với nhật ký của bạn và xác nhận dấu nhận biết của nhật ký. trang này sẽ tự chuyển sang bước tiếp theo khi xong.
+    [iphone] ghép nối ứng dụng solstone trên iphone này với nhật ký của bạn và xác nhận dấu nhận biết của nhật ký. trang này sẽ tự chuyển sang bước tiếp theo khi xong.
+    [ipad] ghép nối ứng dụng solstone trên ipad này với nhật ký của bạn và xác nhận dấu nhận biết của nhật ký. trang này sẽ tự chuyển sang bước tiếp theo khi xong.
 }
 
 browser.copy.step1openapp = { $place ->
    *[computer] tiện ích mở rộng solstone hoạt động cùng ứng dụng solstone trên máy tính này, và không nhận gì nếu thiếu ứng dụng. mở ứng dụng solstone để tiếp tục. trang này sẽ tự chuyển sang bước tiếp theo khi ứng dụng phản hồi.
-    [iphone] tiện ích mở rộng solstone hoạt động cùng ứng dụng solstone trên iPhone này, và không nhận gì nếu thiếu ứng dụng. ứng dụng solstone hiện không phản hồi. tiện ích mở rộng sẽ tự thử lại, và trang này sẽ tự chuyển sang bước tiếp theo khi ứng dụng phản hồi.
-    [ipad] tiện ích mở rộng solstone hoạt động cùng ứng dụng solstone trên iPad này, và không nhận gì nếu thiếu ứng dụng. ứng dụng solstone hiện không phản hồi. tiện ích mở rộng sẽ tự thử lại, và trang này sẽ tự chuyển sang bước tiếp theo khi ứng dụng phản hồi.
+    [iphone] tiện ích mở rộng solstone hoạt động cùng ứng dụng solstone trên iphone này, và không nhận gì nếu thiếu ứng dụng. ứng dụng solstone hiện không phản hồi. tiện ích mở rộng sẽ tự thử lại, và trang này sẽ tự chuyển sang bước tiếp theo khi ứng dụng phản hồi.
+    [ipad] tiện ích mở rộng solstone hoạt động cùng ứng dụng solstone trên ipad này, và không nhận gì nếu thiếu ứng dụng. ứng dụng solstone hiện không phản hồi. tiện ích mở rộng sẽ tự thử lại, và trang này sẽ tự chuyển sang bước tiếp theo khi ứng dụng phản hồi.
 }
 
 browser.copy.step2pending = bạn sẽ đồng ý ở bước này sau khi xong bước trên.
@@ -398,7 +398,7 @@ browser.copy.warm3 = nhật ký của bạn luôn riêng tư, chỉ là của b�
 
 browser.extension.addingsitecoversevery = thêm một trang web sẽ bao gồm tất cả trang web và trang thuộc địa chỉ đó.
 
-browser.extension.clearedextensionsstorage = bạn đã xóa bộ nhớ của tiện ích mở rộng này nên tiện ích đang tạm dừng, và các trang web bạn đã không đưa vào không còn nằm trong danh sách đó nữa. khi tiếp tục, mọi trang web Safari cho phép sẽ đi vào nhật ký của bạn.
+browser.extension.clearedextensionsstorage = bạn đã xóa bộ nhớ của tiện ích mở rộng này nên tiện ích đang tạm dừng, và các lựa chọn không đưa trang web vào trước đây không còn hiệu lực. khi tiếp tục, mọi trang web Safari cho phép sẽ đi vào nhật ký của bạn.
 
 browser.extension.clearedextensionsstorage2 = bạn đã xóa bộ nhớ của tiện ích mở rộng này nên tiện ích đang tạm dừng. khi tiếp tục, mọi trang web Safari cho phép sẽ đi vào nhật ký của bạn, trừ những trang bạn không đưa vào trong ứng dụng solstone.
 
@@ -432,7 +432,7 @@ browser.extension.sharingeverysiteincludes = chia sẻ mọi trang web sẽ gồ
 
 browser.extension.sitesetdenythere = trang web đặt thành Từ chối ở đó sẽ vẫn tắt.
 
-browser.extension.solstoneextensionleavesout = tiện ích mở rộng solstone không đưa trang này vào. ứng dụng solstone chưa thể không đưa trang web vào cho đến khi có quyền Trợ năng.
+browser.extension.solstoneextensionleavesout = tiện ích mở rộng solstone không đưa trang này vào. để không đưa trang web vào, ứng dụng solstone cần có quyền Trợ năng.
 
 browser.extension.stopsharingeverysite = ngừng chia sẻ mọi trang web
 
@@ -476,8 +476,8 @@ browser.options.leaveoutplaceholder = bank.com
 
 browser.options.lookingforapp = { $place ->
    *[computer] đang tìm ứng dụng solstone trên máy tính này…
-    [iphone] đang tìm ứng dụng solstone trên iPhone này…
-    [ipad] đang tìm ứng dụng solstone trên iPad này…
+    [iphone] đang tìm ứng dụng solstone trên iphone này…
+    [ipad] đang tìm ứng dụng solstone trên ipad này…
 }
 
 browser.options.mobileplaceholder = eff.org
@@ -595,33 +595,33 @@ browser.status.apppausedheadline = { $surface ->
 
 browser.status.apppausednote = { $place ->
    *[computer] ứng dụng solstone đã tạm dừng trên máy tính này
-    [iphone] ứng dụng solstone đã tạm dừng trên iPhone này
-    [ipad] ứng dụng solstone đã tạm dừng trên iPad này
+    [iphone] ứng dụng solstone đã tạm dừng trên iphone này
+    [ipad] ứng dụng solstone đã tạm dừng trên ipad này
 }
 
 browser.status.apppausedreason = { $surface ->
-   *[desktop] tạm dừng không giữ lại những gì đã nhận trước đó. tiếp tục từ ứng dụng solstone.
-    [mobile] tạm dừng không giữ lại những gì đã nhận trước đó. tiếp tục Safari trong ứng dụng solstone.
+   *[desktop] tạm dừng không ngăn những gì đã nhận đi vào nhật ký. tiếp tục từ ứng dụng solstone.
+    [mobile] tạm dừng không ngăn những gì đã nhận đi vào nhật ký. tiếp tục Safari trong ứng dụng solstone.
 }
 
 browser.status.cantreach = không kết nối được tới ứng dụng solstone
 
 browser.status.cantreachanswering = { $place ->
    *[computer] ứng dụng solstone trên máy tính này không phản hồi. mở ứng dụng để tiếp tục.
-    [iphone] ứng dụng solstone trên iPhone này hiện không phản hồi. tiện ích mở rộng sẽ tự thử lại.
-    [ipad] ứng dụng solstone trên iPad này hiện không phản hồi. tiện ích mở rộng sẽ tự thử lại.
+    [iphone] ứng dụng solstone trên iphone này hiện không phản hồi. tiện ích mở rộng sẽ tự thử lại.
+    [ipad] ứng dụng solstone trên ipad này hiện không phản hồi. tiện ích mở rộng sẽ tự thử lại.
 }
 
 browser.status.cantreachgetapp = { $place ->
    *[computer] tiện ích mở rộng solstone hoạt động cùng ứng dụng solstone trên máy tính này. nếu máy tính này chưa có ứng dụng solstone, tải tại { $site }.
-    [iphone] tiện ích mở rộng solstone hoạt động cùng ứng dụng solstone trên iPhone này. nếu iPhone này chưa có ứng dụng solstone, tải tại { $site }.
-    [ipad] tiện ích mở rộng solstone hoạt động cùng ứng dụng solstone trên iPad này. nếu iPad này chưa có ứng dụng solstone, tải tại { $site }.
+    [iphone] tiện ích mở rộng solstone hoạt động cùng ứng dụng solstone trên iphone này. nếu iphone này chưa có ứng dụng solstone, tải tại { $site }.
+    [ipad] tiện ích mở rộng solstone hoạt động cùng ứng dụng solstone trên ipad này. nếu ipad này chưa có ứng dụng solstone, tải tại { $site }.
 }
 
 browser.status.cantreachreopen = { $place ->
    *[computer] mở ứng dụng solstone trên máy tính này. nếu ứng dụng đã mở, kiểm tra mục nguồn trong cài đặt của ứng dụng.
-    [iphone] ứng dụng solstone trên iPhone này hiện không phản hồi. tiện ích mở rộng sẽ tự thử lại.
-    [ipad] ứng dụng solstone trên iPad này hiện không phản hồi. tiện ích mở rộng sẽ tự thử lại.
+    [iphone] ứng dụng solstone trên iphone này hiện không phản hồi. tiện ích mở rộng sẽ tự thử lại.
+    [ipad] ứng dụng solstone trên ipad này hiện không phản hồi. tiện ích mở rộng sẽ tự thử lại.
 }
 
 browser.status.changingsites = đang thay đổi các trang web
@@ -650,26 +650,26 @@ browser.status.idlereason = { $mode ->
 
 browser.status.intakeheld = { $place ->
    *[computer] ứng dụng solstone trên máy tính này hiện không nhận trang mới.
-    [iphone] ứng dụng solstone trên iPhone này hiện không nhận trang mới.
-    [ipad] ứng dụng solstone trên iPad này hiện không nhận trang mới.
+    [iphone] ứng dụng solstone trên iphone này hiện không nhận trang mới.
+    [ipad] ứng dụng solstone trên ipad này hiện không nhận trang mới.
 }
 
 browser.status.keptfornow = { $place ->
    *[computer] tạm giữ trên máy tính này
-    [iphone] tạm giữ trên iPhone này
-    [ipad] tạm giữ trên iPad này
+    [iphone] tạm giữ trên iphone này
+    [ipad] tạm giữ trên ipad này
 }
 
 browser.status.keptfornowreason = { $place ->
    *[computer] những gì bạn chia sẻ từ trình duyệt này tạm được giữ trên máy tính này. xem chi tiết trong ứng dụng solstone.
-    [iphone] những gì bạn chia sẻ từ trình duyệt này tạm được giữ trên iPhone này. xem chi tiết trong ứng dụng solstone.
-    [ipad] những gì bạn chia sẻ từ trình duyệt này tạm được giữ trên iPad này. xem chi tiết trong ứng dụng solstone.
+    [iphone] những gì bạn chia sẻ từ trình duyệt này tạm được giữ trên iphone này. xem chi tiết trong ứng dụng solstone.
+    [ipad] những gì bạn chia sẻ từ trình duyệt này tạm được giữ trên ipad này. xem chi tiết trong ứng dụng solstone.
 }
 
 browser.status.keptwaiting = { $place ->
    *[computer] đang giữ trên máy tính này, chờ đi vào nhật ký của bạn
-    [iphone] đang giữ trên iPhone này, chờ đi vào nhật ký của bạn
-    [ipad] đang giữ trên iPad này, chờ đi vào nhật ký của bạn
+    [iphone] đang giữ trên iphone này, chờ đi vào nhật ký của bạn
+    [ipad] đang giữ trên ipad này, chờ đi vào nhật ký của bạn
 }
 
 browser.status.lastpages = các trang gần nhất đã vào nhật ký của bạn
@@ -692,8 +692,8 @@ browser.status.nothingwaiting = không có gì chờ đi vào nhật ký của b
 
 browser.status.notpaired = { $place ->
    *[computer] ghép nối ứng dụng solstone trên máy tính này với nhật ký của bạn, rồi quay lại.
-    [iphone] ghép nối ứng dụng solstone trên iPhone này với nhật ký của bạn và xác nhận dấu nhận biết của nhật ký, rồi quay lại.
-    [ipad] ghép nối ứng dụng solstone trên iPad này với nhật ký của bạn và xác nhận dấu nhận biết của nhật ký, rồi quay lại.
+    [iphone] ghép nối ứng dụng solstone trên iphone này với nhật ký của bạn và xác nhận dấu nhận biết của nhật ký, rồi quay lại.
+    [ipad] ghép nối ứng dụng solstone trên ipad này với nhật ký của bạn và xác nhận dấu nhận biết của nhật ký, rồi quay lại.
 }
 
 browser.status.notpairedheadline = ứng dụng solstone chưa ghép nối
@@ -708,11 +708,11 @@ browser.status.pagesoff = trang trình duyệt đang tắt trong ứng dụng so
 
 browser.status.pausedhere = đã tạm dừng trong trình duyệt này
 
-browser.status.pausedoesnthold = tạm dừng không giữ lại những gì đã nhận trước đó.
+browser.status.pausedoesnthold = tạm dừng không ngăn những gì đã nhận đi vào nhật ký.
 
 browser.status.pressure = những gì bạn chia sẻ từ trình duyệt này đang chờ ứng dụng solstone tiếp nhận. các trang mới sẽ được nhận lại khi còn chỗ.
 
-browser.status.reaching = đang tới nhật ký của bạn
+browser.status.reaching = kết nối được tới nhật ký của bạn
 
 browser.status.readthenchoose = đọc những gì tiện ích mở rộng solstone nhận, rồi chọn trang web đầu tiên.
 
@@ -725,9 +725,9 @@ browser.status.somecouldnt = một số trang không giữ được
 browser.status.stopleavinghostout = đưa { $value1 } vào lại
 
 browser.status.storefull = { $place ->
-   *[computer] phần chỗ trống trên máy tính này cho những gì bạn chia sẻ từ trình duyệt đã đầy. các trang mới sẽ được nhận lại khi còn chỗ. xem chi tiết trong ứng dụng solstone.
-    [iphone] phần chỗ trống trên iPhone này cho các trang Safari đã đầy. mở ứng dụng solstone để dọn thêm chỗ.
-    [ipad] phần chỗ trống trên iPad này cho các trang Safari đã đầy. mở ứng dụng solstone để dọn thêm chỗ.
+   *[computer] chỗ trên máy tính này dành cho những gì bạn chia sẻ từ trình duyệt đã đầy. các trang mới sẽ được nhận lại khi còn chỗ. xem chi tiết trong ứng dụng solstone.
+    [iphone] chỗ trên iphone này dành cho các trang Safari đã đầy. mở ứng dụng solstone để dọn thêm chỗ.
+    [ipad] chỗ trên ipad này dành cho các trang Safari đã đầy. mở ứng dụng solstone để dọn thêm chỗ.
 }
 
 browser.status.turnpageson = bật lại trang trình duyệt trong mục nguồn của cài đặt ứng dụng solstone.
@@ -752,44 +752,44 @@ browser.status.untilyoudo = chưa nhận gì cho đến khi bạn hoàn tất
 
 browser.status.updateapp = { $place ->
    *[computer] tiện ích mở rộng này cần phiên bản mới hơn của ứng dụng solstone trên máy tính này. xem mục cập nhật trong cài đặt của ứng dụng solstone.
-    [iphone] cập nhật ứng dụng solstone trên iPhone này.
-    [ipad] cập nhật ứng dụng solstone trên iPad này.
+    [iphone] cập nhật ứng dụng solstone trên iphone này.
+    [ipad] cập nhật ứng dụng solstone trên ipad này.
 }
 
 browser.status.updateappheadline = cập nhật ứng dụng solstone
 
 browser.status.updatechecking = { $place ->
    *[computer] ứng dụng solstone trên máy tính này cần phiên bản mới hơn của tiện ích mở rộng này. { $browser } đang kiểm tra bản cập nhật.
-    [iphone] ứng dụng solstone trên iPhone này cần phiên bản mới hơn của tiện ích mở rộng này. { $browser } đang kiểm tra bản cập nhật.
-    [ipad] ứng dụng solstone trên iPad này cần phiên bản mới hơn của tiện ích mở rộng này. { $browser } đang kiểm tra bản cập nhật.
+    [iphone] ứng dụng solstone trên iphone này cần phiên bản mới hơn của tiện ích mở rộng này. { $browser } đang kiểm tra bản cập nhật.
+    [ipad] ứng dụng solstone trên ipad này cần phiên bản mới hơn của tiện ích mở rộng này. { $browser } đang kiểm tra bản cập nhật.
 }
 
 browser.status.updateextension = cập nhật tiện ích mở rộng solstone
 
 browser.status.updatefirefoxmanual = { $place ->
    *[computer] ứng dụng solstone trên máy tính này cần phiên bản mới hơn của tiện ích mở rộng này. trong Firefox, mở Tiện ích mở rộng và chủ đề, rồi chọn Kiểm tra cập nhật từ menu bánh răng.
-    [iphone] ứng dụng solstone trên iPhone này cần phiên bản mới hơn của tiện ích mở rộng này. trong Firefox, mở Tiện ích mở rộng và chủ đề, rồi chọn Kiểm tra cập nhật từ menu bánh răng.
-    [ipad] ứng dụng solstone trên iPad này cần phiên bản mới hơn của tiện ích mở rộng này. trong Firefox, mở Tiện ích mở rộng và chủ đề, rồi chọn Kiểm tra cập nhật từ menu bánh răng.
+    [iphone] ứng dụng solstone trên iphone này cần phiên bản mới hơn của tiện ích mở rộng này. trong Firefox, mở Tiện ích mở rộng và chủ đề, rồi chọn Kiểm tra cập nhật từ menu bánh răng.
+    [ipad] ứng dụng solstone trên ipad này cần phiên bản mới hơn của tiện ích mở rộng này. trong Firefox, mở Tiện ích mở rộng và chủ đề, rồi chọn Kiểm tra cập nhật từ menu bánh răng.
 }
 
 browser.status.updatepending = { $place ->
    *[computer] ứng dụng solstone trên máy tính này cần phiên bản mới hơn của tiện ích mở rộng này. { $browser } chưa tìm thấy bản mới và sẽ tự kiểm tra lại.
-    [iphone] ứng dụng solstone trên iPhone này cần phiên bản mới hơn của tiện ích mở rộng này. { $browser } chưa tìm thấy bản mới và sẽ tự kiểm tra lại.
-    [ipad] ứng dụng solstone trên iPad này cần phiên bản mới hơn của tiện ích mở rộng này. { $browser } chưa tìm thấy bản mới và sẽ tự kiểm tra lại.
+    [iphone] ứng dụng solstone trên iphone này cần phiên bản mới hơn của tiện ích mở rộng này. { $browser } chưa tìm thấy bản mới và sẽ tự kiểm tra lại.
+    [ipad] ứng dụng solstone trên ipad này cần phiên bản mới hơn của tiện ích mở rộng này. { $browser } chưa tìm thấy bản mới và sẽ tự kiểm tra lại.
 }
 
 browser.status.updateready = bản cập nhật đã sẵn sàng.
 
 browser.status.updatesafarimanual = { $place ->
    *[computer] ứng dụng solstone trên máy tính này cần phiên bản mới hơn của tiện ích mở rộng này. trên Safari, tiện ích đi kèm ứng dụng solstone, nên cập nhật ứng dụng solstone.
-    [iphone] ứng dụng solstone trên iPhone này cần phiên bản mới hơn của tiện ích mở rộng này. trên Safari, tiện ích đi kèm ứng dụng solstone, nên cập nhật ứng dụng solstone.
-    [ipad] ứng dụng solstone trên iPad này cần phiên bản mới hơn của tiện ích mở rộng này. trên Safari, tiện ích đi kèm ứng dụng solstone, nên cập nhật ứng dụng solstone.
+    [iphone] ứng dụng solstone trên iphone này cần phiên bản mới hơn của tiện ích mở rộng này. trên Safari, tiện ích đi kèm ứng dụng solstone, nên cập nhật ứng dụng solstone.
+    [ipad] ứng dụng solstone trên ipad này cần phiên bản mới hơn của tiện ích mở rộng này. trên Safari, tiện ích đi kèm ứng dụng solstone, nên cập nhật ứng dụng solstone.
 }
 
 browser.status.waitedweek = { $place ->
    *[computer] một số trang từ các trình duyệt đã chờ hơn một tuần để vào nhật ký của bạn. các trang này vẫn được giữ trên máy tính này. xem chi tiết trong ứng dụng solstone.
-    [iphone] một số trang từ Safari đã chờ hơn một tuần để vào nhật ký của bạn. các trang này vẫn được giữ trên iPhone này. mở ứng dụng solstone để kiểm tra.
-    [ipad] một số trang từ Safari đã chờ hơn một tuần để vào nhật ký của bạn. các trang này vẫn được giữ trên iPad này. mở ứng dụng solstone để kiểm tra.
+    [iphone] một số trang từ Safari đã chờ hơn một tuần để vào nhật ký của bạn. các trang này vẫn được giữ trên iphone này. mở ứng dụng solstone để kiểm tra.
+    [ipad] một số trang từ Safari đã chờ hơn một tuần để vào nhật ký của bạn. các trang này vẫn được giữ trên ipad này. mở ứng dụng solstone để kiểm tra.
 }
 
 browser.status.waitedweekheadline = một số trang đã chờ hơn một tuần

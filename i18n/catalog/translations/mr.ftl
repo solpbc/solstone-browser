@@ -460,7 +460,7 @@ browser.manifest.safaridescription = तुम्ही अनुमती द�
 
 browser.options.addasite = साइट जोडा
 
-browser.options.addsitesoneat = एक-एक करून साइट जोडा
+browser.options.addsitesoneat = एकेक करून साइट जोडा
 
 browser.options.agreeaddsitesone = मान्य करा आणि एक-एक करून साइट जोडा
 
@@ -517,7 +517,7 @@ browser.options.version = v{ $version }
 
 browser.options.whatyoushare = तुम्ही काय शेअर करता
 
-browser.options.whichsitesdowant = कोणत्या साइट तुम्हाला तुमच्या जर्नलमध्ये हव्या आहेत?
+browser.options.whichsitesdowant = तुम्हाला तुमच्या जर्नलमध्ये कोणत्या साइट हव्या आहेत?
 
 browser.options.yoursites = तुमच्या साइट
 
@@ -526,7 +526,7 @@ browser.page.markerstate = { $phase ->
     [paused] पॉज केले
 }
 
-browser.popup.about = माहिती
+browser.popup.about = विषयी
 
 browser.popup.added = जोडले
 
@@ -543,7 +543,7 @@ browser.popup.copybutton = { $phase ->
 
 browser.popup.copyfailed = कॉपी करता आले नाही. मजकूर निवडा आणि कॉपी करा.
 
-browser.popup.included = समाविष्ट केले
+browser.popup.included = समाविष्ट
 
 browser.popup.leaveoutthis = ही साइट वगळा
 

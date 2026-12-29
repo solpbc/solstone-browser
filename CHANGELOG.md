@@ -6,6 +6,10 @@ Notable changes to the extension. The version is `manifest.json`'s `version`;
 
 ## [Unreleased]
 
+### Added
+
+- the solstone extension now comes in Marathi.
+
 ## [0.5.15] (2026-12-28)
 
 Safari gets these changes through an update to the solstone app on your mac, iphone or ipad.

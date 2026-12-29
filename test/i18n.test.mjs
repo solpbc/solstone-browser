@@ -28,7 +28,7 @@ test('classic script renders every emitted contract without a module loader',()=
  vm.runInContext(read('extension/i18n/catalog.js'),context);
  const classic=context.SolstoneI18nBundles.browser;
  const eligible=cases.filter(c=>c.target==='classic');assert.ok(eligible.length>0);
- const myNumber=new Intl.NumberFormat('my');
+ const myNumber=new Intl.NumberFormat('my-u-nu-latn');
  const expectedClassic=c=>{
   let expected=c.logical_expected;
   if(c.locale==='my'){
@@ -169,6 +169,11 @@ test('resolveLocale matches Simplified Chinese variants without capturing Tradit
   [['ko-KR','en-US'],'ko',new Set(['en-US','ko'])],
   [['ko-Kore-KR'],'ko',new Set(['en-US','ko'])],
   [['ko-Latn'],'en-US',new Set(['en-US','ko'])],
+  [['mr'],'mr',new Set(['en-US','hi','mr'])],
+  [['mr-IN','en-US'],'mr',new Set(['en-US','hi','mr'])],
+  [['mr-Deva-IN'],'mr',new Set(['en-US','hi','mr'])],
+  [['mr-Latn'],'en-US',new Set(['en-US','hi','mr'])],
+  [['hi-IN','mr-IN'],'hi',new Set(['en-US','hi','mr'])],
   [['pt'],'pt-BR',new Set(['en-US','pt-BR'])],
   [['pt-BR'],'pt-BR',new Set(['en-US','pt-BR'])],
   [['pt-PT','en-US'],'pt-BR',new Set(['en-US','pt-BR'])],

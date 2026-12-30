@@ -6,10 +6,18 @@ Notable changes to the extension. The version is `manifest.json`'s `version`;
 
 ## [Unreleased]
 
+## [0.5.16] (2026-12-30)
+
+Safari gets these changes through an update to the solstone app on your mac, iphone or ipad.
+
 ### Added
 
 - the solstone extension now comes in Vietnamese.
 - the solstone extension now comes in Marathi.
+
+### Fixed
+
+- in the popup, the link for managing your sites now stays on one line with its arrow.
 
 ## [0.5.15] (2026-12-28)
 

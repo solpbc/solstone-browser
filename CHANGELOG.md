@@ -18,6 +18,7 @@ Safari gets these changes through an update to the solstone app on your mac, iph
 ### Fixed
 
 - in the popup, the link for managing your sites now stays on one line with its arrow.
+- in Burmese, numbers in the popup and settings could show Myanmar digits. they now use 0-9 digits.
 
 ## [0.5.15] (2026-12-28)
 

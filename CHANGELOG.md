@@ -8,6 +8,7 @@ Notable changes to the extension. The version is `manifest.json`'s `version`;
 
 ### Added
 
+- the solstone extension now comes in Vietnamese.
 - the solstone extension now comes in Marathi.
 
 ## [0.5.15] (2026-12-28)
